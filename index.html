@@ -1617,18 +1617,36 @@ const SUPABASE_ANON_KEY="sb_publishable_ATg2EbcVch2360kEit3w4g_IcHAWHIL";
 </script>
 <script>
 const SB_HEADERS={"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
-/* 서버 응답이 없을 때 고객 화면과 등록 버튼이 무한 대기하지 않도록 요청 시간 제한 */
+/* 서버 일시 지연/네트워크 끊김에 대비한 요청 제한 및 자동 재시도.
+   GET은 안전하게 재시도하고, POST는 동일한 상태값을 같은 키로 upsert하므로
+   응답이 유실된 경우에도 같은 요청을 한 번 더 보내 연결 회복을 시도합니다. */
 async function sbFetchWithTimeout(url,options,timeoutMs=10000){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeoutMs);
-  try{
-    return await fetch(url,{...options,signal:controller.signal});
-  }catch(e){
-    if(e && e.name==="AbortError") throw new Error("서버 응답이 10초 동안 없습니다. 인터넷 또는 서버 연결을 확인한 뒤 다시 등록해주세요.");
-    throw e;
-  }finally{
-    clearTimeout(timer);
+  const maxAttempts=2;
+  let lastError=null;
+  for(let attempt=1;attempt<=maxAttempts;attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try{
+      const response=await fetch(url,{...options,signal:controller.signal});
+      /* 일시적인 서버 오류만 한 차례 재시도하고, 권한/요청 오류(4xx)는 즉시 반환 */
+      if(response.status>=500 && attempt<maxAttempts){
+        try{await response.body?.cancel();}catch(_){}
+        await new Promise(resolve=>setTimeout(resolve,800));
+        continue;
+      }
+      return response;
+    }catch(e){
+      lastError=e;
+      if(attempt>=maxAttempts){
+        if(e && e.name==="AbortError") throw new Error("서버가 10초 동안 응답하지 않았고 재시도도 실패했습니다. 잠시 후 다시 시도해주세요.");
+        throw new Error("서버 연결이 불안정해 재시도했지만 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해주세요. ("+(e?.message||"네트워크 오류")+")");
+      }
+      await new Promise(resolve=>setTimeout(resolve,800));
+    }finally{
+      clearTimeout(timer);
+    }
   }
+  throw lastError||new Error("서버 요청에 실패했습니다.");
 }
 async function sbGet(){
   const url=SUPABASE_URL+"/rest/v1/waiting_state?id=eq.jgb_waiting_state&select=id,settings,max_per_court,re_register_minutes,finished,courts";
