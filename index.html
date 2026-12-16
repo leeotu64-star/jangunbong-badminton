@@ -1634,27 +1634,32 @@ body.customer-mode .jgbCourtCard{height:154px;min-width:0;box-sizing:border-box;
 body.customer-mode .jgbCourtCard:after{content:"";position:absolute;width:105px;height:105px;right:-35px;bottom:-55px;border:12px solid color-mix(in srgb,var(--court) 22%,transparent);border-radius:50%;pointer-events:none}
 body.customer-mode .jgbCourtTop{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #ffffff16}
 body.customer-mode .jgbCourtTop strong{font-size:12px;color:var(--court);font-weight:900}
-body.customer-mode .jgbCourtTop strong b{font-size:21px}
+body.customer-mode .jgbCourtTop strong b{font-size:27px}
 body.customer-mode .jgbStatus{padding:5px 10px;border:1px solid color-mix(in srgb,var(--court) 55%,#507185);border-radius:20px;color:#d8f5f7;font-size:10px;font-weight:800}
-body.customer-mode .jgbCourtInfo{padding:12px 14px 8px}
-body.customer-mode .jgbCourtInfo>span{display:block;font-size:10px;color:#9ebdca}
-body.customer-mode .jgbCourtInfo>strong{display:block;margin-top:4px;font-size:29px;line-height:1.1;color:#fff}
+body.customer-mode .jgbCourtInfo{position:absolute;left:0;right:0;top:42px;bottom:58px;padding:0 16px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
+body.customer-mode .jgbCourtInfo>span{display:block;flex:0 0 auto;text-align:left;font-size:19px;line-height:1.1;color:#a9c6d1;font-weight:900;white-space:nowrap}
+body.customer-mode .jgbCourtInfo>strong{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:76px;height:100%;margin:0;text-align:center;font-size:54px;line-height:1;color:#fff;font-weight:950;white-space:nowrap}
 body.customer-mode .jgbCourtInfo>strong small{font-size:12px;color:#b9d0d9}
-body.customer-mode .jgbCourtBottom{position:absolute;left:13px;right:13px;bottom:0;height:37px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff25;font-size:10px;color:#a9c6d1}
-body.customer-mode .jgbCourtBottom b{font-size:11px;color:var(--court)}
+body.customer-mode .jgbCourtBottom{position:absolute;left:13px;right:13px;bottom:0;height:58px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 0 2px;box-sizing:border-box;border-top:1px solid #ffffff25;font-size:19px;color:#a9c6d1;font-weight:900;text-align:left;white-space:nowrap}
+body.customer-mode .jgbCourtBottom>span{display:block;flex:0 0 auto;text-align:left}
+body.customer-mode .jgbCourtBottom b{width:auto;height:auto;flex:0 0 auto;display:block;align-items:initial;justify-content:initial;box-sizing:border-box;border:0;border-radius:0;background:transparent;font-size:29px;line-height:1;color:var(--court);font-weight:950;text-align:right;position:relative;z-index:1;padding:0}
 body.customer-mode .jgbWaitingSection{margin-top:20px}
 body.customer-mode .jgbWaitGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 body.customer-mode .jgbWaitCard{min-width:0;min-height:132px;overflow:hidden;border:1px solid #315d73;border-radius:14px;background:rgba(13,43,63,.92);box-shadow:0 4px 14px #00111f44}
 body.customer-mode .jgbWaitHead{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #31546a}
 body.customer-mode .jgbWaitHead strong{font-size:13px;color:var(--court);font-weight:900}
 body.customer-mode .jgbWaitHead>b{font-size:12px;color:#e5f2f6}
-body.customer-mode .jgbWaitBody{min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 13px;box-sizing:border-box}
+body.customer-mode .jgbWaitBody{min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 9px;box-sizing:border-box}
 body.customer-mode .jgbWaitBody>strong{font-size:13px;color:#edf7fa}
 body.customer-mode .jgbWaitBody>span{font-size:11px;color:#91b3c2}
-body.customer-mode .jgbWaitNames{display:flex;flex-direction:column;gap:5px}
-body.customer-mode .jgbWaitNames>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px;color:#eaf5f8}
-body.customer-mode .jgbWaitNames>div>b{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--court) 20%,#12384d);color:var(--court)}
-body.customer-mode .jgbWaitNames small{color:#9dbac7}
+body.customer-mode .jgbWaitNames{display:flex;flex-direction:column;gap:0}
+body.customer-mode .jgbWaitTableHead,body.customer-mode .jgbWaitNames>div{display:grid;grid-template-columns:12% 28% 28% 32%;gap:0;align-items:center;text-align:center}
+body.customer-mode .jgbWaitTableHead{min-height:25px;background:#183d54;color:#b9d5df;font-size:9px;font-weight:900;border-radius:4px 4px 0 0}
+body.customer-mode .jgbWaitNames>div{min-height:29px;border-top:1px solid #31546a;font-size:10px;color:#eaf5f8}
+body.customer-mode .jgbWaitNames>div>b{width:auto;height:auto;display:block;background:transparent;color:#eaf5f8;font-size:11px;font-weight:900}
+body.customer-mode .jgbWaitNames strong{font-size:10px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.customer-mode .jgbWaitNames small{font-size:9px;color:#9dbac7;white-space:nowrap}
+body.customer-mode .jgbWaitNames em{font-size:10px;color:var(--court);font-style:normal;font-weight:950;white-space:nowrap}
 body.customer-mode .jgbGuide{display:grid;grid-template-columns:1.2fr 1fr 1fr;min-height:108px;margin:14px 8px 0;overflow:hidden;border:1px solid #315d73;border-radius:14px;background:rgba(13,47,68,.95)}
 body.customer-mode .jgbGuidePhoto{position:relative;min-height:108px;background:linear-gradient(90deg,#061c2b22,#061c2b88),url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1000&q=75") center 48%/cover no-repeat}
 body.customer-mode .jgbGuidePhoto span{position:absolute;left:14px;bottom:10px;font-size:9px;letter-spacing:1.5px;color:#e6f5f8}
@@ -2213,6 +2218,20 @@ function customer(){
     if(el) el.textContent=new Date().toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit"});
   };
   tick(); setInterval(tick,1000);
+  const updateRemaining=()=>{
+    const now=Date.now();
+    document.querySelectorAll("[data-remain-end]").forEach(el=>{
+      const endAt=Number(el.getAttribute("data-remain-end")||0);
+      el.textContent=endAt?Math.max(0,Math.ceil((endAt-now)/60000))+"분":"—";
+    });
+    document.querySelectorAll("[data-wait-base][data-wait-offset]").forEach(el=>{
+      const base=Number(el.getAttribute("data-wait-base")||0);
+      const offset=Number(el.getAttribute("data-wait-offset")||0);
+      const mins=Math.max(0,Math.ceil((base+offset-now)/60000));
+      el.textContent=mins===0?"곧 이용":mins+"분";
+    });
+  };
+  updateRemaining(); setInterval(updateRemaining,1000);
 }
 
 
@@ -2248,28 +2267,36 @@ function renderCustomer(s){
     <div class="jgbStat"><span>대기 팀</span><strong>${waitCount} <small>TEAMS</small></strong></div>
     <div class="jgbStat"><span>전체 대기 인원</span><strong>${peopleCount} <small>PEOPLE</small></strong></div>`;
   activeEl.innerHTML=courtList.map((c,i)=>{
-    const color=colors[i], a=c.active, q=c.queue||[];
-    let firstWaitSec=0;
-    if(a?.endAt) firstWaitSec=Math.max(0,Math.ceil((Number(a.endAt)-Date.now())/1000));
-    const expected=q.length?(a?.endAt?`약 ${Math.ceil(firstWaitSec/60)}분`:"대기 중"):"없음";
+    const color=colors[i], a=c.active;
+    const endAt=Number(a?.endAt||0);
+    const remain=endAt?Math.max(0,Math.ceil((endAt-Date.now())/60000)):null;
+    const currentTeam=a?(a.nickname||a.teamName||"이용 중"):"—";
     return `<article class="jgbCourtCard" style="--court:${color}">
       <div class="jgbCourtTop">
-        <strong><b>${String(c.id).padStart(2,"0")}</b> COURT</strong>
+        <strong><b>${Number(c.id)}</b>번 코트</strong>
         <span class="jgbStatus">${a?"이용 중":"이용 가능"}</span>
       </div>
       <div class="jgbCourtInfo">
-        <span>현재 대기 팀</span>
-        <strong>${q.length} <small>팀</small></strong>
+        <span>현재 이용</span>
+        <strong>${esc(currentTeam)}</strong>
       </div>
-      <div class="jgbCourtBottom"><span>예상 대기</span><b>${expected}</b></div>
+      <div class="jgbCourtBottom"><span>이용 잔여시간</span><b data-remain-end="${endAt}">${remain===null?"—":remain+"분"}</b></div>
     </article>`;
   }).join("");
   waitEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], q=c.queue||[];
+    const activeEnd=Number(c.active?.endAt||Date.now());
+    let offsetMs=0;
+    const rows=q.slice(0,5).map((x,j)=>{
+      const waitMs=offsetMs;
+      const duration=Math.max(1,Number(s.settings?.[x.game]||15))*60000;
+      offsetMs+=duration;
+      return `<div><b>${j+1}</b><strong>${esc(x.nickname||"대기팀")}</strong><small>${esc(x.game||"")}</small><em data-wait-base="${activeEnd}" data-wait-offset="${waitMs}">계산 중</em></div>`;
+    }).join("");
     return `<article class="jgbWaitCard" style="--court:${color}">
-      <div class="jgbWaitHead"><strong>${String(c.id).padStart(2,"0")}번 코트</strong><b>총 ${q.length}팀</b></div>
+      <div class="jgbWaitHead"><strong>${Number(c.id)}번 코트 대기 현황</strong><b>총 ${q.length}팀</b></div>
       <div class="jgbWaitBody">
-        ${q.length?`<div class="jgbWaitNames">${q.slice(0,5).map((x,j)=>`<div><b>${j+1}</b><span>${esc(x.nickname)}</span><small>${esc(x.game||"")}</small></div>`).join("")}</div>`:
+        ${q.length?`<div class="jgbWaitTableHead"><span>순번</span><span>팀명</span><span>게임 방식</span><span>예상 대기시간</span></div><div class="jgbWaitNames">${rows}</div>`:
         `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
       </div>
     </article>`;
