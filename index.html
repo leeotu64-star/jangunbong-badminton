@@ -3738,4 +3738,183 @@ body.customer-display .activeTime{
 </style>
 
 
+<style id="JGB_PORTRAIT_MONITOR_FULL_HEIGHT_FIX">
+/* 세로형 안내 모니터 전용: 기존 색상·카드 디자인·5코트·기능은 유지하고
+   화면 아래의 빈 공간을 코트 이용/대기 현황 카드가 채우도록 높이만 재배치 */
+@media (orientation: portrait) and (min-height: 850px) {
+  html, body {
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode {
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode #app {
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    padding:clamp(10px,1.3vh,20px) clamp(12px,1.6vw,24px)!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 auto!important;
+    min-height:clamp(82px,8vh,112px)!important;
+    padding:clamp(10px,1.3vh,18px) clamp(12px,1.7vw,24px)!important;
+  }
+  body.customer-mode .jgbStats {
+    flex:0 0 auto!important;
+    margin:clamp(8px,1.1vh,16px) 0!important;
+    gap:clamp(6px,.8vw,10px)!important;
+  }
+  body.customer-mode .jgbStat {
+    min-height:clamp(66px,7vh,92px)!important;
+  }
+  body.customer-mode .jgbMain {
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    width:100%!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbSection {
+    flex:0 0 auto!important;
+    min-height:0!important;
+    margin-top:clamp(7px,.9vh,13px)!important;
+  }
+  body.customer-mode .jgbSectionHeading {
+    min-height:clamp(24px,2.7vh,34px)!important;
+    margin:0 2px clamp(5px,.7vh,10px)!important;
+  }
+  body.customer-mode .jgbSectionHeading>span {
+    font-size:clamp(16px,1.45vw,21px)!important;
+  }
+  /* 코트 1~5는 기존처럼 한 줄로 유지 */
+  body.customer-mode .jgbActiveGrid {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:clamp(5px,.8vw,12px)!important;
+  }
+  body.customer-mode .jgbCourtCard {
+    height:clamp(185px,21vh,300px)!important;
+  }
+  body.customer-mode .jgbCourtTop {
+    height:clamp(36px,4vh,48px)!important;
+    padding:0 clamp(6px,.9vw,12px)!important;
+  }
+  body.customer-mode .jgbCourtInfo {
+    top:clamp(36px,4vh,48px)!important;
+    bottom:clamp(48px,5vh,64px)!important;
+    padding:0 clamp(6px,.9vw,16px)!important;
+  }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom {
+    font-size:clamp(12px,1.35vw,19px)!important;
+  }
+  body.customer-mode .jgbCourtInfo>strong {
+    font-size:clamp(36px,4.1vw,58px)!important;
+  }
+  body.customer-mode .jgbCourtBottom {
+    height:clamp(48px,5vh,64px)!important;
+    left:clamp(5px,.8vw,13px)!important;
+    right:clamp(5px,.8vw,13px)!important;
+    padding:0 4px!important;
+  }
+  body.customer-mode .jgbCourtBottom b {
+    font-size:clamp(18px,2.3vw,31px)!important;
+  }
+  /* 대기 현황이 남은 세로 공간을 모두 차지 */
+  body.customer-mode .jgbWaitingSection {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    margin-top:clamp(8px,1vh,15px)!important;
+  }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important;
+    flex:1 1 auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:clamp(5px,.8vw,12px)!important;
+    min-height:0!important;
+    height:auto!important;
+  }
+  body.customer-mode .jgbWaitCard {
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+  body.customer-mode .jgbWaitHead {
+    flex:0 0 clamp(34px,3.8vh,46px)!important;
+    height:auto!important;
+    padding:0 clamp(5px,.8vw,13px)!important;
+  }
+  body.customer-mode .jgbWaitHead strong {
+    font-size:clamp(10px,1.05vw,14px)!important;
+  }
+  body.customer-mode .jgbWaitHead>b {
+    font-size:clamp(9px,.95vw,12px)!important;
+  }
+  body.customer-mode .jgbWaitBody {
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    justify-content:center!important;
+    padding:clamp(7px,.9vh,14px) clamp(5px,.8vw,13px)!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitBody>strong {
+    font-size:clamp(11px,1.15vw,15px)!important;
+    text-align:center!important;
+  }
+  body.customer-mode .jgbWaitBody>span {
+    font-size:clamp(9px,.9vw,12px)!important;
+    text-align:center!important;
+  }
+  body.customer-mode .jgbWaitNames { gap:clamp(7px,1vh,13px)!important; }
+  body.customer-mode .jgbWaitNames>div {
+    grid-template-columns:clamp(20px,2vw,28px) minmax(0,1fr)!important;
+    gap:clamp(4px,.5vw,8px)!important;
+    font-size:clamp(12px,1.25vw,17px)!important;
+  }
+  body.customer-mode .jgbWaitNames>div>b {
+    width:clamp(20px,2vw,28px)!important;
+    height:clamp(20px,2vw,28px)!important;
+  }
+  body.customer-mode .jgbWaitNames small {
+    grid-column:2!important;
+    font-size:clamp(9px,.9vw,12px)!important;
+  }
+  /* 하단 안내 영역은 기존 디자인을 유지하며 화면 아래에 고정 */
+  body.customer-mode .jgbGuide {
+    flex:0 0 clamp(78px,9vh,116px)!important;
+    min-height:0!important;
+    height:clamp(78px,9vh,116px)!important;
+    margin:clamp(7px,.9vh,13px) 4px 0!important;
+  }
+  body.customer-mode .jgbGuidePhoto { min-height:0!important; }
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    padding:clamp(6px,.8vh,12px) clamp(8px,.9vw,14px)!important;
+  }
+}
+</style>
+
+
 </body></html>
