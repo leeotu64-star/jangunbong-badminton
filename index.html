@@ -3917,4 +3917,49 @@ body.customer-display .activeTime{
 </style>
 
 
+
+<style id="JGB_PORTRAIT_TEXT_READABILITY_75">
+/* 브라우저 75% 배율에서 글씨가 작아 보이지 않도록 글자만 확대
+   카드 배치·색상·높이·기능은 변경하지 않음 */
+@media (orientation: portrait) and (min-height: 850px) {
+  body.customer-mode .jgbTitle { font-size:clamp(23px,2.15vw,34px)!important; }
+  body.customer-mode .jgbSubtitle { font-size:clamp(12px,1.12vw,17px)!important; }
+  body.customer-mode .jgbClock,
+  body.customer-mode .jgbAdminBtn { font-size:clamp(12px,1.05vw,16px)!important; }
+
+  body.customer-mode .jgbStat>span { font-size:clamp(13px,1.05vw,17px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(27px,2.15vw,36px)!important; }
+  body.customer-mode .jgbStat>strong small { font-size:clamp(11px,.9vw,14px)!important; }
+
+  body.customer-mode .jgbSectionHeading>span {
+    font-size:clamp(19px,1.8vw,28px)!important;
+  }
+  body.customer-mode .jgbSectionHeading small {
+    font-size:clamp(11px,1.05vw,16px)!important;
+  }
+
+  body.customer-mode .jgbCourtTop strong { font-size:clamp(14px,1.25vw,19px)!important; }
+  body.customer-mode .jgbCourtTop strong b { font-size:clamp(29px,2.25vw,38px)!important; }
+  body.customer-mode .jgbStatus { font-size:clamp(12px,1.05vw,16px)!important; }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom { font-size:clamp(15px,1.65vw,23px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(43px,5vw,68px)!important; }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(22px,2.8vw,37px)!important; }
+
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(13px,1.3vw,19px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(12px,1.15vw,17px)!important; }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(14px,1.45vw,20px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(12px,1.15vw,17px)!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(15px,1.55vw,22px)!important; }
+  body.customer-mode .jgbWaitNames small { font-size:clamp(11px,1.05vw,16px)!important; }
+
+  body.customer-mode .jgbGuidePhoto span { font-size:clamp(10px,.95vw,14px)!important; }
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small { font-size:clamp(11px,1.05vw,16px)!important; }
+  body.customer-mode .jgbGuideText strong { font-size:clamp(18px,1.65vw,25px)!important; }
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p { font-size:clamp(12px,1.1vw,17px)!important; }
+}
+</style>
+
 </body></html>
