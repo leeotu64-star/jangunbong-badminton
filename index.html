@@ -4628,3 +4628,28 @@ body.customer-mode .jgbCourtTop strong b{
   }
 }
 </style>
+
+
+<style id="JGB_100_STATUS_WAITING_GUIDE_24_FINAL">
+/* 100% 배율: 이용/대기 현황을 각각 34%, 분리 여백 8%, 이용안내 24% */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,34fr) minmax(0,34fr) minmax(0,8fr) minmax(0,24fr)!important;
+    row-gap:0!important; min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important; min-height:0!important; height:100%!important;
+    max-height:none!important; margin:0 .15vw 0!important;
+    align-self:stretch!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    min-height:0!important; height:100%!important; overflow:hidden!important;
+  }
+}
+</style>
