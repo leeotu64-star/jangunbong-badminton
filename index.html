@@ -3969,7 +3969,7 @@ body.customer-mode .jgbCourtBottom { left:16px!important; right:13px!important; 
 body.customer-mode .jgbCourtBottom>span { text-align:left!important; }
 </style>
 
-</body></html>
+
 
 <style id="JGB_AUTO_CUSTOMER_BADGE_CENTER_RIGHT_FIX">
 /* 자동 이용객 현황: 이용객 표시는 오른쪽으로, 코트 번호는 원형 안 정중앙 */
@@ -3998,3 +3998,51 @@ body.customer-mode .jgbCourtTop strong b{
   margin:0!important;
 }
 </style>
+<style id="JGB_100_PERCENT_LANDSCAPE_FIT">
+/* 브라우저 배율을 80%로 낮추지 않아도 일반 모니터 100%에서 한 화면에 잘 맞도록 세로 공간을 반응형으로 조정 */
+@media screen and (orientation:landscape) and (max-height:900px) and (min-width:900px) {
+  html, body { min-height:100%!important; }
+  body.customer-mode .jgbCustomerPage {
+    min-height:100vh!important; height:auto!important;
+    padding:clamp(8px,1.1vh,12px) clamp(10px,1.2vw,18px) clamp(8px,1vh,12px)!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
+  }
+  body.customer-mode .jgbHeader {
+    min-height:clamp(66px,9vh,82px)!important;
+    padding:clamp(7px,1vh,12px) clamp(12px,1.5vw,20px)!important;
+    gap:clamp(8px,1vw,14px)!important; border-radius:12px!important;
+  }
+  body.customer-mode .jgbLogo { width:clamp(42px,5.5vh,52px)!important; height:clamp(42px,5.5vh,52px)!important; font-size:clamp(22px,3vh,27px)!important; }
+  body.customer-mode .jgbTitle { font-size:clamp(20px,2.4vh,24px)!important; }
+  body.customer-mode .jgbStats { margin:clamp(6px,.9vh,9px) 0!important; gap:clamp(5px,.7vw,9px)!important; }
+  body.customer-mode .jgbStat { min-height:clamp(52px,7vh,64px)!important; padding:5px 8px!important; gap:3px!important; }
+  body.customer-mode .jgbStat strong, body.customer-mode .jgbStat b { font-size:clamp(19px,2.5vh,24px)!important; }
+  body.customer-mode .jgbMain { margin:0!important; }
+  body.customer-mode .jgbSection { margin-top:clamp(6px,.8vh,9px)!important; }
+  body.customer-mode .jgbSectionHeading { min-height:22px!important; margin:0 2px 6px!important; }
+  body.customer-mode .jgbSectionHeading>span { font-size:clamp(15px,1.9vh,18px)!important; }
+  body.customer-mode .jgbActiveGrid { gap:clamp(5px,.65vw,9px)!important; }
+  body.customer-mode .jgbCourtCard { height:clamp(112px,16vh,145px)!important; border-radius:11px!important; }
+  body.customer-mode .jgbCourtTop { height:clamp(30px,4vh,36px)!important; padding:0 8px!important; }
+  body.customer-mode .jgbCourtTop strong b { font-size:clamp(20px,3vh,25px)!important; }
+  body.customer-mode .jgbCourtInfo { top:clamp(30px,4vh,36px)!important; bottom:clamp(39px,5.2vh,48px)!important; padding:0 10px!important; }
+  body.customer-mode .jgbCourtInfo>span { font-size:clamp(13px,1.8vh,16px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(36px,5.4vh,46px)!important; }
+  body.customer-mode .jgbCourtBottom { height:clamp(39px,5.2vh,48px)!important; left:9px!important; right:9px!important; font-size:clamp(13px,1.8vh,16px)!important; }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(20px,3.2vh,25px)!important; }
+  body.customer-mode .jgbWaitingSection { margin-top:clamp(8px,1.1vh,12px)!important; }
+  body.customer-mode .jgbWaitGrid { gap:clamp(5px,.65vw,9px)!important; }
+  body.customer-mode .jgbWaitCard { min-height:clamp(88px,12vh,108px)!important; border-radius:10px!important; }
+  body.customer-mode .jgbWaitHead { height:clamp(29px,4vh,35px)!important; padding:0 9px!important; }
+  body.customer-mode .jgbWaitBody { min-height:0!important; gap:3px!important; padding:6px 9px!important; }
+  body.customer-mode .jgbWaitNames { gap:3px!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(10px,1.35vh,12px)!important; gap:4px!important; }
+  body.customer-mode .jgbWaitNames>div>b { width:18px!important; height:18px!important; }
+  body.customer-mode .jgbGuide { min-height:clamp(65px,9vh,82px)!important; margin:clamp(7px,.9vh,10px) 5px 0!important; }
+  body.customer-mode .jgbGuideText, body.customer-mode .jgbGuideNote { padding:7px 10px!important; }
+  body.customer-mode .jgbGuideText strong { font-size:clamp(15px,1.9vh,18px)!important; }
+  body.customer-mode .jgbGuideText p, body.customer-mode .jgbGuideNote p { font-size:clamp(10px,1.35vh,12px)!important; margin:3px 0!important; }
+}
+</style>
+
+</body></html>
