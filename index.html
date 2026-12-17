@@ -3970,3 +3970,31 @@ body.customer-mode .jgbCourtBottom>span { text-align:left!important; }
 </style>
 
 </body></html>
+
+<style id="JGB_AUTO_CUSTOMER_BADGE_CENTER_RIGHT_FIX">
+/* 자동 이용객 현황: 이용객 표시는 오른쪽으로, 코트 번호는 원형 안 정중앙 */
+body.customer-mode .jgbCourtInfo>strong{
+  left:calc(50% + 22px)!important;
+  transform:translate(-50%,-50%)!important;
+}
+body.customer-mode .jgbCourtTop strong{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+}
+body.customer-mode .jgbCourtTop strong b{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1!important;
+  border:2px solid currentColor!important;
+  border-radius:50%!important;
+  padding:0!important;
+  margin:0!important;
+}
+</style>
