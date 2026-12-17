@@ -4405,43 +4405,47 @@ body.customer-mode .jgbCourtTop strong b{
 }
 </style>
 
-<style id="JGB_LANDSCAPE_FINAL_35_35_15_15">
-/* 가로 와이드 최종 비율: 이용 35 / 대기 35 / 운영안내 15 / 여백 15 */
+<style id="JGB_LANDSCAPE_FINAL_130_ZOOM_LAYOUT">
+/* 130% 브라우저 확대 기준: 이용 35% / 대기 35% / 간격 15% / 운영안내 15%
+   기존 카드 디자인과 기능은 유지하고 화면 내 위치와 높이만 조정 */
 @media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbCustomerPage,
+  body.customer-mode #app {
+    height:100dvh!important; min-height:100dvh!important; overflow:hidden!important;
+  }
   body.customer-mode .jgbMain {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:35fr 35fr 15fr 15fr!important;
-    flex:1 1 0!important;
-    min-height:0!important;
-    height:auto!important;
-    gap:0!important;
-    overflow:hidden!important;
+    grid-template-rows:minmax(0,35fr) minmax(0,35fr) minmax(0,15fr) minmax(0,15fr)!important;
+    flex:1 1 0!important; min-height:0!important; height:auto!important;
+    gap:0!important; overflow:hidden!important;
   }
   body.customer-mode .jgbMain > .jgbSection,
   body.customer-mode .jgbMain > .jgbWaitingSection {
-    display:flex!important;
-    flex-direction:column!important;
-    flex:initial!important;
-    height:auto!important;
-    min-height:0!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:hidden!important;
-  }
-  body.customer-mode .jgbMain > .jgbGuide {
-    display:grid!important;
-    grid-row:3!important;
-    flex:initial!important;
-    width:auto!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    margin:.5vh .15vw 0!important;
-    overflow:hidden!important;
+    display:flex!important; flex-direction:column!important;
+    flex:initial!important; height:auto!important; min-height:0!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
   }
   body.customer-mode .jgbMain > .jgbSection:first-child { grid-row:1!important; }
   body.customer-mode .jgbMain > .jgbWaitingSection { grid-row:2!important; }
-  body.customer-mode .jgbMain > .jgbGuide { grid-row:3!important; }
+  /* 대기 제목과 카드 사이 간격 */
+  body.customer-mode .jgbWaitingSection .jgbSectionHeading {
+    flex:0 0 4.4vh!important; height:4.4vh!important;
+    margin:0 0 1.15vh!important; padding:0 .15vw!important;
+  }
+  body.customer-mode .jgbWaitingSection .jgbWaitGrid {
+    flex:1 1 0!important; min-height:0!important; height:auto!important;
+  }
+  /* 세 번째 15%는 대기 현황과 운영안내를 띄우는 빈 공간 */
+  body.customer-mode .jgbMain > .jgbGuide {
+    display:grid!important; grid-row:4!important;
+    align-self:stretch!important; justify-self:stretch!important;
+    flex:initial!important; width:auto!important; height:auto!important;
+    min-height:0!important; max-height:none!important;
+    margin:0 .15vw 0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { min-height:0!important; height:100%!important; }
 }
 </style>
