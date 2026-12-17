@@ -4404,3 +4404,44 @@ body.customer-mode .jgbCourtTop strong b{
   margin:0!important;
 }
 </style>
+
+<style id="JGB_LANDSCAPE_FINAL_35_35_15_15">
+/* 가로 와이드 최종 비율: 이용 35 / 대기 35 / 운영안내 15 / 여백 15 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:35fr 35fr 15fr 15fr!important;
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:auto!important;
+    gap:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    display:flex!important;
+    flex-direction:column!important;
+    flex:initial!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    display:grid!important;
+    grid-row:3!important;
+    flex:initial!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:.5vh .15vw 0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child { grid-row:1!important; }
+  body.customer-mode .jgbMain > .jgbWaitingSection { grid-row:2!important; }
+  body.customer-mode .jgbMain > .jgbGuide { grid-row:3!important; }
+}
+</style>
