@@ -1606,7 +1606,353 @@ body:has(.customerHeader) .waitRow > * {
   min-width:0!important;
 }
 </style>
-<style id="adminForceCleanFinal">.admin-main-clean{padding:16px 20px 28px!important;max-width:1800px!important}.admin-clean .panel{margin-bottom:10px!important;padding:12px 14px!important;border-radius:11px!important}.admin-clean .panel h2{font-size:17px!important;margin:0 0 3px!important}.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.admin-clean .hint{font-size:11px!important;margin:0!important}.admin-lock-panel .lockGrid{gap:8px!important}.admin-lock-panel .lockCard{padding:9px 10px!important;border-radius:9px!important}.admin-lock-panel .lockCard h3{font-size:15px!important;margin:0 0 4px!important}.admin-lock-panel .lockCard p{font-size:10px!important;margin:2px 0 6px!important}.admin-lock-panel .lockCard button{min-height:31px!important;padding:5px 7px!important;font-size:11px!important}.force-panel{border:2px solid #d6e1f0!important;background:#fff!important}.force-badge{background:#071b45;color:#fff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900;white-space:nowrap}.force-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.force-card{border:1px solid #d8e2ef;border-radius:9px;overflow:hidden;background:#f9fbfe;min-width:0}.force-card-head{height:36px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;font-weight:950;font-size:14px;background:#eef4fb;border-bottom:1px solid #dbe4ef}.force-card-head b{font-size:10px;color:#64748b}.force-card.court-1 .force-card-head{border-top:3px solid #079455}.force-card.court-2 .force-card-head{border-top:3px solid #1769e8}.force-card.court-3 .force-card-head{border-top:3px solid #6734d4}.force-card.court-4 .force-card-head{border-top:3px solid #f97316}.force-card.court-5 .force-card-head{border-top:3px solid #e51d35}.force-list{padding:5px}.force-row{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 5px;background:#fff;border:1px solid #e3e9f1;border-radius:6px;margin-bottom:4px}.force-row:last-child{margin-bottom:0}.active-row{background:#eef5ff;border-color:#bfd5f5}.force-info{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;column-gap:5px;min-width:0;align-items:center}.force-no{grid-row:1/3;font-size:10px;color:#52627a;text-align:center}.force-info strong{font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.force-info span{font-size:9px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.force-x{width:25px;height:25px;flex:0 0 25px;border:0;border-radius:6px;background:#e51e2a;color:#fff;font-size:15px;line-height:25px;font-weight:950;cursor:pointer}.empty-row{padding:10px 6px;text-align:center;color:#8a96a8;font-size:10px}.settings-grid-clean{display:grid;grid-template-columns:1.35fr .82fr .82fr;gap:8px}.settings-grid-clean .controlBox{padding:10px!important;border-radius:9px!important;background:#f9fbfe!important}.settings-grid-clean .controlBox h3{font-size:13px!important;margin:0 0 7px!important}.setting-lines>div{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:3px 0;border-bottom:1px solid #e9eef5}.setting-lines>div:last-child{border-bottom:0}.setting-lines>div>span{font-size:11px;font-weight:800}.setting-lines .stepper{gap:4px!important}.setting-lines .stepper button,.big-stepper button{width:28px!important;height:27px!important;font-size:15px!important}.setting-lines .stepper strong,.big-stepper strong{min-width:27px!important;font-size:15px!important}.setting-lines .stepper span,.big-stepper span{font-size:10px}.big-stepper{display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 0 8px}.setting-note{font-size:10px!important}.admin-clean .adminSave{margin-top:7px!important;padding:7px 12px!important;font-size:11px!important;min-width:0!important}.admin-actions{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}.admin-actions .save{padding:7px 12px;font-size:11px}.secondary-save{background:#1769e8!important}.reset-btn{background:#f57c00!important}.history-btn{background:#e51e2a!important}@media(max-width:1100px){.force-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.settings-grid-clean{grid-template-columns:1fr 1fr}.settings-grid-clean .controlBox:first-child{grid-column:1/-1}}@media(max-width:700px){.force-grid{grid-template-columns:1fr 1fr}.settings-grid-clean{grid-template-columns:1fr}.settings-grid-clean .controlBox:first-child{grid-column:auto}}</style></head><body>
+<style id="adminForceCleanFinal">.admin-main-clean{padding:16px 20px 28px!important;max-width:1800px!important}.admin-clean .panel{margin-bottom:10px!important;padding:12px 14px!important;border-radius:11px!important}.admin-clean .panel h2{font-size:17px!important;margin:0 0 3px!important}.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.admin-clean .hint{font-size:11px!important;margin:0!important}.admin-lock-panel .lockGrid{gap:8px!important}.admin-lock-panel .lockCard{padding:9px 10px!important;border-radius:9px!important}.admin-lock-panel .lockCard h3{font-size:15px!important;margin:0 0 4px!important}.admin-lock-panel .lockCard p{font-size:10px!important;margin:2px 0 6px!important}.admin-lock-panel .lockCard button{min-height:31px!important;padding:5px 7px!important;font-size:11px!important}.force-panel{border:2px solid #d6e1f0!important;background:#fff!important}.force-badge{background:#071b45;color:#fff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900;white-space:nowrap}.force-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.force-card{border:1px solid #d8e2ef;border-radius:9px;overflow:hidden;background:#f9fbfe;min-width:0}.force-card-head{height:36px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;font-weight:950;font-size:14px;background:#eef4fb;border-bottom:1px solid #dbe4ef}.force-card-head b{font-size:10px;color:#64748b}.force-card.court-1 .force-card-head{border-top:3px solid #079455}.force-card.court-2 .force-card-head{border-top:3px solid #1769e8}.force-card.court-3 .force-card-head{border-top:3px solid #6734d4}.force-card.court-4 .force-card-head{border-top:3px solid #f97316}.force-card.court-5 .force-card-head{border-top:3px solid #e51d35}.force-list{padding:5px}.force-row{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 5px;background:#fff;border:1px solid #e3e9f1;border-radius:6px;margin-bottom:4px}.force-row:last-child{margin-bottom:0}.active-row{background:#eef5ff;border-color:#bfd5f5}.force-info{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;column-gap:5px;min-width:0;align-items:center}.force-no{grid-row:1/3;font-size:10px;color:#52627a;text-align:center}.force-info strong{font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.force-info span{font-size:9px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.force-x{width:25px;height:25px;flex:0 0 25px;border:0;border-radius:6px;background:#e51e2a;color:#fff;font-size:15px;line-height:25px;font-weight:950;cursor:pointer}.empty-row{padding:10px 6px;text-align:center;color:#8a96a8;font-size:10px}.settings-grid-clean{display:grid;grid-template-columns:1.35fr .82fr .82fr;gap:8px}.settings-grid-clean .controlBox{padding:10px!important;border-radius:9px!important;background:#f9fbfe!important}.settings-grid-clean .controlBox h3{font-size:13px!important;margin:0 0 7px!important}.setting-lines>div{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:3px 0;border-bottom:1px solid #e9eef5}.setting-lines>div:last-child{border-bottom:0}.setting-lines>div>span{font-size:11px;font-weight:800}.setting-lines .stepper{gap:4px!important}.setting-lines .stepper button,.big-stepper button{width:28px!important;height:27px!important;font-size:15px!important}.setting-lines .stepper strong,.big-stepper strong{min-width:27px!important;font-size:15px!important}.setting-lines .stepper span,.big-stepper span{font-size:10px}.big-stepper{display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 0 8px}.setting-note{font-size:10px!important}.admin-clean .adminSave{margin-top:7px!important;padding:7px 12px!important;font-size:11px!important;min-width:0!important}.admin-actions{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}.admin-actions .save{padding:7px 12px;font-size:11px}.secondary-save{background:#1769e8!important}.reset-btn{background:#f57c00!important}.history-btn{background:#e51e2a!important}@media(max-width:1100px){.force-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.settings-grid-clean{grid-template-columns:1fr 1fr}.settings-grid-clean .controlBox:first-child{grid-column:1/-1}}@media(max-width:700px){.force-grid{grid-template-columns:1fr 1fr}.settings-grid-clean{grid-template-columns:1fr}.settings-grid-clean .controlBox:first-child{grid-column:auto}}</style>
+<style id="jgb-customer-clean-redesign">
+body.customer-mode{margin:0!important;background:#082238!important;color:#f2f8fc!important;min-height:100vh!important}
+body.customer-mode #app{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#082238!important;color:#f2f8fc!important}
+body.customer-mode .jgbCustomerPage{width:100%;min-height:100vh;box-sizing:border-box;padding:18px 20px 28px;background:radial-gradient(ellipse at 85% 0%,#16415a 0%,#0a2b43 42%,#061b2d 100%);font-family:Arial,"Malgun Gothic",sans-serif}
+body.customer-mode .jgbHeader{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:100px;padding:18px 24px;border:1px solid #37657a;border-radius:18px;background:rgba(13,48,70,.92);box-shadow:0 8px 24px #00111f55;box-sizing:border-box}
+body.customer-mode .jgbBrand{display:flex;align-items:center;gap:18px;min-width:0}
+body.customer-mode .jgbLogo{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-size:30px;background:linear-gradient(140deg,#2ce0c3,#0b829d);box-shadow:0 0 24px #22d7c055}
+body.customer-mode .jgbTitle{font-size:27px;line-height:1.25;font-weight:900;letter-spacing:-.5px;color:#f4f9fc}
+body.customer-mode .jgbSubtitle{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:1px;color:#9dc8d7}
+body.customer-mode .jgbHeaderRight{display:flex;align-items:center;gap:10px;flex-shrink:0}
+body.customer-mode .jgbClock{padding:10px 16px;border:1px solid #3d9eaa;border-radius:24px;background:#0d5268;color:#e4faff;font-size:12px;font-weight:800;white-space:nowrap}
+body.customer-mode .jgbAdminBtn{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:10px;background:#1769d2;color:#fff!important;text-decoration:none!important;font-size:13px;font-weight:900;white-space:nowrap}
+body.customer-mode .jgbStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+body.customer-mode .jgbStat{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #315d73;border-radius:15px;background:rgba(15,49,70,.9);box-shadow:inset 0 1px #ffffff0a}
+body.customer-mode .jgbStat>span{font-size:12px;color:#a9cbd8;font-weight:700}
+body.customer-mode .jgbStat>strong{font-size:27px;line-height:1;color:#fff;font-weight:900}
+body.customer-mode .jgbStat>strong small{font-size:10px;color:#8ed9e6;margin-left:5px}
+body.customer-mode .jgbMain{width:100%;margin:0 auto}
+body.customer-mode .jgbSection{margin-top:12px}
+body.customer-mode .jgbSectionHeading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;padding-left:12px;border-left:4px solid #35d7c4;min-height:25px}
+body.customer-mode .jgbSectionHeading>span{font-size:20px;font-weight:900;color:#f1f8fb}
+body.customer-mode .jgbSectionHeading small{font-size:10px;color:#83aebf;letter-spacing:.5px}
+body.customer-mode .jgbActiveGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body.customer-mode .jgbCourtCard{height:154px;min-width:0;box-sizing:border-box;overflow:hidden;position:relative;border:1px solid color-mix(in srgb,var(--court) 75%,#8aa8b8);border-top:4px solid var(--court);border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--court) 17%,#12384d),#0d293e 72%);box-shadow:0 5px 16px #00111f55}
+body.customer-mode .jgbCourtCard:after{content:"";position:absolute;width:105px;height:105px;right:-35px;bottom:-55px;border:12px solid color-mix(in srgb,var(--court) 22%,transparent);border-radius:50%;pointer-events:none}
+body.customer-mode .jgbCourtTop{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #ffffff16}
+body.customer-mode .jgbCourtTop strong{font-size:12px;color:var(--court);font-weight:900}
+body.customer-mode .jgbCourtTop strong b{font-size:27px}
+body.customer-mode .jgbStatus{padding:5px 10px;border:1px solid color-mix(in srgb,var(--court) 55%,#507185);border-radius:20px;color:#d8f5f7;font-size:10px;font-weight:800}
+body.customer-mode .jgbCourtInfo{position:absolute;left:0;right:0;top:42px;bottom:58px;padding:0 16px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
+body.customer-mode .jgbCourtInfo>span{display:block;flex:0 0 auto;text-align:left;font-size:19px;line-height:1.1;color:#a9c6d1;font-weight:900;white-space:nowrap}
+body.customer-mode .jgbCourtInfo>strong{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:76px;height:100%;margin:0;text-align:center;font-size:54px;line-height:1;color:#fff;font-weight:950;white-space:nowrap}
+body.customer-mode .jgbCourtInfo>strong small{font-size:12px;color:#b9d0d9}
+body.customer-mode .jgbCourtBottom{position:absolute;left:13px;right:13px;bottom:0;height:58px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 0 2px;box-sizing:border-box;border-top:1px solid #ffffff25;font-size:19px;color:#a9c6d1;font-weight:900;text-align:left;white-space:nowrap}
+body.customer-mode .jgbCourtBottom>span{display:block;flex:0 0 auto;text-align:left}
+body.customer-mode .jgbCourtBottom b{width:auto;height:auto;flex:0 0 auto;display:block;align-items:initial;justify-content:initial;box-sizing:border-box;border:0;border-radius:0;background:transparent;font-size:29px;line-height:1;color:var(--court);font-weight:950;text-align:right;position:relative;z-index:1;padding:0}
+body.customer-mode .jgbWaitingSection{margin-top:20px}
+body.customer-mode .jgbWaitGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body.customer-mode .jgbWaitCard{min-width:0;min-height:132px;overflow:hidden;border:1px solid #315d73;border-radius:14px;background:rgba(13,43,63,.92);box-shadow:0 4px 14px #00111f44}
+body.customer-mode .jgbWaitHead{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #31546a}
+body.customer-mode .jgbWaitHead strong{font-size:13px;color:var(--court);font-weight:900}
+body.customer-mode .jgbWaitHead>b{font-size:12px;color:#e5f2f6}
+body.customer-mode .jgbWaitBody{min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 13px;box-sizing:border-box}
+body.customer-mode .jgbWaitBody>strong{font-size:13px;color:#edf7fa}
+body.customer-mode .jgbWaitBody>span{font-size:11px;color:#91b3c2}
+body.customer-mode .jgbWaitNames{display:flex;flex-direction:column;gap:5px}
+body.customer-mode .jgbWaitNames>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px;color:#eaf5f8}
+body.customer-mode .jgbWaitNames>div>b{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--court) 20%,#12384d);color:var(--court)}
+body.customer-mode .jgbWaitNames small{color:#9dbac7}
+body.customer-mode .jgbGuide{display:grid;grid-template-columns:1.2fr 1fr 1fr;min-height:108px;margin:14px 8px 0;overflow:hidden;border:1px solid #315d73;border-radius:14px;background:rgba(13,47,68,.95)}
+body.customer-mode .jgbGuidePhoto{position:relative;min-height:108px;background:linear-gradient(90deg,#061c2b22,#061c2b88),url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1000&q=75") center 48%/cover no-repeat}
+body.customer-mode .jgbGuidePhoto span{position:absolute;left:14px;bottom:10px;font-size:9px;letter-spacing:1.5px;color:#e6f5f8}
+body.customer-mode .jgbGuideText,body.customer-mode .jgbGuideNote{display:flex;flex-direction:column;justify-content:center;padding:15px 20px;box-sizing:border-box}
+body.customer-mode .jgbGuideText{border-right:1px solid #315d73}
+body.customer-mode .jgbGuideText small,body.customer-mode .jgbGuideNote small{font-size:10px;font-weight:900;letter-spacing:1px;color:#52d6c7}
+body.customer-mode .jgbGuideText strong{margin-top:5px;font-size:16px;color:#f0f8fb}
+body.customer-mode .jgbGuideText p,body.customer-mode .jgbGuideNote p{margin:5px 0 0;font-size:10px;line-height:1.6;color:#a9c5d0}
+@media(max-width:1050px){
+ body.customer-mode .jgbHeader{flex-wrap:wrap}
+ body.customer-mode .jgbStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.customer-mode .jgbActiveGrid,body.customer-mode .jgbWaitGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.customer-mode .jgbGuide{grid-template-columns:1fr 1fr}
+ body.customer-mode .jgbGuidePhoto{grid-column:1/-1}
+}
+@media(max-width:600px){
+ body.customer-mode .jgbCustomerPage{padding:8px}
+ body.customer-mode .jgbHeader{padding:12px;gap:12px}
+ body.customer-mode .jgbTitle{font-size:19px}
+ body.customer-mode .jgbLogo{width:46px;height:46px}
+ body.customer-mode .jgbHeaderRight{width:100%;justify-content:flex-end}
+ body.customer-mode .jgbStats{gap:6px}
+ body.customer-mode .jgbStat{min-height:66px}
+ body.customer-mode .jgbStat>strong{font-size:22px}
+ body.customer-mode .jgbActiveGrid,body.customer-mode .jgbWaitGrid{grid-template-columns:1fr 1fr;gap:7px}
+ body.customer-mode .jgbCourtCard{height:145px}
+ body.customer-mode .jgbSectionHeading>span{font-size:16px}
+ body.customer-mode .jgbSectionHeading small{font-size:8px}
+ body.customer-mode .jgbGuide{grid-template-columns:1fr}
+ body.customer-mode .jgbGuidePhoto{grid-column:auto}
+ body.customer-mode .jgbGuideText{border-right:0;border-bottom:1px solid #315d73}
+}
+</style>
+
+
+<style id="JGB_LANDSCAPE_WIDE_FIXED_LAYOUT">
+/* 가로 와이드 모니터 전용: 150~200% 확대에서도 한 화면 고정 */
+@media (orientation: landscape) and (min-width: 900px) {
+  html, body {
+    width:100%!important; height:100%!important; min-height:100%!important;
+    margin:0!important; overflow:hidden!important;
+  }
+  body.customer-mode, body.customer-mode #app {
+    width:100%!important; height:100dvh!important; min-height:100dvh!important;
+    max-width:none!important; margin:0!important; padding:0!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important; flex-direction:column!important;
+    width:100%!important; height:100dvh!important; min-height:0!important;
+    padding:clamp(7px,1.15vh,14px) clamp(9px,1.1vw,18px)!important;
+    gap:clamp(5px,.75vh,10px)!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 clamp(58px,8.2vh,82px)!important; min-height:0!important;
+    height:clamp(58px,8.2vh,82px)!important;
+    padding:clamp(6px,.8vh,12px) clamp(12px,1.2vw,22px)!important;
+    gap:12px!important; border-radius:13px!important;
+  }
+  body.customer-mode .jgbLogo {
+    width:clamp(40px,5.2vh,56px)!important;
+    height:clamp(40px,5.2vh,56px)!important; font-size:clamp(22px,2.5vh,30px)!important;
+  }
+  body.customer-mode .jgbTitle { font-size:clamp(19px,2.05vw,29px)!important; }
+  body.customer-mode .jgbSubtitle { margin-top:2px!important; font-size:clamp(9px,.85vw,13px)!important; }
+  body.customer-mode .jgbClock, body.customer-mode .jgbAdminBtn {
+    padding:7px 12px!important; font-size:clamp(10px,.9vw,14px)!important;
+  }
+  body.customer-mode .jgbStats {
+    flex:0 0 clamp(48px,7.3vh,68px)!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:clamp(5px,.55vw,9px)!important; margin:0!important;
+  }
+  body.customer-mode .jgbStat {
+    min-height:0!important; height:100%!important; gap:3px!important;
+    border-radius:10px!important;
+  }
+  body.customer-mode .jgbStat>span { font-size:clamp(9px,.78vw,12px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(18px,1.65vw,25px)!important; }
+  body.customer-mode .jgbMain {
+    display:flex!important; flex:1 1 auto!important; flex-direction:column!important;
+    min-height:0!important; height:auto!important; margin:0!important;
+    overflow:hidden!important; gap:clamp(5px,.7vh,9px)!important;
+  }
+  body.customer-mode .jgbSection { margin:0!important; min-height:0!important; }
+  body.customer-mode .jgbSectionHeading {
+    min-height:clamp(19px,2.5vh,25px)!important;
+    margin:0 2px clamp(3px,.45vh,6px)!important;
+    padding-left:9px!important; border-left-width:3px!important;
+  }
+  body.customer-mode .jgbSectionHeading>span { font-size:clamp(13px,1.15vw,18px)!important; }
+  body.customer-mode .jgbSectionHeading small { font-size:clamp(8px,.7vw,11px)!important; }
+  body.customer-mode .jgbActiveGrid {
+    display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbCourtCard {
+    height:clamp(105px,17vh,158px)!important; min-height:0!important;
+    border-radius:11px!important;
+  }
+  body.customer-mode .jgbCourtTop {
+    height:clamp(28px,3.6vh,38px)!important; padding:0 9px!important;
+  }
+  body.customer-mode .jgbCourtTop strong { font-size:clamp(10px,.9vw,14px)!important; }
+  body.customer-mode .jgbCourtTop strong b { font-size:clamp(20px,1.9vw,29px)!important; }
+  body.customer-mode .jgbStatus { padding:4px 8px!important; font-size:clamp(8px,.72vw,11px)!important; }
+  body.customer-mode .jgbCourtInfo {
+    top:clamp(28px,3.6vh,38px)!important;
+    bottom:clamp(36px,4.7vh,48px)!important; padding:0 10px!important;
+  }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom { font-size:clamp(11px,1.05vw,16px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(30px,3.2vw,49px)!important; }
+  body.customer-mode .jgbCourtBottom {
+    height:clamp(36px,4.7vh,48px)!important; left:9px!important; right:9px!important;
+    padding:0 4px!important; gap:5px!important;
+  }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(17px,1.9vw,28px)!important; }
+  body.customer-mode .jgbWaitingSection {
+    display:flex!important; flex:1 1 0!important; flex-direction:column!important;
+    min-height:0!important; margin:0!important;
+  }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important; flex:1 1 auto!important; min-height:0!important;
+    height:auto!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbWaitCard {
+    display:flex!important; flex-direction:column!important;
+    min-width:0!important; min-height:0!important; height:100%!important;
+    border-radius:10px!important;
+  }
+  body.customer-mode .jgbWaitHead {
+    flex:0 0 clamp(27px,3.5vh,36px)!important; height:auto!important; padding:0 9px!important;
+  }
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(10px,.85vw,13px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(9px,.75vw,12px)!important; }
+  body.customer-mode .jgbWaitBody {
+    flex:1 1 auto!important; min-height:0!important; padding:clamp(5px,.65vh,9px)!important;
+    gap:4px!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(11px,1vw,15px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(9px,.8vw,12px)!important; }
+  body.customer-mode .jgbWaitNames { gap:clamp(3px,.45vh,6px)!important; }
+  body.customer-mode .jgbWaitNames>div {
+    grid-template-columns:clamp(17px,1.6vw,23px) minmax(0,1fr) auto!important;
+    gap:5px!important; font-size:clamp(10px,.9vw,14px)!important;
+  }
+  body.customer-mode .jgbWaitNames>div>b {
+    width:clamp(17px,1.6vw,23px)!important; height:clamp(17px,1.6vw,23px)!important;
+  }
+  body.customer-mode .jgbWaitNames small { font-size:clamp(8px,.7vw,11px)!important; }
+  body.customer-mode .jgbGuide {
+    flex:0 0 clamp(54px,8vh,78px)!important; min-height:0!important;
+    height:clamp(54px,8vh,78px)!important; margin:0 2px!important;
+    grid-template-columns:1.05fr 1fr 1fr!important; border-radius:10px!important;
+  }
+  body.customer-mode .jgbGuidePhoto { min-height:0!important; }
+  body.customer-mode .jgbGuidePhoto span { left:9px!important; bottom:6px!important; font-size:clamp(7px,.6vw,9px)!important; }
+  body.customer-mode .jgbGuideText, body.customer-mode .jgbGuideNote {
+    min-width:0!important; padding:5px 10px!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuideText small, body.customer-mode .jgbGuideNote small {
+    font-size:clamp(8px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbGuideText strong { margin-top:2px!important; font-size:clamp(11px,.95vw,14px)!important; }
+  body.customer-mode .jgbGuideText p, body.customer-mode .jgbGuideNote p {
+    margin-top:2px!important; font-size:clamp(8px,.65vw,10px)!important; line-height:1.25!important;
+  }
+}
+</style>
+
+
+<style id="JGB_LANDSCAPE_FULL_VIEWPORT_WITH_GUIDE">
+/* 가로 와이드 화면: 헤더·통계·이용현황·대기현황·운영안내를
+   전체 화면 높이 안에 함께 배치. 운영안내 높이를 먼저 확보한 뒤
+   남은 본문 높이를 이용/대기 영역에 1:1로 배분합니다. */
+@media (orientation:landscape) and (min-height:480px) {
+  html, body {
+    width:100%!important; height:100%!important; min-height:100%!important;
+    margin:0!important; overflow:hidden!important;
+  }
+  body.customer-mode, body.customer-mode #app {
+    width:100%!important; height:100dvh!important; min-height:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important; flex-direction:column!important;
+    width:100%!important; height:100dvh!important; min-height:0!important;
+    padding:clamp(6px,.8vh,12px) clamp(8px,.8vw,14px)!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 clamp(58px,8vh,88px)!important;
+    min-height:0!important; height:clamp(58px,8vh,88px)!important;
+    padding:clamp(6px,.8vh,12px) clamp(10px,1vw,18px)!important;
+    gap:10px!important;
+  }
+  body.customer-mode .jgbLogo { width:clamp(38px,5vh,54px)!important; height:clamp(38px,5vh,54px)!important; }
+  body.customer-mode .jgbTitle { font-size:clamp(17px,1.55vw,27px)!important; }
+  body.customer-mode .jgbSubtitle { font-size:clamp(9px,.75vw,13px)!important; }
+  body.customer-mode .jgbStats {
+    flex:0 0 clamp(52px,8vh,82px)!important;
+    min-height:0!important; height:clamp(52px,8vh,82px)!important;
+    margin:clamp(5px,.7vh,9px) 0!important;
+    gap:clamp(5px,.6vw,10px)!important;
+  }
+  body.customer-mode .jgbStat { min-height:0!important; height:100%!important; gap:3px!important; }
+  body.customer-mode .jgbStat>span { font-size:clamp(10px,.8vw,14px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(19px,1.8vw,30px)!important; }
+  body.customer-mode .jgbMain {
+    display:flex!important; flex:1 1 0!important; flex-direction:column!important;
+    min-height:0!important; width:100%!important; margin:0!important;
+    overflow:hidden!important; gap:clamp(5px,.65vh,9px)!important;
+  }
+  body.customer-mode .jgbSection {
+    display:flex!important; flex:1 1 0!important; flex-direction:column!important;
+    min-height:0!important; height:auto!important; margin:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbSectionHeading {
+    flex:0 0 clamp(22px,3vh,31px)!important;
+    min-height:0!important; height:clamp(22px,3vh,31px)!important;
+    margin:0 2px clamp(3px,.45vh,6px)!important;
+  }
+  body.customer-mode .jgbSectionHeading>span { font-size:clamp(13px,1.15vw,20px)!important; }
+  body.customer-mode .jgbSectionHeading small { font-size:clamp(8px,.65vw,11px)!important; }
+  body.customer-mode .jgbActiveGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important;
+    height:auto!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbCourtCard {
+    width:100%!important; height:100%!important; min-height:0!important;
+    max-height:none!important; box-sizing:border-box!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbCourtTop { height:clamp(30px,4vh,43px)!important; padding:0 clamp(5px,.65vw,10px)!important; }
+  body.customer-mode .jgbCourtInfo {
+    top:clamp(30px,4vh,43px)!important; bottom:clamp(38px,5vh,54px)!important;
+    padding:0 clamp(5px,.7vw,11px)!important;
+  }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom { font-size:clamp(10px,.95vw,16px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(23px,2.5vw,42px)!important; }
+  body.customer-mode .jgbCourtBottom {
+    height:clamp(38px,5vh,54px)!important; left:clamp(4px,.6vw,9px)!important;
+    right:clamp(4px,.6vw,9px)!important; padding:0 4px!important;
+  }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(14px,1.55vw,24px)!important; }
+  body.customer-mode .jgbWaitingSection { flex:1 1 0!important; min-height:0!important; }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important;
+    height:auto!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important; gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbWaitCard {
+    display:flex!important; flex-direction:column!important; width:100%!important;
+    height:100%!important; min-width:0!important; min-height:0!important;
+    max-height:none!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitHead { flex:0 0 clamp(25px,3.3vh,36px)!important; height:auto!important; padding:0 clamp(5px,.6vw,9px)!important; }
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(9px,.8vw,13px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(8px,.7vw,11px)!important; }
+  body.customer-mode .jgbWaitBody {
+    display:flex!important; flex:1 1 0!important; min-height:0!important;
+    justify-content:center!important; align-items:flex-start!important;
+    padding:clamp(5px,.7vh,9px)!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(10px,.95vw,15px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(8px,.72vw,12px)!important; }
+  body.customer-mode .jgbWaitNames { gap:clamp(4px,.6vh,7px)!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(9px,.85vw,13px)!important; }
+  body.customer-mode .jgbWaitNames>div>b { width:clamp(17px,2vh,22px)!important; height:clamp(17px,2vh,22px)!important; }
+  /* 운영안내는 숨기지 않고 화면 높이의 일부를 반드시 확보 */
+  body.customer-mode .jgbGuide {
+    display:grid!important; flex:0 0 clamp(66px,11vh,104px)!important;
+    min-height:0!important; height:clamp(66px,11vh,104px)!important;
+    max-height:none!important; margin:0 4px!important; overflow:hidden!important;
+    grid-template-columns:1.2fr 1fr 1fr!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { min-height:0!important; height:100%!important; }
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { padding:clamp(4px,.65vh,8px) clamp(6px,.7vw,10px)!important; }
+  body.customer-mode .jgbGuidePhoto span { left:7px!important; bottom:5px!important; font-size:clamp(7px,.55vw,9px)!important; }
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small { font-size:clamp(8px,.65vw,11px)!important; }
+  body.customer-mode .jgbGuideText strong { margin-top:2px!important; font-size:clamp(11px,.9vw,15px)!important; }
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p { margin-top:2px!important; font-size:clamp(8px,.65vw,11px)!important; line-height:1.25!important; }
+}
+</style>
+
+</head><body>
 <div id="app"></div>
 <script>
 /* Supabase 요청 절감: 고객/대기 화면 자동 조회를 60초로 완화하고 오류 시 조회 간격을 단계적으로 늘림하고, 등록 화면 최초 설정 조회를 1회로 통합합니다.
@@ -2082,28 +2428,47 @@ function route(){
 }
 
 function customer(){
+  document.body.classList.add("customer-mode");
   const app=document.getElementById("app");
   app.innerHTML=`
-  <header class="customerHeader">
-    <div class="customerBrand">
-      <div class="brandIcon">🏸</div>
-      <div><div class="brand">장군봉 실내배드민턴장</div><div class="sub">실시간 대기 현황</div></div>
-    </div>
-    <div class="customerStats" id="stats"></div>
-    <div class="customerRight"><div id="clock"></div><a class="customerAdminBtn" href="?page=admin">관리자</a></div>
-  </header>
-  <main class="customerWrap">
-    <section>
-      <div class="displaySectionTitle">이용 중 코트 현황</div>
-      <div class="activeCourts" id="activeCourts"></div>
-    </section>
-    <section class="waitDashboard">
-      <div class="waitDashboardTitle">대기 현황
-        <small>대기 순서는 등록 순서이며, 게임 완료 또는 취소 시 자동으로 다음 대기가 적용됩니다.</small>
-      </div>
-      <div class="waitGrid" id="waitGrid"></div>
-    </section>
-  </main>`;
+    <div class="jgbCustomerPage">
+      <header class="jgbHeader">
+        <div class="jgbBrand">
+          <div class="jgbLogo">🏸</div>
+          <div>
+            <div class="jgbTitle">장군봉 실내배드민턴장</div>
+            <div class="jgbSubtitle">실시간 대기 현황 · COURT CONTROL</div>
+          </div>
+        </div>
+        <div class="jgbHeaderRight">
+          <div id="clock" class="jgbClock"></div>
+          <a class="jgbAdminBtn" href="?page=admin">관리자</a>
+        </div>
+      </header>
+      <section class="jgbStats" id="stats"></section>
+      <main class="jgbMain">
+        <section class="jgbSection">
+          <div class="jgbSectionHeading"><span>코트별 이용 현황</span><small>COURT STATUS · 5 COURTS</small></div>
+          <div class="jgbActiveGrid" id="activeCourts"></div>
+        </section>
+        <section class="jgbSection jgbWaitingSection">
+          <div class="jgbSectionHeading"><span>코트별 대기 현황</span><small>WAITING LIST · LIVE OVERVIEW</small></div>
+          <div class="jgbWaitGrid" id="waitGrid"></div>
+        </section>
+        <section class="jgbGuide">
+          <div class="jgbGuidePhoto"><span>BADMINTON / EQUIPMENT</span></div>
+          <div class="jgbGuideText">
+            <small>FACILITY GUIDE</small>
+            <strong>코트 이용 안내</strong>
+            <p>대기 등록 순서에 따라 코트별 이용 현황이 표시됩니다.<br>대기팀 등록 시 해당 코트 흐름에 순서대로 표시됩니다.</p>
+          </div>
+          <div class="jgbGuideNote">
+            <small>운영 안내</small>
+            <p>코트별 대기팀 현황을 한눈에 확인하세요.</p>
+          </div>
+        </section>
+      </main>
+    </div>`;
   renderCustomer(cloneDef());
   sub(renderCustomer);
   const tick=()=>{
@@ -2111,7 +2476,13 @@ function customer(){
     if(el) el.textContent=new Date().toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit"});
   };
   tick(); setInterval(tick,1000);
+  const updateRemaining=()=>document.querySelectorAll("[data-remain-end]").forEach(el=>{
+    const endAt=Number(el.getAttribute("data-remain-end")||0);
+    el.textContent=endAt?Math.max(0,Math.ceil((endAt-Date.now())/60000))+"분":"—";
+  });
+  updateRemaining(); setInterval(updateRemaining,60000);
 }
+
 
 async function forceRemoveWait(courtId,ticketId){
   try{
@@ -2130,78 +2501,51 @@ async function forceRemoveWait(courtId,ticketId){
 }
 
 function renderCustomer(s){
-  const stats=document.getElementById("stats"), activeEl=document.getElementById("activeCourts"), waitEl=document.getElementById("waitGrid");
+  const stats=document.getElementById("stats");
+  const activeEl=document.getElementById("activeCourts");
+  const waitEl=document.getElementById("waitGrid");
   if(!stats||!activeEl||!waitEl)return;
-  const activeCount=s.courts.filter(c=>c.active).length;
-  const waitCount=s.courts.reduce((n,c)=>n+(c.queue||[]).length,0);
-  const peopleCount=s.courts.reduce((n,c)=>
-    n+(c.queue||[]).reduce((m,x)=>m+Number(x.people||x.count||1),0),0);
+  const courtList=(s.courts||[]).slice(0,5);
+  const colors=["#20d6b0","#48aaff","#b18aff","#ffb34d","#ff7189"];
+  const activeCount=courtList.filter(c=>c.active).length;
+  const waitCount=courtList.reduce((n,c)=>n+(c.queue||[]).length,0);
+  const peopleCount=courtList.reduce((n,c)=>n+(c.queue||[]).reduce((m,x)=>m+Number(x.people||x.count||1),0),0);
   stats.innerHTML=`
-    <div class="topStat"><span style="color:#145fe5">▣</span><div><small>전체 코트</small><b>5 개</b></div></div>
-    <div class="topStat"><span style="color:#07854b">👥</span><div><small>이용 중 코트</small><b>${activeCount} 개</b></div></div>
-    <div class="topStat"><span style="color:#ff7900">👥</span><div><small>대기 중 팀</small><b>${waitCount} 팀</b></div></div>
-    <div class="topStat"><span style="color:#6332d7">👥</span><div><small>전체 대기 인원</small><b>${peopleCount} 명</b></div></div>`;
-
-  activeEl.innerHTML=s.courts.map((c,i)=>{
-    const a=c.active,color=colors[i];
-    const q=c.queue||[];
-    let firstWaitSec=0;
-    if(a?.endAt) firstWaitSec=Math.max(0,Math.ceil((Number(a.endAt)-Date.now())/1000));
-    return `<article class="activeCard" style="--court:${color}">
-      <div class="activeHead">
-        <span><b class="activeNum" style="background:${color}">${c.id}</b> ${c.id}번 코트</span>
-        <strong class="status" style="background:${a?color:'#718096'}">${a?'이용중':'대기중'}</strong>
+    <div class="jgbStat"><span>전체 코트</span><strong>05 <small>COURTS</small></strong></div>
+    <div class="jgbStat"><span>이용 중 코트</span><strong>${activeCount} <small>IN USE</small></strong></div>
+    <div class="jgbStat"><span>대기 팀</span><strong>${waitCount} <small>TEAMS</small></strong></div>
+    <div class="jgbStat"><span>전체 대기 인원</span><strong>${peopleCount} <small>PEOPLE</small></strong></div>`;
+  activeEl.innerHTML=courtList.map((c,i)=>{
+    const color=colors[i], a=c.active;
+    const endAt=Number(a?.endAt||0);
+    const remain=endAt?Math.max(0,Math.ceil((endAt-Date.now())/60000)):null;
+    const currentTeam=a?(a.nickname||a.teamName||"이용 중"):"—";
+    const isFifthCourtA = i===4 && String(currentTeam).trim()==="A";
+    return `<article class="jgbCourtCard${isFifthCourtA?" court-five-a":""}" style="--court:${color}">
+      <div class="jgbCourtTop">
+        <strong><b>${Number(c.id)}</b>번 코트</strong>
+        <span class="jgbStatus">${a?"이용 중":"이용 가능"}</span>
       </div>
-      <div class="activeBody">
-        ${a?`
-          <div class="activeMain">
-            <div class="activeTeam">${esc(a.nickname)}</div>
-            <div class="activeGameBox">
-              <div class="activeGameLabel">게임 방식</div>
-              <div class="activeGame">${esc(a.game)}</div>
-            </div>
-          </div>
-          <div class="activeLabel">이용 시간</div>
-          <div class="activeTime" style="color:${color}">${a.startTime||tm(a.startAt)} ~ ${a.endTime||tm(a.endAt)}</div>
-          <div style="margin-top:10px;padding:9px;background:${color}12;border:1px solid ${color}55;border-radius:9px">
-            <div style="font-size:10px;color:#53657c">남은 시간</div>
-            <div style="font-size:23px;font-weight:950;color:${color}">${left(a.endAt)}</div>
-          </div>`
-        :`
-          <div style="font-size:11px;font-weight:800;color:#53657c;margin-top:8px">현재 대기 팀</div>
-          <div class="activeTeam">없음</div>
-          <div class="activeLabel">예상 대기 시간</div>
-          <div class="activeTime" style="color:${color}">${q.length?'약 '+Math.floor(firstWaitSec/60)+'분':'대기 없음'}</div>`}
-        <div class="courtGraphic" style="--court:${color}"><i></i><i></i><i></i>${a?'<span>🏸</span>':''}</div>
+      <div class="jgbCourtInfo">
+        <span>현재 이용</span>
+        <strong>${esc(currentTeam)}</strong>
+      </div>
+      <div class="jgbCourtBottom"><span>잔여시간</span><b data-remain-end="${endAt}">${remain===null?"—":remain+"분"}</b></div>
+    </article>`;
+  }).join("");
+  waitEl.innerHTML=courtList.map((c,i)=>{
+    const color=colors[i], q=c.queue||[];
+    return `<article class="jgbWaitCard" style="--court:${color}">
+      <div class="jgbWaitHead"><strong>${String(c.id).padStart(2,"0")}번 코트</strong><b>총 ${q.length}팀</b></div>
+      <div class="jgbWaitBody">
+        ${q.length?`<div class="jgbWaitNames">${q.slice(0,5).map((x,j)=>`<div><b>${j+1}</b><span>${esc(x.nickname)}</span><small>${esc(x.game||"")}</small></div>`).join("")}</div>`:
+        `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
       </div>
     </article>`;
   }).join("");
-
-  waitEl.innerHTML=s.courts.map((c,i)=>{
-    const q=c.queue||[],color=colors[i];
-    let activeRemainSec=0;
-    if(c.active?.endAt){
-      activeRemainSec=Math.max(0,Math.ceil((Number(c.active.endAt)-Date.now())/1000));
-    }
-    return `<article class="waitCard" style="--court:${color}">
-      <div class="waitCardTitle">${c.id}번 코트 대기 현황 <span>(총 ${q.length}팀)</span></div>
-      <div class="waitTableHead"><span>순번</span><span>팀명</span><span>게임 방식</span><span>예상 대기시간</span></div>
-      ${q.length?q.slice(0,5).map((x,j)=>{
-        let waitSec=activeRemainSec;
-        for(let k=0;k<j;k++) waitSec+=Number(s.settings?.[q[k].game]||15)*60;
-        waitSec=Math.max(0,waitSec);
-        const wm=Math.floor(waitSec/60), ws=waitSec%60;
-        const waitText=wm>0?`${wm}분 ${String(ws).padStart(2,"0")}초`:`${ws}초`;
-        return `<div class="waitRow" style="grid-template-columns:13.07% 22.39% 27.45% 37.09%!important"><div class="waitControl" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"><b style="background:${color}22;color:${color}">${j+1}</b></div><strong>${esc(x.nickname)}</strong><span>${esc(x.game)}</span><em>${waitText}</em></div>`;
-      }).join(""):`<div class="waitEmpty"><div class="emptyFace" style="color:${color}">☺</div><b>대기 중인 팀이 없습니다.</b></div>`}
-    </article>`;
-  }).join("")+`
-    <aside class="displayNotice">
-      <div><b>① 안내사항</b><span>대기 등록 순서에 따라 다음 팀이 <strong>자동으로 진행됩니다.</strong></span></div>
-      <div><b>② 대기 예상 시간</b><span>현재 설정된 게임 시간을 기준으로 <strong>실시간 산정됩니다.</strong></span></div>
-      <div><b>③ 이용 안내</b><span>코트 이용 현황은 <strong>실시간으로 업데이트됩니다.</strong></span></div>
-    </aside>`;
 }
+
+
 async function register(){
 
   const app=document.getElementById("app");
@@ -3657,28 +4001,667 @@ body.customer-display .activeTime{
 </style>
 
 
-
-<style id="JGB_COURT5_ACTIVE_BOX_ENLARGE">
-/* 5번 코트 이용중 표시 영역 확대: 기존 색상/효과/기능 유지 */
-body:has(.customerHeader) .activeCourts > .activeCard:nth-child(5),
-body.customer-display .activeCourts > .activeCard:nth-child(5){
-  height:300px!important;
-}
-body:has(.customerHeader) .activeCard:nth-child(5) .activeBody,
-body.customer-display .activeCard:nth-child(5) .activeBody{
-  padding:8px 10px!important;
-}
-body:has(.customerHeader) .activeCard:nth-child(5) .activeMain,
-body.customer-display .activeCard:nth-child(5) .activeMain{
-  min-height:126px!important;
-  align-items:center!important;
-}
-body:has(.customerHeader) .activeCard:nth-child(5) .activeTeam,
-body.customer-display .activeCard:nth-child(5) .activeTeam{
-  font-size:96px!important;
-  line-height:1!important;
-  color:#fff!important;
+<style id="JGB_PORTRAIT_MONITOR_FULL_HEIGHT_FIX">
+/* 세로형 안내 모니터 전용: 기존 색상·카드 디자인·5코트·기능은 유지하고
+   화면 아래의 빈 공간을 코트 이용/대기 현황 카드가 채우도록 높이만 재배치 */
+@media (orientation: portrait) and (min-height: 850px) {
+  html, body {
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode {
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode #app {
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    padding:clamp(10px,1.3vh,20px) clamp(12px,1.6vw,24px)!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 auto!important;
+    min-height:clamp(82px,8vh,112px)!important;
+    padding:clamp(10px,1.3vh,18px) clamp(12px,1.7vw,24px)!important;
+  }
+  body.customer-mode .jgbStats {
+    flex:0 0 auto!important;
+    margin:clamp(8px,1.1vh,16px) 0!important;
+    gap:clamp(6px,.8vw,10px)!important;
+  }
+  body.customer-mode .jgbStat {
+    min-height:clamp(66px,7vh,92px)!important;
+  }
+  body.customer-mode .jgbMain {
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    width:100%!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbSection {
+    flex:0 0 auto!important;
+    min-height:0!important;
+    margin-top:clamp(7px,.9vh,13px)!important;
+  }
+  body.customer-mode .jgbSectionHeading {
+    min-height:clamp(24px,2.7vh,34px)!important;
+    margin:0 2px clamp(5px,.7vh,10px)!important;
+  }
+  body.customer-mode .jgbSectionHeading>span {
+    font-size:clamp(16px,1.45vw,21px)!important;
+  }
+  /* 코트 1~5는 기존처럼 한 줄로 유지 */
+  body.customer-mode .jgbActiveGrid {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:clamp(5px,.8vw,12px)!important;
+  }
+  body.customer-mode .jgbCourtCard {
+    height:clamp(185px,21vh,300px)!important;
+  }
+  body.customer-mode .jgbCourtTop {
+    height:clamp(36px,4vh,48px)!important;
+    padding:0 clamp(6px,.9vw,12px)!important;
+  }
+  body.customer-mode .jgbCourtInfo {
+    top:clamp(36px,4vh,48px)!important;
+    bottom:clamp(48px,5vh,64px)!important;
+    padding:0 clamp(6px,.9vw,16px)!important;
+  }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom {
+    font-size:clamp(12px,1.35vw,19px)!important;
+  }
+  body.customer-mode .jgbCourtInfo>strong {
+    font-size:clamp(36px,4.1vw,58px)!important;
+  }
+  body.customer-mode .jgbCourtBottom {
+    height:clamp(48px,5vh,64px)!important;
+    left:clamp(5px,.8vw,13px)!important;
+    right:clamp(5px,.8vw,13px)!important;
+    padding:0 4px!important;
+  }
+  body.customer-mode .jgbCourtBottom b {
+    font-size:clamp(18px,2.3vw,31px)!important;
+  }
+  /* 대기 현황이 남은 세로 공간을 모두 차지 */
+  body.customer-mode .jgbWaitingSection {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    margin-top:clamp(8px,1vh,15px)!important;
+  }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important;
+    flex:1 1 auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:clamp(5px,.8vw,12px)!important;
+    min-height:0!important;
+    height:auto!important;
+  }
+  body.customer-mode .jgbWaitCard {
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+  }
+  body.customer-mode .jgbWaitHead {
+    flex:0 0 clamp(34px,3.8vh,46px)!important;
+    height:auto!important;
+    padding:0 clamp(5px,.8vw,13px)!important;
+  }
+  body.customer-mode .jgbWaitHead strong {
+    font-size:clamp(10px,1.05vw,14px)!important;
+  }
+  body.customer-mode .jgbWaitHead>b {
+    font-size:clamp(9px,.95vw,12px)!important;
+  }
+  body.customer-mode .jgbWaitBody {
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    justify-content:center!important;
+    padding:clamp(7px,.9vh,14px) clamp(5px,.8vw,13px)!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitBody>strong {
+    font-size:clamp(11px,1.15vw,15px)!important;
+    text-align:center!important;
+  }
+  body.customer-mode .jgbWaitBody>span {
+    font-size:clamp(9px,.9vw,12px)!important;
+    text-align:center!important;
+  }
+  body.customer-mode .jgbWaitNames { gap:clamp(7px,1vh,13px)!important; }
+  body.customer-mode .jgbWaitNames>div {
+    grid-template-columns:clamp(20px,2vw,28px) minmax(0,1fr)!important;
+    gap:clamp(4px,.5vw,8px)!important;
+    font-size:clamp(12px,1.25vw,17px)!important;
+  }
+  body.customer-mode .jgbWaitNames>div>b {
+    width:clamp(20px,2vw,28px)!important;
+    height:clamp(20px,2vw,28px)!important;
+  }
+  body.customer-mode .jgbWaitNames small {
+    grid-column:2!important;
+    font-size:clamp(9px,.9vw,12px)!important;
+  }
+  /* 하단 안내 영역은 기존 디자인을 유지하며 화면 아래에 고정 */
+  body.customer-mode .jgbGuide {
+    flex:0 0 clamp(78px,9vh,116px)!important;
+    min-height:0!important;
+    height:clamp(78px,9vh,116px)!important;
+    margin:clamp(7px,.9vh,13px) 4px 0!important;
+  }
+  body.customer-mode .jgbGuidePhoto { min-height:0!important; }
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    padding:clamp(6px,.8vh,12px) clamp(8px,.9vw,14px)!important;
+  }
 }
 </style>
 
+
+
+<style id="JGB_PORTRAIT_TEXT_READABILITY_75">
+/* 브라우저 75% 배율에서 글씨가 작아 보이지 않도록 글자만 확대
+   카드 배치·색상·높이·기능은 변경하지 않음 */
+@media (orientation: portrait) and (min-height: 850px) {
+  body.customer-mode .jgbTitle { font-size:clamp(23px,2.15vw,34px)!important; }
+  body.customer-mode .jgbSubtitle { font-size:clamp(12px,1.12vw,17px)!important; }
+  body.customer-mode .jgbClock,
+  body.customer-mode .jgbAdminBtn { font-size:clamp(12px,1.05vw,16px)!important; }
+
+  body.customer-mode .jgbStat>span { font-size:clamp(13px,1.05vw,17px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(27px,2.15vw,36px)!important; }
+  body.customer-mode .jgbStat>strong small { font-size:clamp(11px,.9vw,14px)!important; }
+
+  body.customer-mode .jgbSectionHeading>span {
+    font-size:clamp(19px,1.8vw,28px)!important;
+  }
+  body.customer-mode .jgbSectionHeading small {
+    font-size:clamp(11px,1.05vw,16px)!important;
+  }
+
+  body.customer-mode .jgbCourtTop strong { font-size:clamp(14px,1.25vw,19px)!important; }
+  body.customer-mode .jgbCourtTop strong b { font-size:clamp(29px,2.25vw,38px)!important; }
+  body.customer-mode .jgbStatus { font-size:clamp(12px,1.05vw,16px)!important; }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom { font-size:clamp(15px,1.65vw,23px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(43px,5vw,68px)!important; }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(22px,2.8vw,37px)!important; }
+
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(13px,1.3vw,19px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(12px,1.15vw,17px)!important; }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(14px,1.45vw,20px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(12px,1.15vw,17px)!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(15px,1.55vw,22px)!important; }
+  body.customer-mode .jgbWaitNames small { font-size:clamp(11px,1.05vw,16px)!important; }
+
+  body.customer-mode .jgbGuidePhoto span { font-size:clamp(10px,.95vw,14px)!important; }
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small { font-size:clamp(11px,1.05vw,16px)!important; }
+  body.customer-mode .jgbGuideText strong { font-size:clamp(18px,1.65vw,25px)!important; }
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p { font-size:clamp(12px,1.1vw,17px)!important; }
+}
+</style>
+<style id="jgb-court-label-alignment-fix">
+/* 현재 이용과 잔여시간 라벨의 시작 위치를 동일하게 정렬 */
+body.customer-mode .jgbCourtInfo { padding-left:16px!important; }
+body.customer-mode .jgbCourtInfo>span { text-align:left!important; }
+body.customer-mode .jgbCourtBottom { left:16px!important; right:13px!important; padding-left:0!important; justify-content:space-between!important; }
+body.customer-mode .jgbCourtBottom>span { text-align:left!important; }
+</style>
+
+
+<style id="JGB_LANDSCAPE_ZOOM80_FULL_SCREEN_FIX">
+/* 가로 와이드 모니터: 브라우저 80% 기준, 전체 콘텐츠를 한 화면에 맞춤 */
+@media (orientation: landscape) and (min-width: 1051px) {
+  html, body {
+    width:100%!important; height:100%!important; min-height:100%!important;
+    margin:0!important; overflow:hidden!important;
+  }
+  body.customer-mode, body.customer-mode #app {
+    width:100%!important; height:100dvh!important; min-height:100dvh!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important; flex-direction:column!important;
+    width:100%!important; height:100dvh!important; min-height:100dvh!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+    padding:1.1vh 1.05vw 1.1vh!important;
+    gap:0!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 8.2vh!important; min-height:0!important; height:8.2vh!important;
+    box-sizing:border-box!important; padding:1vh 1.25vw!important;
+    gap:1vw!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbLogo {
+    width:5.2vh!important; height:5.2vh!important; min-width:5.2vh!important;
+    font-size:3vh!important; border-radius:1.1vh!important;
+  }
+  body.customer-mode .jgbTitle { font-size:clamp(19px,2.05vh,30px)!important; }
+  body.customer-mode .jgbSubtitle { font-size:clamp(10px,1.15vh,16px)!important; }
+  body.customer-mode .jgbClock, body.customer-mode .jgbAdminBtn {
+    font-size:clamp(10px,1.2vh,16px)!important; padding:.8vh 1vw!important;
+  }
+  body.customer-mode .jgbStats {
+    flex:0 0 7.8vh!important; height:7.8vh!important; min-height:0!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:.55vw!important; margin:.9vh 0!important;
+  }
+  body.customer-mode .jgbStat {
+    min-height:0!important; height:7.8vh!important; padding:.5vh .4vw!important;
+    gap:.35vh!important; border-radius:1vh!important;
+  }
+  body.customer-mode .jgbStat>span { font-size:clamp(10px,1.15vh,16px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(20px,2.35vh,34px)!important; }
+  body.customer-mode .jgbStat>strong small { font-size:clamp(9px,1vh,14px)!important; }
+  body.customer-mode .jgbMain {
+    display:flex!important; flex:1 1 0!important; min-height:0!important;
+    width:100%!important; margin:0!important; flex-direction:column!important;
+    overflow:hidden!important; gap:0!important;
+  }
+  /* 이용 현황과 대기 현황은 운영안내를 제외한 공간을 정확히 절반씩 사용 */
+  body.customer-mode .jgbSection {
+    display:flex!important; flex-direction:column!important;
+    flex:1 1 0!important; min-height:0!important; height:auto!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbSectionHeading {
+    display:flex!important; flex:0 0 3.5vh!important; height:3.5vh!important;
+    min-height:0!important; align-items:center!important;
+    margin:0 0 .45vh!important; padding:0 .15vw!important;
+  }
+  body.customer-mode .jgbSectionHeading>span {
+    font-size:clamp(14px,1.75vh,24px)!important; line-height:1.1!important;
+  }
+  body.customer-mode .jgbSectionHeading small {
+    font-size:clamp(9px,1.05vh,14px)!important;
+  }
+  body.customer-mode .jgbActiveGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important;
+    height:auto!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important; gap:.65vw!important;
+  }
+  body.customer-mode .jgbCourtCard {
+    height:100%!important; min-height:0!important; max-height:none!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbCourtTop {
+    height:5.2vh!important; min-height:0!important; padding:0 .65vw!important;
+  }
+  body.customer-mode .jgbCourtTop strong { font-size:clamp(12px,1.35vh,18px)!important; }
+  body.customer-mode .jgbCourtTop strong b {
+    width:4.1vh!important; height:4.1vh!important; min-width:4.1vh!important;
+    font-size:2.8vh!important;
+  }
+  body.customer-mode .jgbStatus { font-size:clamp(10px,1.15vh,16px)!important; }
+  body.customer-mode .jgbCourtInfo {
+    top:5.2vh!important; bottom:6.2vh!important; padding:0 .8vw!important;
+  }
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom { font-size:clamp(12px,1.65vh,23px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(30px,5.3vh,68px)!important; }
+  body.customer-mode .jgbCourtBottom {
+    height:6.2vh!important; left:.8vw!important; right:.8vw!important;
+    padding:0 .2vw!important;
+  }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(17px,2.6vh,36px)!important; }
+  body.customer-mode .jgbWaitingSection {
+    display:flex!important; flex:1 1 0!important; flex-direction:column!important;
+    min-height:0!important; margin:0!important; padding:0!important;
+  }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important;
+    height:auto!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important; gap:.65vw!important;
+  }
+  body.customer-mode .jgbWaitCard {
+    display:flex!important; flex-direction:column!important; height:100%!important;
+    min-width:0!important; min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitHead {
+    flex:0 0 4.3vh!important; height:4.3vh!important; min-height:0!important;
+    padding:0 .65vw!important;
+  }
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(11px,1.4vh,19px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(10px,1.2vh,16px)!important; }
+  body.customer-mode .jgbWaitBody {
+    display:flex!important; flex:1 1 0!important; min-height:0!important;
+    justify-content:center!important; padding:1vh .65vw!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(12px,1.55vh,21px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(10px,1.2vh,16px)!important; }
+  body.customer-mode .jgbWaitNames { gap:.8vh!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(12px,1.45vh,20px)!important; }
+  body.customer-mode .jgbWaitNames small { font-size:clamp(10px,1.1vh,15px)!important; }
+  /* 운영안내는 숨기지 않고 화면 맨 아래 별도 영역으로 유지 */
+  body.customer-mode .jgbGuide {
+    display:grid!important; flex:0 0 10.5vh!important; height:10.5vh!important;
+    min-height:0!important; max-height:10.5vh!important;
+    grid-template-columns:1.2fr 1fr 1fr!important;
+    margin:.9vh .15vw 0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto { min-height:0!important; height:100%!important; }
+  body.customer-mode .jgbGuidePhoto span { font-size:clamp(9px,1vh,14px)!important; }
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { min-height:0!important; padding:.8vh .8vw!important; }
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small { font-size:clamp(10px,1.05vh,15px)!important; }
+  body.customer-mode .jgbGuideText strong { font-size:clamp(14px,1.65vh,23px)!important; }
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p { font-size:clamp(10px,1.15vh,16px)!important; line-height:1.35!important; }
+}
+</style>
+
+
+<style id="JGB_LANDSCAPE_ZOOM100_RESPONSIVE_FINAL">
+/* 100% 브라우저 배율 기준: 화면 크기에 반응하는 가로 와이드 레이아웃 */
+@media (orientation: landscape) and (min-width: 1051px) {
+  html, body {
+    width:100%!important; height:100%!important; min-height:100%!important;
+    margin:0!important; overflow:hidden!important;
+  }
+  body.customer-mode, body.customer-mode #app {
+    width:100%!important; height:100dvh!important; min-height:100dvh!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbCustomerPage {
+    display:flex!important; flex-direction:column!important;
+    width:100%!important; height:100dvh!important; min-height:100dvh!important;
+    box-sizing:border-box!important; overflow:hidden!important;
+    padding:clamp(7px,1vh,12px) clamp(8px,.9vw,16px)!important;
+    gap:0!important;
+  }
+  body.customer-mode .jgbHeader {
+    flex:0 0 clamp(66px,8.2vh,82px)!important;
+    height:clamp(66px,8.2vh,82px)!important; min-height:0!important;
+    box-sizing:border-box!important; padding:clamp(7px,.9vh,11px) clamp(12px,1.25vw,22px)!important;
+    overflow:hidden!important;
+  }
+  body.customer-mode .jgbLogo {
+    width:clamp(42px,5.2vh,54px)!important; height:clamp(42px,5.2vh,54px)!important;
+    min-width:clamp(42px,5.2vh,54px)!important;
+  }
+  body.customer-mode .jgbTitle { font-size:clamp(21px,2.6vh,29px)!important; }
+  body.customer-mode .jgbSubtitle { font-size:clamp(11px,1.35vh,15px)!important; }
+  body.customer-mode .jgbClock, body.customer-mode .jgbAdminBtn {
+    font-size:clamp(11px,1.35vh,15px)!important; padding:.65vh .9vw!important;
+  }
+  body.customer-mode .jgbStats {
+    flex:0 0 clamp(58px,7.8vh,76px)!important;
+    height:clamp(58px,7.8vh,76px)!important; min-height:0!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:clamp(5px,.55vw,9px)!important; margin:clamp(6px,.8vh,9px) 0!important;
+  }
+  body.customer-mode .jgbStat {
+    min-height:0!important; height:100%!important; padding:.4vh .4vw!important;
+  }
+  body.customer-mode .jgbStat>span { font-size:clamp(11px,1.3vh,15px)!important; }
+  body.customer-mode .jgbStat>strong { font-size:clamp(21px,2.55vh,29px)!important; }
+  body.customer-mode .jgbStat>strong small { font-size:clamp(9px,1.1vh,13px)!important; }
+
+  /* 메인: 이용/대기 높이는 동일, 가운데 간격과 하단 안내는 더 크게 */
+  body.customer-mode .jgbMain {
+    display:grid!important; flex:1 1 0!important; min-height:0!important;
+    width:100%!important; height:auto!important; margin:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,32fr) minmax(0,32fr) minmax(0,18fr) minmax(0,18fr)!important;
+    gap:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    display:flex!important; flex-direction:column!important;
+    min-height:0!important; height:auto!important; margin:0!important;
+    padding:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child { grid-row:1!important; }
+  body.customer-mode .jgbMain > .jgbWaitingSection { grid-row:2!important; }
+  body.customer-mode .jgbSectionHeading {
+    display:flex!important; flex:0 0 clamp(25px,3.4vh,34px)!important;
+    height:clamp(25px,3.4vh,34px)!important; min-height:0!important;
+    align-items:center!important; margin:0 0 .45vh!important; padding:0 .15vw!important;
+  }
+  body.customer-mode .jgbSectionHeading>span { font-size:clamp(15px,1.85vh,21px)!important; }
+  body.customer-mode .jgbSectionHeading small { font-size:clamp(9px,1.15vh,13px)!important; }
+  body.customer-mode .jgbActiveGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important; height:auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important; gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbCourtCard { height:100%!important; min-height:0!important; max-height:none!important; overflow:hidden!important; }
+  body.customer-mode .jgbCourtTop { height:clamp(36px,5.2vh,48px)!important; min-height:0!important; padding:0 .65vw!important; }
+  body.customer-mode .jgbCourtTop strong { font-size:clamp(13px,1.6vh,18px)!important; }
+  body.customer-mode .jgbCourtTop strong b {
+    width:clamp(30px,4.1vh,38px)!important; height:clamp(30px,4.1vh,38px)!important;
+    min-width:clamp(30px,4.1vh,38px)!important; font-size:clamp(21px,2.8vh,26px)!important;
+  }
+  body.customer-mode .jgbStatus { font-size:clamp(11px,1.35vh,15px)!important; }
+  body.customer-mode .jgbCourtInfo { top:clamp(36px,5.2vh,48px)!important; bottom:clamp(43px,6.2vh,56px)!important; padding:0 .8vw!important; }
+  body.customer-mode .jgbCourtInfo>span, body.customer-mode .jgbCourtBottom { font-size:clamp(13px,1.8vh,20px)!important; }
+  body.customer-mode .jgbCourtInfo>strong { font-size:clamp(32px,5.3vh,58px)!important; }
+  body.customer-mode .jgbCourtBottom { height:clamp(43px,6.2vh,56px)!important; left:.8vw!important; right:.8vw!important; }
+  body.customer-mode .jgbCourtBottom b { font-size:clamp(18px,2.6vh,30px)!important; }
+
+  /* 대기 현황 제목과 카드 사이 간격 */
+  body.customer-mode .jgbWaitingSection .jgbSectionHeading {
+    flex:0 0 clamp(28px,4vh,38px)!important;
+    height:clamp(28px,4vh,38px)!important; margin:0 0 1vh!important;
+  }
+  body.customer-mode .jgbWaitGrid {
+    display:grid!important; flex:1 1 0!important; min-height:0!important; height:auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important; gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.customer-mode .jgbWaitCard { display:flex!important; flex-direction:column!important; height:100%!important; min-width:0!important; min-height:0!important; overflow:hidden!important; }
+  body.customer-mode .jgbWaitHead { flex:0 0 clamp(32px,4.3vh,40px)!important; height:auto!important; min-height:0!important; padding:0 .65vw!important; }
+  body.customer-mode .jgbWaitHead strong { font-size:clamp(12px,1.55vh,17px)!important; }
+  body.customer-mode .jgbWaitHead>b { font-size:clamp(11px,1.35vh,15px)!important; }
+  body.customer-mode .jgbWaitBody { display:flex!important; flex:1 1 0!important; min-height:0!important; justify-content:center!important; padding:.8vh .65vw!important; overflow:hidden!important; }
+  body.customer-mode .jgbWaitBody>strong { font-size:clamp(13px,1.75vh,19px)!important; }
+  body.customer-mode .jgbWaitBody>span { font-size:clamp(11px,1.35vh,15px)!important; }
+  body.customer-mode .jgbWaitNames { gap:.7vh!important; }
+  body.customer-mode .jgbWaitNames>div { font-size:clamp(13px,1.6vh,18px)!important; }
+  body.customer-mode .jgbWaitNames small { font-size:clamp(10px,1.2vh,14px)!important; }
+
+  /* 세 번째 행은 넉넉한 분리 여백, 네 번째 행은 확대한 운영안내 */
+  body.customer-mode .jgbMain > .jgbGuide {
+    display:grid!important; grid-row:4!important; align-self:stretch!important;
+    justify-self:stretch!important; flex:initial!important; width:auto!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    margin:0 .15vw 0!important; overflow:hidden!important;
+    grid-template-columns:1.2fr 1fr 1fr!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { min-height:0!important; height:100%!important; }
+  body.customer-mode .jgbGuidePhoto span { font-size:clamp(10px,1.15vh,13px)!important; }
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { padding:clamp(7px,.9vh,12px) clamp(10px,.9vw,16px)!important; }
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small { font-size:clamp(11px,1.3vh,15px)!important; }
+  body.customer-mode .jgbGuideText strong { font-size:clamp(17px,2.1vh,24px)!important; }
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p { font-size:clamp(12px,1.45vh,17px)!important; line-height:1.4!important; }
+}
+</style>
+
+
+<style id="JGB_LAYOUT_100_GUIDE_SPACE_REBALANCE">
+/* 100% 브라우저 기준: 이용/대기 동일 높이, 안내 확대, 가운데 여백 확대 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,30fr) minmax(0,30fr) minmax(0,15fr) minmax(0,25fr)!important;
+    row-gap:0!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important;
+    min-height:0!important;
+    height:100%!important;
+    align-self:stretch!important;
+  }
+}
+</style>
+
+
+<style id="JGB_FIFTH_COURT_A_TEXT_ONLY">
+/* 5번 코트의 이용자 표시가 A일 때 글자 크기만 확대. 색상은 흰색, 효과 없음 */
+body.customer-mode .jgbCourtCard.court-five-a .jgbCourtInfo>strong{
+  font-size:clamp(64px,6.5vw,96px)!important;
+  color:#fff!important;
+  text-shadow:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+</style>
 </body></html>
+
+<style id="JGB_AUTO_CUSTOMER_BADGE_CENTER_RIGHT_FIX">
+/* 자동 이용객 현황: 이용객 표시는 오른쪽으로, 코트 번호는 원형 안 정중앙 */
+body.customer-mode .jgbCourtInfo>strong{
+  left:calc(50% + 22px)!important;
+  transform:translate(-50%,-50%)!important;
+}
+body.customer-mode .jgbCourtTop strong{
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+}
+body.customer-mode .jgbCourtTop strong b{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1!important;
+  border:2px solid currentColor!important;
+  border-radius:50%!important;
+  padding:0!important;
+  margin:0!important;
+}
+</style>
+
+<style id="JGB_LANDSCAPE_FINAL_130_ZOOM_LAYOUT">
+/* 130% 브라우저 확대 기준: 이용 35% / 대기 35% / 간격 15% / 운영안내 15%
+   기존 카드 디자인과 기능은 유지하고 화면 내 위치와 높이만 조정 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbCustomerPage,
+  body.customer-mode #app {
+    height:100dvh!important; min-height:100dvh!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,35fr) minmax(0,35fr) minmax(0,15fr) minmax(0,15fr)!important;
+    flex:1 1 0!important; min-height:0!important; height:auto!important;
+    gap:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    display:flex!important; flex-direction:column!important;
+    flex:initial!important; height:auto!important; min-height:0!important;
+    margin:0!important; padding:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child { grid-row:1!important; }
+  body.customer-mode .jgbMain > .jgbWaitingSection { grid-row:2!important; }
+  /* 대기 제목과 카드 사이 간격 */
+  body.customer-mode .jgbWaitingSection .jgbSectionHeading {
+    flex:0 0 4.4vh!important; height:4.4vh!important;
+    margin:0 0 1.15vh!important; padding:0 .15vw!important;
+  }
+  body.customer-mode .jgbWaitingSection .jgbWaitGrid {
+    flex:1 1 0!important; min-height:0!important; height:auto!important;
+  }
+  /* 세 번째 15%는 대기 현황과 운영안내를 띄우는 빈 공간 */
+  body.customer-mode .jgbMain > .jgbGuide {
+    display:grid!important; grid-row:4!important;
+    align-self:stretch!important; justify-self:stretch!important;
+    flex:initial!important; width:auto!important; height:auto!important;
+    min-height:0!important; max-height:none!important;
+    margin:0 .15vw 0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote { min-height:0!important; height:100%!important; }
+}
+</style>
+
+
+<style id="JGB_100_GUIDE_UNCLIP_FINAL">
+/* 100% 배율: 대기 아래 빈 공간을 줄이고 이용안내를 위로 올려 전체 내용 표시 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,28fr) minmax(0,28fr) minmax(0,8fr) minmax(0,36fr)!important;
+    row-gap:0!important;
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important; min-height:0!important; height:100%!important;
+    max-height:none!important; margin:0 .15vw 0!important;
+    align-self:stretch!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    min-height:0!important; height:100%!important; overflow:hidden!important;
+  }
+}
+</style>
+
+
+<style id="JGB_100_STATUS_WAITING_GUIDE_24_FINAL">
+/* 100% 배율: 이용/대기 현황을 각각 34%, 분리 여백 8%, 이용안내 24% */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,34fr) minmax(0,34fr) minmax(0,8fr) minmax(0,24fr)!important;
+    row-gap:0!important; min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important; min-height:0!important; height:100%!important;
+    max-height:none!important; margin:0 .15vw 0!important;
+    align-self:stretch!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    min-height:0!important; height:100%!important; overflow:hidden!important;
+  }
+}
+</style>
