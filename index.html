@@ -4602,3 +4602,29 @@ body.customer-mode .jgbCourtTop strong b{
   body.customer-mode .jgbGuideNote { min-height:0!important; height:100%!important; }
 }
 </style>
+
+
+<style id="JGB_100_GUIDE_UNCLIP_FINAL">
+/* 100% 배율: 대기 아래 빈 공간을 줄이고 이용안내를 위로 올려 전체 내용 표시 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,28fr) minmax(0,28fr) minmax(0,8fr) minmax(0,36fr)!important;
+    row-gap:0!important;
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important; min-height:0!important; height:100%!important;
+    max-height:none!important; margin:0 .15vw 0!important;
+    align-self:stretch!important; overflow:hidden!important;
+  }
+  body.customer-mode .jgbGuidePhoto,
+  body.customer-mode .jgbGuideText,
+  body.customer-mode .jgbGuideNote {
+    min-height:0!important; height:100%!important; overflow:hidden!important;
+  }
+}
+</style>
