@@ -4507,6 +4507,27 @@ body.customer-mode .jgbCourtBottom>span { text-align:left!important; }
 }
 </style>
 
+
+<style id="JGB_LAYOUT_100_GUIDE_SPACE_REBALANCE">
+/* 100% 브라우저 기준: 이용/대기 동일 높이, 안내 확대, 가운데 여백 확대 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    grid-template-rows:minmax(0,30fr) minmax(0,30fr) minmax(0,15fr) minmax(0,25fr)!important;
+    row-gap:0!important;
+  }
+  body.customer-mode .jgbMain > .jgbSection:first-child,
+  body.customer-mode .jgbMain > .jgbWaitingSection {
+    min-height:0!important;
+  }
+  body.customer-mode .jgbMain > .jgbGuide {
+    grid-row:4!important;
+    min-height:0!important;
+    height:100%!important;
+    align-self:stretch!important;
+  }
+}
+</style>
+
 </body></html>
 
 <style id="JGB_AUTO_CUSTOMER_BADGE_CENTER_RIGHT_FIX">
