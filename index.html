@@ -2536,7 +2536,7 @@ function renderCustomer(s){
   waitEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], q=c.queue||[];
     return `<article class="jgbWaitCard" style="--court:${color}">
-      <div class="jgbWaitHead"><strong>${String(c.id).padStart(2,"0")}번 코트</strong><b>총 ${q.length}팀</b></div>
+      <div class="jgbWaitHead"><strong>${String(c.id).padStart(2,"0")}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : ""}</b></div>
       <div class="jgbWaitBody">
         ${q.length?`<div class="jgbWaitNames">${q.slice(0,5).map((x,j)=>`<div><b>${j+1}</b><span>${esc(x.nickname)}</span><small>${esc(x.game||"")}</small></div>`).join("")}</div>`:
         `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
@@ -4558,7 +4558,16 @@ body.customer-mode .jgbGuideNote p{
   line-height:1.5!important;
 }
 </style>
-</body></html>
+</body>
+
+<style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
+/* 코트 이용 안내: 두 문장 사이의 줄 간격만 확대 */
+body.customer-mode .jgbGuideText p{
+  line-height:1.9!important;
+}
+/* 대기팀이 0팀일 때는 헤더의 숫자 표시를 비움 */
+</style>
+</html>
 
 <style id="JGB_AUTO_CUSTOMER_BADGE_CENTER_RIGHT_FIX">
 /* 자동 이용객 현황: 이용객 표시는 오른쪽으로, 코트 번호는 원형 안 정중앙 */
