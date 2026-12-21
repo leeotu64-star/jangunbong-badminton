@@ -1652,10 +1652,16 @@ body.customer-mode .jgbWaitHead>b{font-size:12px;color:#e5f2f6}
 body.customer-mode .jgbWaitBody{min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 13px;box-sizing:border-box}
 body.customer-mode .jgbWaitBody>strong{font-size:13px;color:#edf7fa}
 body.customer-mode .jgbWaitBody>span{font-size:11px;color:#91b3c2}
-body.customer-mode .jgbWaitNames{display:flex;flex-direction:column;gap:5px}
-body.customer-mode .jgbWaitNames>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px;color:#eaf5f8}
-body.customer-mode .jgbWaitNames>div>b{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--court) 20%,#12384d);color:var(--court)}
-body.customer-mode .jgbWaitNames small{color:#9dbac7}
+body.customer-mode .jgbWaitNames{display:flex;flex-direction:column;gap:0}
+body.customer-mode .jgbWaitLabels,
+body.customer-mode .jgbWaitNames>div{display:grid;grid-template-columns:12% 25% 25% 38%;align-items:center;text-align:center;min-width:0}
+body.customer-mode .jgbWaitLabels{min-height:29px;border-bottom:1px solid #31546a;color:#a9c6d1;font-size:10px;font-weight:800}
+body.customer-mode .jgbWaitNames>div{min-height:40px;border-bottom:1px solid #ffffff18;gap:0;font-size:13px;color:#eaf5f8}
+body.customer-mode .jgbWaitNames>div:last-child{border-bottom:0}
+body.customer-mode .jgbWaitNames>div>b{width:23px;height:23px;margin:auto;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--court) 20%,#12384d);color:var(--court);font-size:12px}
+body.customer-mode .jgbWaitNames strong{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.customer-mode .jgbWaitNames small{font-size:12px;color:#b8ced8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.customer-mode .jgbWaitEta{font-size:13px;font-weight:900;color:var(--court);white-space:nowrap}
 body.customer-mode .jgbGuide{display:grid;grid-template-columns:1.2fr 1fr 1fr;min-height:108px;margin:14px 8px 0;overflow:hidden;border:1px solid #315d73;border-radius:14px;background:rgba(13,47,68,.95)}
 body.customer-mode .jgbGuidePhoto{position:relative;min-height:108px;background:linear-gradient(90deg,#061c2b22,#061c2b88),url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1000&q=75") center 48%/cover no-repeat}
 body.customer-mode .jgbGuidePhoto span{position:absolute;left:14px;bottom:10px;font-size:9px;letter-spacing:1.5px;color:#e6f5f8}
@@ -2511,7 +2517,7 @@ function renderCustomer(s){
   const waitCount=courtList.reduce((n,c)=>n+(c.queue||[]).length,0);
   const peopleCount=courtList.reduce((n,c)=>n+(c.queue||[]).reduce((m,x)=>m+Number(x.people||x.count||1),0),0);
   stats.innerHTML=`
-    <div class="jgbStat"><span>전체 코트</span><strong>05 <small>COURTS</small></strong></div>
+    <div class="jgbStat"><span>전체 코트</span><strong>5 <small>COURTS</small></strong></div>
     <div class="jgbStat"><span>이용 중 코트</span><strong>${activeCount} <small>IN USE</small></strong></div>
     <div class="jgbStat"><span>대기 팀</span><strong>${waitCount} <small>TEAMS</small></strong></div>
     <div class="jgbStat"><span>전체 대기 인원</span><strong>${peopleCount} <small>PEOPLE</small></strong></div>`;
@@ -2535,10 +2541,18 @@ function renderCustomer(s){
   }).join("");
   waitEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], q=c.queue||[];
+    let expectedSec= c.active?.endAt ? Math.max(0,Math.ceil((Number(c.active.endAt)-Date.now())/1000)) : 0;
+    const rows=q.slice(0,5).map((x,j)=>{
+      const mins=Math.floor(expectedSec/60), secs=expectedSec%60;
+      const eta=mins>0?`${mins}분 ${String(secs).padStart(2,"0")}초`:`${secs}초`;
+      const row=`<div><b>${j+1}</b><strong>${esc(x.nickname||x.teamName||"-")}</strong><small>${esc(x.game||"-")}</small><em class="jgbWaitEta">${eta}</em></div>`;
+      expectedSec+=Number(s.settings?.[x.game]||15)*60;
+      return row;
+    }).join("");
     return `<article class="jgbWaitCard" style="--court:${color}">
-      <div class="jgbWaitHead"><strong>${Number(c.id)}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : ""}</b></div>
+      <div class="jgbWaitHead"><strong>${Number(c.id)}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : "총 0팀"}</b></div>
       <div class="jgbWaitBody">
-        ${q.length?`<div class="jgbWaitNames">${q.slice(0,5).map((x,j)=>`<div><b>${j+1}</b><span>${esc(x.nickname)}</span><small>${esc(x.game||"")}</small></div>`).join("")}</div>`:
+        ${q.length?`<div class="jgbWaitNames"><div class="jgbWaitLabels"><span>순번</span><span>팀명</span><span>게임 방식</span><span>예상 대기</span></div>${rows}</div>`:
         `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
       </div>
     </article>`;
@@ -4530,14 +4544,16 @@ body.customer-mode .jgbCourtBottom>span { text-align:left!important; }
 </style>
 
 
-<style id="JGB_FIFTH_COURT_A_TEXT_ONLY">
-/* 5번 코트의 이용자 표시가 A일 때 글자 크기만 확대. 색상은 흰색, 효과 없음 */
-body.customer-mode .jgbCourtCard.court-five-a .jgbCourtInfo>strong{
+<style id="JGB_ALL_COURT_TEAM_TEXT_SAME_SIZE">
+/* 1~5번 모든 코트의 현재 이용 팀명(A/B/C 등)에 동일한 크기 적용 */
+body.customer-mode .jgbCourtInfo>strong{
   font-size:clamp(64px,6.5vw,96px)!important;
   color:#fff!important;
   text-shadow:none!important;
   filter:none!important;
   box-shadow:none!important;
+  font-weight:950!important;
+  line-height:1!important;
 }
 </style>
 
@@ -4558,6 +4574,43 @@ body.customer-mode .jgbGuideNote p{
   line-height:1.5!important;
 }
 </style>
+
+<style id="JGB_WAIT_TEXT_READABILITY_FINAL">
+/* 대기 카드의 4개 항목만 가독성 확대: 기존 카드 디자인/색상/기능 유지 */
+@media (min-width: 1101px) {
+  body.customer-mode .jgbWaitLabels,
+  body.customer-mode .jgbWaitNames>div {
+    grid-template-columns: 10% 32% 23% 35% !important;
+  }
+  body.customer-mode .jgbWaitLabels {
+    min-height: 38px !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+  }
+  body.customer-mode .jgbWaitLabels>span {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+  body.customer-mode .jgbWaitNames>div:not(.jgbWaitLabels) {
+    min-height: 58px !important;
+    font-size: 22px !important;
+  }
+  body.customer-mode .jgbWaitNames>div>b {
+    width: 30px !important; height: 30px !important;
+    font-size: 19px !important;
+  }
+  body.customer-mode .jgbWaitNames strong {
+    font-size: 27px !important; font-weight: 950 !important;
+    overflow: visible !important; text-overflow: clip !important;
+  }
+  body.customer-mode .jgbWaitNames small {
+    font-size: 20px !important; overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  body.customer-mode .jgbWaitEta { font-size: 21px !important; }
+}
+</style>
+
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
@@ -4690,5 +4743,104 @@ body.customer-mode .jgbCourtTop strong b{
   body.customer-mode .jgbGuideNote {
     min-height:0!important; height:100%!important; overflow:hidden!important;
   }
+}
+</style>
+
+<style id="JGB_WAIT_LABEL_MOBILE_FIX">
+/* 대기 카드 4개 항목: 좁은 화면에서도 글자가 세로로 꺾이지 않도록 */
+body.customer-mode .jgbWaitNames,
+body.customer-mode .jgbWaitLabels,
+body.customer-mode .jgbWaitNames > div{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .jgbWaitLabels,
+body.customer-mode .jgbWaitNames > div{
+  display:grid!important;
+  grid-template-columns:minmax(28px,.48fr) minmax(42px,1fr) minmax(58px,1.15fr) minmax(92px,1.65fr)!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  gap:0!important;
+}
+body.customer-mode .jgbWaitLabels > span,
+body.customer-mode .jgbWaitNames > div > *{
+  display:block!important;
+  min-width:0!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  writing-mode:horizontal-tb!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+}
+body.customer-mode .jgbWaitLabels > span{
+  font-size:clamp(8px,2.5vw,10px)!important;
+  line-height:1.2!important;
+}
+body.customer-mode .jgbWaitNames > div > b{
+  display:grid!important;
+  place-items:center!important;
+  margin:0 auto!important;
+}
+body.customer-mode .jgbWaitNames > div > strong{
+  font-size:clamp(11px,3.2vw,14px)!important;
+}
+body.customer-mode .jgbWaitNames > div > small{
+  font-size:clamp(9px,2.8vw,12px)!important;
+}
+body.customer-mode .jgbWaitNames > div > em{
+  font-size:clamp(10px,3vw,13px)!important;
+}
+</style>
+
+
+<style id="JGB_CUSTOMER_TYPOGRAPHY_BOOST_FINAL">
+/* 글씨 가독성 확대: 기존 색상·카드 크기·배치·기능은 유지 */
+@media (min-width:1101px){
+  body.customer-mode .jgbTitle{font-size:30px!important}
+  body.customer-mode .jgbSubtitle{font-size:16px!important;letter-spacing:.7px!important}
+  body.customer-mode .jgbClock{font-size:16px!important}
+  body.customer-mode .jgbAdminBtn{font-size:16px!important}
+
+  /* 상단 통계 */
+  body.customer-mode .jgbStat>span{font-size:17px!important}
+  body.customer-mode .jgbStat>strong{font-size:34px!important}
+  body.customer-mode .jgbStat>strong small{font-size:17px!important}
+
+  /* 섹션 제목 및 영문 보조 제목 */
+  body.customer-mode .jgbSectionHeading>span{font-size:25px!important}
+  body.customer-mode .jgbSectionHeading small{font-size:17px!important;letter-spacing:.6px!important}
+
+  /* 코트별 이용 카드 */
+  body.customer-mode .jgbCourtTop strong{font-size:19px!important}
+  body.customer-mode .jgbCourtTop strong b{font-size:32px!important}
+  body.customer-mode .jgbStatus{font-size:16px!important}
+  body.customer-mode .jgbCourtInfo>span,
+  body.customer-mode .jgbCourtBottom{font-size:22px!important}
+  body.customer-mode .jgbCourtBottom b{font-size:32px!important}
+
+  /* 코트별 대기 카드 */
+  body.customer-mode .jgbWaitHead strong{font-size:19px!important}
+  body.customer-mode .jgbWaitHead>b{font-size:17px!important}
+  body.customer-mode .jgbWaitBody>strong{font-size:19px!important}
+  body.customer-mode .jgbWaitBody>span{font-size:16px!important}
+  body.customer-mode .jgbWaitLabels{font-size:16px!important}
+  body.customer-mode .jgbWaitLabels>span{font-size:16px!important;line-height:1.2!important}
+  body.customer-mode .jgbWaitNames>div{font-size:18px!important}
+  body.customer-mode .jgbWaitNames>div>b{font-size:16px!important;width:28px!important;height:28px!important}
+  body.customer-mode .jgbWaitNames strong{font-size:20px!important}
+  body.customer-mode .jgbWaitNames small{font-size:17px!important}
+  body.customer-mode .jgbWaitEta{font-size:18px!important}
+
+  /* 안내 영역의 영문 라벨도 함께 확대 */
+  body.customer-mode .jgbGuidePhoto span,
+  body.customer-mode .jgbGuideText small,
+  body.customer-mode .jgbGuideNote small{font-size:16px!important}
+  body.customer-mode .jgbGuideText strong{font-size:24px!important}
+  body.customer-mode .jgbGuideText p,
+  body.customer-mode .jgbGuideNote p{font-size:18px!important}
 }
 </style>
