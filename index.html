@@ -4844,3 +4844,27 @@ body.customer-mode .jgbWaitNames > div > em{
   body.customer-mode .jgbGuideNote p{font-size:18px!important}
 }
 </style>
+
+
+<style id="JGB_WAITING_COLUMNS_MAX_READABILITY_20261221">
+/* 대기 현황: 순번·팀명·게임 방식·예상 대기 제목과 실제 값 확대. 카드 배치/기능은 유지 */
+@media (min-width:1101px){
+  body.customer-mode .jgbWaitLabels{min-height:42px!important;padding:4px 2px!important;}
+  body.customer-mode .jgbWaitLabels>span{font-size:17px!important;font-weight:900!important;line-height:1.15!important;}
+  body.customer-mode .jgbWaitNames>div:not(.jgbWaitLabels){min-height:66px!important;padding:7px 2px!important;}
+  body.customer-mode .jgbWaitNames>div>b{width:34px!important;height:34px!important;font-size:23px!important;font-weight:950!important;}
+  body.customer-mode .jgbWaitNames>div>strong{font-size:29px!important;font-weight:950!important;line-height:1.1!important;}
+  body.customer-mode .jgbWaitNames>div>small{font-size:22px!important;font-weight:850!important;line-height:1.15!important;}
+  body.customer-mode .jgbWaitNames>div>em,
+  body.customer-mode .jgbWaitEta{font-size:24px!important;font-weight:950!important;line-height:1.1!important;}
+}
+@media (max-width:1100px){
+  body.customer-mode .jgbWaitLabels>span{font-size:clamp(11px,2.1vw,16px)!important;font-weight:900!important;}
+  body.customer-mode .jgbWaitNames>div:not(.jgbWaitLabels){min-height:54px!important;}
+  body.customer-mode .jgbWaitNames>div>b{font-size:clamp(16px,3vw,22px)!important;width:30px!important;height:30px!important;}
+  body.customer-mode .jgbWaitNames>div>strong{font-size:clamp(17px,3.4vw,25px)!important;font-weight:950!important;}
+  body.customer-mode .jgbWaitNames>div>small{font-size:clamp(13px,2.8vw,19px)!important;font-weight:850!important;}
+  body.customer-mode .jgbWaitNames>div>em,
+  body.customer-mode .jgbWaitEta{font-size:clamp(15px,3vw,21px)!important;font-weight:950!important;}
+}
+</style>
