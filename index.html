@@ -2536,7 +2536,7 @@ function renderCustomer(s){
   waitEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], q=c.queue||[];
     return `<article class="jgbWaitCard" style="--court:${color}">
-      <div class="jgbWaitHead"><strong>${String(c.id).padStart(2,"0")}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : ""}</b></div>
+      <div class="jgbWaitHead"><strong>${Number(c.id)}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : ""}</b></div>
       <div class="jgbWaitBody">
         ${q.length?`<div class="jgbWaitNames">${q.slice(0,5).map((x,j)=>`<div><b>${j+1}</b><span>${esc(x.nickname)}</span><small>${esc(x.game||"")}</small></div>`).join("")}</div>`:
         `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
