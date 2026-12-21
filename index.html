@@ -2488,11 +2488,11 @@ function customer(){
       <section class="jgbStats" id="stats"></section>
       <main class="jgbMain">
         <section class="jgbSection">
-          <div class="jgbSectionHeading"><span>코트별 이용 현황</span><small>COURT STATUS · 5 COURTS</small></div>
+          <div class="jgbSectionHeading"><small>COURT STATUS · 5 COURTS</small></div>
           <div class="jgbActiveGrid" id="activeCourts"></div>
         </section>
         <section class="jgbSection jgbWaitingSection">
-          <div class="jgbSectionHeading"><span>코트별 대기 현황</span><small>WAITING LIST · LIVE OVERVIEW</small></div>
+          <div class="jgbSectionHeading"><small>WAITING LIST · LIVE OVERVIEW</small></div>
           <div class="jgbWaitGrid" id="waitGrid"></div>
         </section>
         <section class="jgbGuide">
@@ -4999,6 +4999,14 @@ body.customer-mode .jgbGuideNote p {
   body.customer-mode .jgbGuideNote {padding:12px 15px!important;gap:7px!important}
   body.customer-mode .jgbGuideNote small {font-size:24px!important}
   body.customer-mode .jgbGuideNote p {font-size:22px!important}
+}
+
+
+/* 영문 제목만 기존 헤더 줄의 오른쪽 끝에 배치 */
+body.customer-mode .jgbSectionHeading small {
+  margin-left:auto!important;
+  text-align:right!important;
+  display:block!important;
 }
 
 </style>
