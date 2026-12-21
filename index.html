@@ -2550,7 +2550,7 @@ function renderCustomer(s){
       return row;
     }).join("");
     return `<article class="jgbWaitCard" style="--court:${color}">
-      <div class="jgbWaitHead"><strong>${Number(c.id)}번 코트</strong><b>${q.length ? `총 ${q.length}팀` : "총 0팀"}</b></div>
+      <div class="jgbWaitHead"><strong><b>${Number(c.id)}</b>번 코트</strong><b>${q.length ? `총 ${q.length}팀` : "총 0팀"}</b></div>
       <div class="jgbWaitBody">
         ${q.length?`<div class="jgbWaitNames"><div class="jgbWaitLabels"><span>순번</span><span>팀명</span><span>게임 방식</span><span>예상 대기</span></div>${rows}</div>`:
         `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
@@ -4611,6 +4611,47 @@ body.customer-mode .jgbGuideNote p{
 }
 </style>
 
+
+<style id="JGB_WAIT_COURT_HEADER_MATCH_20261221">
+/* 대기 카드의 1~5번 코트 제목을 위쪽 이용 카드 제목 크기에 맞춤 */
+@media (min-width:1101px){
+  body.customer-mode .jgbWaitHead{min-height:48px!important;height:48px!important;padding:0 13px!important;}
+  body.customer-mode .jgbWaitHead strong{font-size:26px!important;font-weight:950!important;line-height:1.1!important;}
+  body.customer-mode .jgbWaitHead>b{font-size:21px!important;font-weight:900!important;line-height:1.1!important;}
+}
+@media (max-width:1100px){
+  body.customer-mode .jgbWaitHead{min-height:42px!important;height:auto!important;padding:5px 9px!important;}
+  body.customer-mode .jgbWaitHead strong{font-size:clamp(18px,2.1vw,24px)!important;font-weight:950!important;line-height:1.1!important;}
+  body.customer-mode .jgbWaitHead>b{font-size:clamp(14px,1.6vw,19px)!important;font-weight:900!important;}
+}
+</style>
+
+
+<style id="JGB_WAIT_COURT_HEADER_MATCH_ACTIVE_20261221">
+/* 아래 대기 카드의 코트 제목을 위쪽 이용 카드 제목과 동일한 크기·굵기로 통일 */
+@media (min-width:1101px){
+  body.customer-mode .jgbWaitHead{height:42px!important;min-height:42px!important;padding:0 12px!important;box-sizing:border-box!important;}
+  body.customer-mode .jgbWaitHead strong{font-size:27px!important;line-height:1!important;font-weight:900!important;color:var(--court)!important;white-space:nowrap!important;}
+  body.customer-mode .jgbWaitHead>b{font-size:19px!important;line-height:1!important;font-weight:900!important;color:#e5f2f6!important;white-space:nowrap!important;}
+}
+@media (max-width:1100px){
+  body.customer-mode .jgbWaitHead{height:clamp(34px,4.2vh,42px)!important;min-height:0!important;padding:0 8px!important;}
+  body.customer-mode .jgbWaitHead strong{font-size:clamp(18px,2.2vw,25px)!important;line-height:1!important;font-weight:900!important;color:var(--court)!important;white-space:nowrap!important;}
+  body.customer-mode .jgbWaitHead>b{font-size:clamp(13px,1.5vw,18px)!important;line-height:1!important;font-weight:900!important;white-space:nowrap!important;}
+}
+</style>
+
+
+<style id="JGB_WAIT_COURT_NUMBER_MATCH_TOP_FINAL">
+/* 1~5번 대기 코트 제목의 번호를 위쪽 이용 코트 제목과 동일하게 표시 */
+body.customer-mode .jgbWaitHead strong{font-size:12px!important;color:var(--court)!important;font-weight:900!important;white-space:nowrap!important;}
+body.customer-mode .jgbWaitHead strong>b{display:inline!important;font-size:27px!important;line-height:1!important;font-weight:900!important;color:var(--court)!important;vertical-align:middle!important;margin-right:2px!important;}
+@media (max-width:1100px){
+ body.customer-mode .jgbWaitHead strong{font-size:clamp(10px,.9vw,14px)!important;}
+ body.customer-mode .jgbWaitHead strong>b{font-size:clamp(20px,1.9vw,29px)!important;}
+}
+</style>
+
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
@@ -4866,5 +4907,18 @@ body.customer-mode .jgbWaitNames > div > em{
   body.customer-mode .jgbWaitNames>div>small{font-size:clamp(13px,2.8vw,19px)!important;font-weight:850!important;}
   body.customer-mode .jgbWaitNames>div>em,
   body.customer-mode .jgbWaitEta{font-size:clamp(15px,3vw,21px)!important;font-weight:950!important;}
+}
+</style>
+
+
+<style id="JGB_WAIT_HEADER_TITLE_MATCH_20261221">
+/* 대기 항목 제목을 섹션 제목 크기에 가깝게 확대 */
+@media (min-width:1101px){
+  body.customer-mode .jgbWaitLabels{min-height:52px!important;padding:7px 2px!important;}
+  body.customer-mode .jgbWaitLabels>span{font-size:23px!important;font-weight:950!important;line-height:1.2!important;color:#f2fbff!important;white-space:nowrap!important;}
+}
+@media (max-width:1100px){
+  body.customer-mode .jgbWaitLabels{min-height:44px!important;padding:5px 1px!important;}
+  body.customer-mode .jgbWaitLabels>span{font-size:clamp(16px,2.5vw,21px)!important;font-weight:950!important;line-height:1.15!important;color:#f2fbff!important;white-space:nowrap!important;}
 }
 </style>
