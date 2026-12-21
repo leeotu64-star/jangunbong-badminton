@@ -2477,7 +2477,7 @@ function customer(){
         <div class="jgbBrand">
           <div>
             <div class="jgbTitle">장군봉 실내배드민턴장</div>
-            <div class="jgbSubtitle">실시간 대기 현황 · COURT CONTROL</div>
+            <div class="jgbSubtitle">실시간 대기 현황</div>
           </div>
         </div>
         <div class="jgbHeaderRight">
@@ -4693,6 +4693,25 @@ body.customer-mode .jgbWaitHead strong>b{display:inline!important;font-size:27px
   body.customer-mode .jgbMain > .jgbWaitingSection {
     margin-top: clamp(12px, 1.6vh, 20px) !important;
   }
+}
+</style>
+
+
+<style id="jgbStatsHeightOnlyFinal">
+/* 두 번째 현황 카드 줄의 높이만 축소. 상단 헤더·카드 폭·글자 크기·색상은 유지 */
+body.customer-mode .jgbStats{
+  flex:0 0 64px!important;
+  height:64px!important;
+  min-height:64px!important;
+}
+body.customer-mode .jgbStat{
+  height:100%!important;
+  min-height:0!important;
+}
+/* 현황 카드 및 섹션 제목에 남아 있는 영문 표기 제거 */
+body.customer-mode .jgbStat>strong small,
+body.customer-mode .jgbSectionHeading>small{
+  display:none!important;
 }
 </style>
 
