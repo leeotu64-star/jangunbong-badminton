@@ -5268,3 +5268,26 @@ body.customer-mode .jgbBottomGuideSub{
 }
 body.customer-mode .jgbBottomGuideSub{font-size:clamp(13px,1vw,17px)!important;line-height:1.4!important;}
 </style>
+
+
+<style id="JGB_REQUESTED_FINAL_SPACING_AND_GUIDE_COLORS">
+/* 요청사항: 이용현황과 대기현황 사이 간격을 넓히고 운영안내 글씨 가독성 개선 */
+@media (orientation: landscape) and (min-width:1051px) {
+  body.customer-mode .jgbMain {
+    row-gap: 1.8vh !important;
+  }
+}
+body.customer-mode .jgbBottomGuideKicker,
+body.customer-mode .jgbBottomGuideTitle {
+  color: #FFD76A !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.98) !important;
+}
+body.customer-mode .jgbBottomGuideText {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,1) !important;
+}
+body.customer-mode .jgbBottomGuideSub {
+  color: #D9F1FF !important;
+  text-shadow: 0 2px 7px rgba(0,0,0,1) !important;
+}
+</style>
