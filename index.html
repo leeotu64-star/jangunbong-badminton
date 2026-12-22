@@ -2527,7 +2527,7 @@ function customer(){
         </div>
         <div class="jgbHeaderRight">
           <span class="jgbClock" id="jgbCustomerClock"></span>
-          <a class="jgbAdminBtn" href="?page=management">관리자</a>
+          <a class="jgbAdminBtn" href="?page=management&view=admin">관리자</a>
         </div>
       </header>
       <main class="jgbMain">
@@ -3174,11 +3174,8 @@ function management(){
     }
   }else{
     customer();
-    const top=document.querySelector('.header > div:last-child');
-    if(top){
-      const a=top.querySelector('a.customerBtn');
-      if(a){a.href='?page=management&view=admin';a.textContent='관리자';}
-    }
+    const a=document.querySelector('.jgbHeaderClean .jgbAdminBtn');
+    if(a){a.href='?page=management&view=admin';a.textContent='관리자';}
   }
 }
 
