@@ -2539,6 +2539,13 @@ function customer(){
           <div class="jgbSectionHeading"><small>WAITING LIST · LIVE OVERVIEW</small></div>
           <div class="jgbWaitGrid" id="waitGrid"></div>
         </section>
+        <aside class="jgbBottomStats" aria-label="실시간 전체 현황">
+          <div class="jgbBottomStatsTitle">실시간 코트 운영현황</div>
+          <div><span>전체 코트</span><strong id="jgbStatCourtCount">5</strong></div>
+          <div><span>이용 중 코트</span><strong id="jgbStatActiveCount">0</strong></div>
+          <div><span>대기 팀</span><strong id="jgbStatTeamCount">0</strong></div>
+          <div><span>전체 대기 인원</span><strong id="jgbStatPeopleCount">—</strong></div>
+        </aside>
         <aside class="jgbBottomGuide" aria-label="운영 안내">
           <div class="jgbBottomGuideKicker">FACILITY GUIDE</div>
           <div class="jgbBottomGuideTitle">운영 안내</div>
@@ -2587,6 +2594,10 @@ function renderCustomer(s){
   const waitEl=document.getElementById("waitGrid");
   if(!activeEl||!waitEl)return;
   const courtList=(s.courts||[]).slice(0,5);
+  const activeCount=courtList.filter(c=>!!c.active).length;
+  const waitingTeamCount=courtList.reduce((sum,c)=>sum+(Array.isArray(c.queue)?c.queue.length:0),0);
+  const statValues={jgbStatCourtCount:courtList.length,jgbStatActiveCount:activeCount,jgbStatTeamCount:waitingTeamCount,jgbStatPeopleCount:"—"};
+  Object.entries(statValues).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
   const colors=["#20d6b0","#48aaff","#b18aff","#ffb34d","#ff7189"];
   activeEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], a=c.active;
@@ -2620,7 +2631,7 @@ function renderCustomer(s){
       <div class="jgbWaitHead"><strong><b>${Number(c.id)}</b>번 코트</strong><b>${q.length ? `총 ${q.length}팀` : "총 0팀"}</b></div>
       <div class="jgbWaitBody">
         ${q.length?`<div class="jgbWaitNames"><div class="jgbWaitLabels"><span>순번</span><span>팀명</span><span>게임 방식</span><span>예상 대기</span></div>${rows}</div>`:
-        `<strong>대기 중인 팀이 없습니다</strong><span>신규 등록 대기 중</span>`}
+        `<span class="jgbEmptyWaitMessage">신규 등록 대기중</span>`}
       </div>
     </article>`;
   }).join("");
@@ -5286,5 +5297,52 @@ body.customer-mode .jgbBottomGuideText {
 body.customer-mode .jgbBottomGuideSub {
   color: #D9F1FF !important;
   text-shadow: 0 2px 7px rgba(0,0,0,1) !important;
+}
+</style>
+
+<style id="JGB_BOTTOM_LEFT_PLAIN_STATS">
+/* 하단 왼쪽 실시간 현황: 박스·테두리 없이 글씨와 숫자만 표시 */
+body.customer-mode .jgbBottomStats{
+  position:absolute!important;left:clamp(18px,2.2vw,38px)!important;
+  bottom:clamp(18px,2.5vh,30px)!important;z-index:6!important;
+  display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;
+  gap:clamp(18px,2vw,32px)!important;width:auto!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+body.customer-mode .jgbBottomStats>div{
+  display:flex!important;align-items:baseline!important;gap:6px!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;white-space:nowrap!important;
+}
+body.customer-mode .jgbBottomStats span{
+  color:#FFFFFF!important;font-size:clamp(18px,1.45vw,24px)!important;
+  font-weight:700!important;text-shadow:0 2px 6px #000!important;
+}
+body.customer-mode .jgbBottomStats strong{
+  color:#fff!important;font-size:clamp(29px,2.15vw,38px)!important;
+  font-weight:950!important;line-height:1!important;font-variant-numeric:tabular-nums!important;
+  text-shadow:0 2px 7px #000!important;
+}
+@media(max-width:760px){body.customer-mode .jgbBottomStats{gap:8px 13px!important;max-width:55vw!important}}
+</style>
+
+<style id="JGB_BOTTOM_STATS_TITLE_AND_EMPTY_WAIT">
+/* 현황 제목과 빈 대기 안내 문구 */
+body.customer-mode .jgbBottomStats .jgbBottomStatsTitle{
+  flex:0 0 100%!important;width:100%!important;
+  color:#8EF2DF!important;font-size:clamp(20px,1.65vw,27px)!important;
+  font-weight:900!important;letter-spacing:.03em!important;
+  line-height:1.2!important;margin:0 0 2px!important;
+  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
+}
+body.customer-mode .jgbWaitBody{
+  align-items:center!important;text-align:center!important;
+}
+body.customer-mode .jgbWaitBody>.jgbEmptyWaitMessage{
+  display:block!important;width:100%!important;text-align:center!important;
+  color:#D9F7F1!important;font-size:clamp(17px,1.35vw,22px)!important;
+  font-weight:800!important;line-height:1.35!important;
+  text-shadow:0 2px 6px rgba(0,0,0,.85)!important;
 }
 </style>
