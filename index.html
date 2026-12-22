@@ -2532,11 +2532,11 @@ function customer(){
       </header>
       <main class="jgbMain">
         <section class="jgbSection">
-          <div class="jgbSectionHeading"><small>COURT STATUS · 5 COURTS</small></div>
+          <div class="jgbSectionHeading"><small>코트 현황</small></div>
           <div class="jgbActiveGrid" id="activeCourts"></div>
         </section>
         <section class="jgbSection jgbWaitingSection">
-          <div class="jgbSectionHeading"><small>WAITING LIST · LIVE OVERVIEW</small></div>
+          <div class="jgbSectionHeading"><small>대기 현황</small></div>
           <div class="jgbWaitGrid" id="waitGrid"></div>
         </section>
         <aside class="jgbBottomStats" aria-label="실시간 전체 현황">
@@ -2547,7 +2547,7 @@ function customer(){
           <div><span>전체 대기 인원</span><strong id="jgbStatPeopleCount">—</strong></div>
         </aside>
         <aside class="jgbBottomGuide" aria-label="운영 안내">
-          <div class="jgbBottomGuideKicker">FACILITY GUIDE</div>
+          <div class="jgbBottomGuideKicker"></div>
           <div class="jgbBottomGuideTitle">운영 안내</div>
           <div class="jgbBottomGuideText">코트별 대기팀 현황을<br>한눈에 확인하세요.</div>
           <div class="jgbBottomGuideSub">실시간 대기 현황을 확인하고 순서에 따라 코트를 이용해 주세요.</div>
@@ -5344,5 +5344,13 @@ body.customer-mode .jgbWaitBody>.jgbEmptyWaitMessage{
   color:#D9F7F1!important;font-size:clamp(17px,1.35vw,22px)!important;
   font-weight:800!important;line-height:1.35!important;
   text-shadow:0 2px 6px rgba(0,0,0,.85)!important;
+}
+</style>
+
+<style id="JGB_GUIDE_POSITION_FINE_ADJUST_20261222">
+/* 운영 안내 위치만 미세 조정: 조금 더 오른쪽, 화면 아래쪽 */
+body.customer-mode .jgbBottomGuide{
+  right:clamp(8px,1vw,18px)!important;
+  bottom:clamp(6px,1vh,10px)!important;
 }
 </style>
