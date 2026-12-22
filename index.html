@@ -2793,7 +2793,7 @@ function renderCustomer(s){
     let expectedSec= c.active?.endAt ? Math.max(0,Math.ceil((Number(c.active.endAt)-Date.now())/1000)) : 0;
     const rows=q.slice(0,5).map((x,j)=>{
       const mins=Math.floor(expectedSec/60), secs=expectedSec%60;
-      const eta=mins>0?`${mins}분 ${String(secs).padStart(2,"0")}초`:`${secs}초`;
+      const eta=`${mins}분`;
       const row=`<div><b>${j+1}</b><strong>${esc(x.nickname||x.teamName||"-")}</strong><small>${esc(x.game||"-")}</small><em class="jgbWaitEta">${eta}</em></div>`;
       expectedSec+=Number(s.settings?.[x.game]||15)*60;
       return row;
@@ -3047,8 +3047,8 @@ function renderWaiting(s){
     const expectedMin=Math.floor(expectedSec/60);
     const expectedSecPart=expectedSec%60;
     const expectedText=expectedMin>0
-      ? `${expectedMin}분 ${String(expectedSecPart).padStart(2,"0")}초`
-      : `${expectedSecPart}초`;
+      ? `${expectedMin}분 ${String(expectedSecPart).padStart(2,"0")}`
+      : `${expectedSecPart}`;
 
     w.innerHTML=`
       <div style="font-size:11px;color:#1565ff;font-weight:800;text-align:center;margin-bottom:8px">
@@ -3086,7 +3086,7 @@ function renderWaiting(s){
               for(let k=0;k<i;k++) waitSec+=Number(s.settings?.[arr[k].game]||15)*60;
               waitSec=Math.max(0,waitSec);
               const wm=Math.floor(waitSec/60), ws=waitSec%60;
-              const waitText=wm>0?`${wm}분 ${String(ws).padStart(2,"0")}초`:`${ws}초`;
+              const waitText=`${wm}분`;
               return `<div class="qrow"><b>${i+1}</b><span>${esc(x.nickname)}${x.ticket===ticket?' <b>(나)</b>':''}</span><span>${waitText} 후 입장</span></div>`;
             }).join("")}
           </div>
