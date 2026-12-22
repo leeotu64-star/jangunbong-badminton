@@ -2209,6 +2209,14 @@ body.customer-mode .jgbWaitCard .jgbWaitBody .jgbWaitNames > div > b {
 }
 </style>
 
+
+<style id="current-team-name-right-adjustment-all-courts">
+/* 모든 코트 카드에 공통 적용: 현재 이용 팀명만 오른쪽으로 이동.
+   코트 카드가 데이터로 자동 생성되어도 동일한 공통 선택자가 적용됩니다. */
+body.customer-mode .jgbCourtInfo > strong {
+  left: calc(50% + 55px) !important;
+}
+</style>
 </head><body>
 <div id="app"></div>
 <script>
@@ -2775,8 +2783,7 @@ function renderCustomer(s){
     const endAt=Number(a?.endAt||0);
     const remain=endAt?Math.max(0,Math.ceil((endAt-Date.now())/60000)):null;
     const currentTeam=a?(a.nickname||a.teamName||"이용 중"):"—";
-    const isFifthCourtA = i===4 && String(currentTeam).trim()==="A";
-    return `<article class="jgbCourtCard${isFifthCourtA?" court-five-a":""}" style="--court:${color}">
+    return `<article class="jgbCourtCard" style="--court:${color}">
       <div class="jgbCourtTop">
         <strong><b>${Number(c.id)}</b>번 코트</strong>
         <span class="jgbStatus">${a?"이용 중":"이용 가능"}</span>
