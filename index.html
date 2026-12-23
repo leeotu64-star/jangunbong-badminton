@@ -2617,46 +2617,38 @@ function restartLiveRefresh(runNow=false){
   if(runNow)guardedLiveRefresh();
   liveTimer=setInterval(guardedLiveRefresh,liveRefreshMs);
 }
+let autoRefreshEnabled=false; // 서버의 저장 상태를 확인하기 전에는 자동 조회를 시작하지 않습니다.
+const AUTO_REFRESH_KEY="_auto_refresh_enabled";
+let autoRefreshInitPromise=null;
 if(!window.jgbVisibilityRefreshBound){
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){if(liveTimer){clearInterval(liveTimer);liveTimer=null;}}
-    else if(autoRefreshEnabled)restartLiveRefresh(true);else startAutoRefreshControlTimer();
+    else if(autoRefreshEnabled)restartLiveRefresh(true);
   });
   window.jgbVisibilityRefreshBound=true;
 }
-let autoRefreshEnabled=true;
-let autoRefreshControlTimer=null;
-let autoRefreshControlBusy=false;
-const AUTO_REFRESH_KEY="_auto_refresh_enabled";
-function stopAutoRefreshControlTimer(){if(autoRefreshControlTimer){clearInterval(autoRefreshControlTimer);autoRefreshControlTimer=null;}}
-function startAutoRefreshControlTimer(){
-  if(autoRefreshControlTimer || document.hidden)return;
-  autoRefreshControlTimer=setInterval(async()=>{
-    if(autoRefreshControlBusy || document.hidden)return;
-    autoRefreshControlBusy=true;
+function pauseAllAutoRefresh(){
+  autoRefreshEnabled=false;
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+}
+async function initializeAutoRefreshFromServer(){
+  if(autoRefreshInitPromise)return autoRefreshInitPromise;
+  autoRefreshInitPromise=(async()=>{
     try{
       const url=SUPABASE_URL+"/rest/v1/waiting_state?id=eq.jgb_waiting_state&select=settings";
       const r=await sbFetchWithTimeout(url,{method:"GET",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Accept":"application/json"},cache:"no-store"});
       if(!r.ok)throw new Error("전체 잠금 상태 확인 실패 "+r.status);
       const rows=await r.json();
-      const enabled=!(rows&&rows[0]&&rows[0].settings&&rows[0].settings[AUTO_REFRESH_KEY]===false);
-      if(enabled && !autoRefreshEnabled){
-        autoRefreshEnabled=true;stopAutoRefreshControlTimer();restartLiveRefresh(true);
-      }
-    }catch(e){console.warn("전체 잠금 상태 확인 지연:",e)}
-    finally{autoRefreshControlBusy=false}
-  },60000);
-}
-function pauseAllAutoRefresh(){
-  autoRefreshEnabled=false;
-  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
-  startAutoRefreshControlTimer();
-}
-function applyAutoRefreshSetting(state){
-  const enabled=!(state&&state.settings&&state.settings[AUTO_REFRESH_KEY]===false);
-  if(!enabled){pauseAllAutoRefresh();return false;}
-  if(!autoRefreshEnabled){autoRefreshEnabled=true;stopAutoRefreshControlTimer();}
-  return true;
+      autoRefreshEnabled=!(rows&&rows[0]&&rows[0].settings&&rows[0].settings[AUTO_REFRESH_KEY]===false);
+    }catch(e){
+      // 저장 상태를 확인하지 못하면 임의로 자동 조회를 켜지 않습니다.
+      autoRefreshEnabled=false;
+      console.warn("전체 잠금 상태를 확인하지 못해 자동 조회를 중지합니다:",e);
+    }
+    updateAutoRefreshAdminUI(autoRefreshEnabled);
+    return autoRefreshEnabled;
+  })();
+  return autoRefreshInitPromise;
 }
 function updateAutoRefreshAdminUI(enabled){
   const btn=document.getElementById("autoRefreshToggle"),state=document.getElementById("autoRefreshState");
@@ -2671,7 +2663,7 @@ async function toggleGlobalAutoRefresh(){
     s.settings[AUTO_REFRESH_KEY]=enabled;
     await saveWithSettings(s);
     updateAutoRefreshAdminUI(enabled);
-    if(enabled){autoRefreshEnabled=true;stopAutoRefreshControlTimer();restartLiveRefresh(true);}
+    if(enabled){autoRefreshEnabled=true;restartLiveRefresh(true);}
     else pauseAllAutoRefresh();
   }catch(e){showError(e)}
   finally{if(btn)btn.disabled=false;}
@@ -2702,7 +2694,7 @@ function sub(fn){
       liveTimer=setInterval(guardedLiveRefresh,liveRefreshMs);
     }
   };
-  restartLiveRefresh(true);
+  initializeAutoRefreshFromServer().then(enabled=>{if(enabled)restartLiveRefresh(true);else pauseAllAutoRefresh();});
 }
 
 /* 관리자 설정 화면은 60초 자동 갱신으로 사용자가 누른 +/− 값을 덮어쓰지 않도록
@@ -2736,7 +2728,7 @@ function subAdmin(fn){
   };
   liveRefreshMs=120000;
   liveRefreshFn=refresh;
-  restartLiveRefresh(true);
+  initializeAutoRefreshFromServer().then(enabled=>{if(enabled)restartLiveRefresh(true);else pauseAllAutoRefresh();});
 }
 let adminDraft={g1:15,g2:15,g3:15,mx:5,rc:5};
 
