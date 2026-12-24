@@ -2826,6 +2826,47 @@ body.customer-mode .jgbBottomGuideSub{display:none!important;}
   body.customer-mode .jgbBottomGuideText{font-size:13px!important;}
 }
 </style>
+
+<style id="forceCustomerSingleLineFix">
+/* 강제퇴장 고객정보: 순번/이용자명/종목을 한 줄로 정렬 */
+body:has(.admin-clean) .force-info{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  min-width:0!important;
+  flex:1 1 auto!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+}
+body:has(.admin-clean) .force-info .force-no{
+  display:inline-flex!important;
+  flex:0 0 28px!important;
+  width:28px!important;
+  grid-row:auto!important;
+  white-space:nowrap!important;
+}
+body:has(.admin-clean) .force-info strong{
+  display:inline-block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body:has(.admin-clean) .force-info span{
+  display:inline-block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body:has(.admin-clean) .force-row{gap:8px!important}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
