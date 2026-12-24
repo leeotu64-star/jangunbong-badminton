@@ -2777,6 +2777,55 @@ body:has(.admin-clean) .admin-actions .save{border-radius:7px!important;font-wei
 }
 </style>
 
+
+<style id="JGB_GUIDE_COMPACT_BOTTOM_RIGHT_20261224">
+/* 운영 안내: 문구 간결화 및 화면 오른쪽 아래에 작게 배치 */
+body.customer-mode .jgbBottomGuide{
+  position:absolute!important;
+  right:8px!important;
+  bottom:8px!important;
+  left:auto!important;
+  top:auto!important;
+  width:clamp(220px,17vw,300px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  z-index:7!important;
+  text-align:left!important;
+}
+body.customer-mode .jgbBottomGuideTitle{
+  margin:0!important;
+  font-size:clamp(17px,1.2vw,21px)!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+}
+body.customer-mode .jgbBottomGuideText{
+  margin:0!important;
+  font-size:clamp(14px,1vw,17px)!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+  word-break:keep-all!important;
+}
+body.customer-mode .jgbBottomGuideKicker,
+body.customer-mode .jgbBottomGuideSub{display:none!important;}
+@media(max-width:760px){
+  body.customer-mode .jgbBottomGuide{right:6px!important;bottom:6px!important;width:190px!important;}
+  body.customer-mode .jgbBottomGuideTitle{font-size:16px!important;}
+  body.customer-mode .jgbBottomGuideText{font-size:13px!important;}
+}
+</style>
 </head><body>
 <div id="app"></div>
 <script>
@@ -3332,8 +3381,7 @@ function customer(){
         <aside class="jgbBottomGuide" aria-label="운영 안내">
           <div class="jgbBottomGuideKicker"></div>
           <div class="jgbBottomGuideTitle">운영 안내</div>
-          <div class="jgbBottomGuideText">코트별 대기팀 현황을<br>한눈에 확인하세요.</div>
-          <div class="jgbBottomGuideSub">실시간 대기 현황을 확인하고 순서에 따라 코트를 이용해 주세요.</div>
+          <div class="jgbBottomGuideText">코트별 대기 현황을 확인하고<br>순서에 따라 이용해 주세요.</div>
         </aside>
       </main>
     </div>`;
