@@ -3617,10 +3617,31 @@ async function reg(){
     err(String(e?.message||e));
   }
 }
+/* 고객 스마트폰 QR 대기 화면: 서버 자동 조회를 1분(60초) 간격으로 실행합니다.
+   즉시 1회 조회한 뒤 60초마다 갱신하며, 관리자 자동 조회 잠금과 독립적으로 동작합니다. */
+function subWaiting(fn){
+  if(liveTimer) clearInterval(liveTimer);
+  liveRefreshMs=60000;
+  liveRefreshFn=async()=>{
+    try{
+      const state=await get();
+      const updated=await advance(state);
+      fn(updated);
+    }catch(e){
+      console.warn("고객 QR 대기정보 자동조회 지연 - 기존 화면 유지:",e);
+    }
+    if(liveTimer){
+      clearInterval(liveTimer);
+      liveRefreshMs=60000;
+      liveTimer=setInterval(guardedLiveRefresh,60000);
+    }
+  };
+  restartLiveRefresh(true);
+}
 function waiting(){
   const app=document.getElementById("app");
   app.innerHTML='<div class="wait"><div class="waithead"><h2>고객용 QR 스마트등록</h2></div><div class="waitbody" id="w">불러오는 중...</div></div>';
-  sub(renderWaiting);
+  subWaiting(renderWaiting);
 }
 function renderWaiting(s){
   const w=document.getElementById("w"); if(!w)return;
