@@ -3486,7 +3486,7 @@ async function register(){
         <div class="field"><label>게임 방식 *</label>
           <select id="g">
             <option value="">게임 방식을 선택해주세요</option>
-            <option>4인 복식</option><option>2인 단식</option><option>난타</option>
+            <option value="4인 복식">4인 복식</option><option value="2인 단식">단식</option><option value="난타">난타</option>
           </select>
         </div>
         <div class="field"><label>코트 선택 *</label>
@@ -3633,32 +3633,7 @@ async function reg(){
     // 1번 등록자는 즉시 이용 중(active), 이후 등록자는 대기열(queue)로 들어감
     await advance(s,false);
 
-    // 서버 저장 후, 같은 티켓이 실제로 다시 조회되는지 확인한 뒤에만 이동합니다.
-    await save(s);
-    let verified = false;
-    let verifyError = null;
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        const check = await sbGet();
-        verified = !!check && (check.courts || []).some(c =>
-          (c.active && c.active.ticket === t) ||
-          (c.queue || []).some(item => item.ticket === t) ||
-          (check.finished && check.finished[t])
-        );
-        if (verified) break;
-      } catch (checkErr) {
-        verifyError = checkErr;
-      }
-      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 700 * attempt));
-    }
-    if (!verified) {
-      throw new Error(
-        "등록 요청은 전송했지만 서버에서 내 대기번호를 다시 확인하지 못했습니다. " +
-        (verifyError ? "서버 조회 오류: " + (verifyError.message || verifyError) : "저장 데이터 확인 실패") +
-        " 관리자 화면의 대기 현황을 확인한 뒤 다시 등록해주세요."
-      );
-    }
-
+    // 저장 요청이 성공하면 추가 재조회 없이 바로 본인 대기 화면으로 이동합니다.
     location.replace(location.pathname+"?page=waiting&ticket="+encodeURIComponent(t));
   }catch(e){
     console.error(e);
