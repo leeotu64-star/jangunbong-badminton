@@ -3017,6 +3017,12 @@ function findFinishedForDevice(s,deviceId){
   return best;
 }
 function renderFinishedThanks(w){
+  // 이용 종료/취소/퇴장 고객은 감사 화면 진입 즉시 서버 자동 조회를 완전히 중지합니다.
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+  liveRefreshFn=null;
+  liveRefreshInFlight=false;
+  if(window.jgbQrCountdownTimer){clearInterval(window.jgbQrCountdownTimer);window.jgbQrCountdownTimer=null;}
+  if(window.jgbQrCountdownExpiry){clearTimeout(window.jgbQrCountdownExpiry);window.jgbQrCountdownExpiry=null;}
   w.innerHTML=`
     <div style="
       min-height:calc(100vh - 28px);
