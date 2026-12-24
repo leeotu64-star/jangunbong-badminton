@@ -3691,7 +3691,7 @@ function waiting(){
   app.innerHTML='<div class="wait"><div class="waithead"><h2>고객용 QR 스마트등록</h2></div><div class="waitbody" id="w">불러오는 중...</div></div>';
   subWaiting(renderWaiting);
 }
-function startQrLocalCountdown(targetAt,labelPrefix=""){
+function startQrLocalCountdown(targetAt,labelPrefix="",autoLeave=false){
   if(window.jgbQrCountdownTimer) clearInterval(window.jgbQrCountdownTimer);
   if(window.jgbQrCountdownExpiry) clearTimeout(window.jgbQrCountdownExpiry);
   const tick=()=>{
@@ -3704,7 +3704,12 @@ function startQrLocalCountdown(targetAt,labelPrefix=""){
     if(ms<=0){
       clearInterval(window.jgbQrCountdownTimer);
       window.jgbQrCountdownTimer=null;
-      window.jgbQrCountdownExpiry=null;
+      if(window.jgbQrCountdownExpiry){clearTimeout(window.jgbQrCountdownExpiry);window.jgbQrCountdownExpiry=null;}
+      // 이용 중 화면에서만 만료 즉시 서버 퇴장 처리를 실행합니다.
+      if(autoLeave && !window.jgbAutoLeaveTriggered){
+        window.jgbAutoLeaveTriggered=true;
+        leave();
+      }
     }
   };
   tick();
@@ -3748,7 +3753,8 @@ function renderWaiting(s){
         <div class="timer" style="color:#fff">${remain}</div>
         <button class="btn cancel" onclick="leave()">퇴장하기</button>
       </div>`;
-    startQrLocalCountdown(a.endAt);
+    if(Number(a.endAt)>Date.now()) window.jgbAutoLeaveTriggered=false;
+    startQrLocalCountdown(a.endAt,"",true);
     return;
   }
 
