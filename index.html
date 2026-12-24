@@ -3453,7 +3453,7 @@ function renderCustomer(s){
     const rows=q.slice(0,5).map((x,j)=>{
       const mins=Math.floor(expectedSec/60), secs=expectedSec%60;
       const eta=`${mins}분`;
-      const row=`<div><b>${j+1}</b><strong>${esc(x.nickname||x.teamName||"-")}</strong><small>${esc(x.game||"-")}</small><em class="jgbWaitEta">${eta}</em></div>`;
+      const row=`<div><b>${j+1}</b><strong>${esc(x.nickname||x.teamName||"-")}</strong><small>${esc(x.game==="4인 복식"?"복식":(x.game||"-"))}</small><em class="jgbWaitEta">${eta}</em></div>`;
       expectedSec+=Number(s.settings?.[x.game]||15)*60;
       return row;
     }).join("");
