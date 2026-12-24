@@ -3691,17 +3691,16 @@ function waiting(){
   app.innerHTML='<div class="wait"><div class="waithead"><h2>고객용 QR 스마트등록</h2></div><div class="waitbody" id="w">불러오는 중...</div></div>';
   subWaiting(renderWaiting);
 }
-function startQrLocalCountdown(targetAt){
+function startQrLocalCountdown(targetAt,labelPrefix=""){
   if(window.jgbQrCountdownTimer) clearInterval(window.jgbQrCountdownTimer);
   if(window.jgbQrCountdownExpiry) clearTimeout(window.jgbQrCountdownExpiry);
   const tick=()=>{
     const el=document.querySelector("#w .timer");
     if(!el) return;
     const ms=Math.max(0,Number(targetAt)-Date.now());
-    // 고객 스마트폰의 남은 시간은 초를 노출하지 않고 1분 단위로 표시합니다.
-    // 남은 시간이 1초라도 있으면 해당 분을 올림해 00분으로 먼저 보이지 않게 합니다.
+    // 화면 숫자는 스마트폰에서 계산하고 1분 단위로만 갱신합니다.
     const minutes=Math.ceil(ms/60000);
-    el.textContent=String(minutes).padStart(2,"0")+"분";
+    el.textContent=labelPrefix+String(minutes).padStart(2,"0")+"분";
     if(ms<=0){
       clearInterval(window.jgbQrCountdownTimer);
       window.jgbQrCountdownTimer=null;
@@ -3768,22 +3767,11 @@ function renderWaiting(s){
     }
     expectedSec=Math.max(0,expectedSec);
 
-    const now=new Date();
-    const eta=new Date(Date.now()+expectedSec*1000);
-    const expectedMin=Math.floor(expectedSec/60);
-    const expectedSecPart=expectedSec%60;
-    const expectedText=expectedMin>0
-      ? `${expectedMin}분 ${String(expectedSecPart).padStart(2,"0")}`
-      : `${expectedSecPart}`;
+    const expectedText=String(Math.ceil(expectedSec/60)).padStart(2,"0");
 
     w.innerHTML=`
-      <div style="font-size:11px;color:#1565ff;font-weight:800;text-align:center;margin-bottom:8px">
-        ● 개선 화면 (해당 코트만 간결하게)
-      </div>
       <div class="doneScreen" style="padding:12px 14px;background:#061b4f;text-align:left">
         <div style="text-align:center;font-size:13px;font-weight:900;margin-bottom:10px">고객용 QR 스마트등록</div>
-        <div style="text-align:center;font-size:10px;margin-bottom:12px">간편하게 코트 대기를 확인하세요.</div>
-
         <div style="background:#fff;color:#071633;border-radius:12px;padding:12px">
           <div style="font-size:13px;font-weight:900;margin-bottom:8px">내 대기 정보</div>
           <div class="row"><span>대기자</span><b>${esc(q.nickname)}</b></div>
@@ -3791,36 +3779,19 @@ function renderWaiting(s){
           <div class="row"><span>이용 시간</span><b>${Number(s.settings?.[q.game]||15)}분</b></div>
 
           <div class="my" style="margin-top:12px">
-            <small>나의 순번</small>
+            <small>내 순번</small>
             <strong>${pos}번</strong>
-            <small>(현재 대기 중)</small>
           </div>
 
-          <div style="display:flex;justify-content:space-between;font-size:11px;margin:10px 2px 4px">
-            <span>착 ${now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}</span>
-            <span>종료 ${eta.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}</span>
-          </div>
-
-          <div style="text-align:center;font-size:11px;color:#333">남은 시간</div>
-          <div class="timer" style="color:#07854b">${String(Math.floor(expectedSec/60)).padStart(2,"0")}:${String(expectedSec%60).padStart(2,"0")}</div>
-
-          <div class="qbox">
-            <div class="qtitle">${c.id}번 코트 대기 현황 (총 ${arr.length}팀)</div>
-            <div class="qrow" style="font-weight:800"><span>순번</span><span>대기자</span><span>예상 대기 시간</span></div>
-            ${arr.map((x,i)=>{
-              let waitSec=activeRemainSec;
-              for(let k=0;k<i;k++) waitSec+=Number(s.settings?.[arr[k].game]||15)*60;
-              waitSec=Math.max(0,waitSec);
-              const wm=Math.floor(waitSec/60), ws=waitSec%60;
-              const waitText=`${wm}분`;
-              return `<div class="qrow"><b>${i+1}</b><span>${esc(x.nickname)}${x.ticket===ticket?' <b>(나)</b>':''}</span><span>${waitText} 후 입장</span></div>`;
-            }).join("")}
+          <div style="margin-top:12px;background:#fff7d6;border:1px solid #f2e5a8;border-radius:10px;padding:14px;text-align:center">
+            <div style="font-size:13px;font-weight:800;color:#071633;margin-bottom:5px">예상 대기시간</div>
+            <div class="timer" style="color:#07854b">약 ${expectedText}분</div>
           </div>
 
           <button class="btn cancel" onclick="cancelWait()">예약 대기 취소</button>
         </div>
       </div>`;
-    startQrLocalCountdown(Date.now()+expectedSec*1000);
+    startQrLocalCountdown(Date.now()+expectedSec*1000,"약 ");
     return;
   }
 
