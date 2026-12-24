@@ -3691,6 +3691,17 @@ function waiting(){
   app.innerHTML='<div class="wait"><div class="waithead"><h2>고객용 QR 스마트등록</h2></div><div class="waitbody" id="w">불러오는 중...</div></div>';
   subWaiting(renderWaiting);
 }
+function startQrLocalCountdown(targetAt){
+  if(window.jgbQrCountdownTimer) clearInterval(window.jgbQrCountdownTimer);
+  const tick=()=>{
+    const el=document.querySelector("#w .timer");
+    if(!el) return;
+    const sec=Math.max(0,Math.ceil((Number(targetAt)-Date.now())/1000));
+    el.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+  };
+  tick();
+  window.jgbQrCountdownTimer=setInterval(tick,1000);
+}
 function renderWaiting(s){
   const w=document.getElementById("w"); if(!w)return;
   let a=null,q=null,c=null,fin=s.finished?.[ticket];
@@ -3726,6 +3737,7 @@ function renderWaiting(s){
         <div class="timer" style="color:#fff">${remain}</div>
         <button class="btn cancel" onclick="leave()">퇴장하기</button>
       </div>`;
+    startQrLocalCountdown(a.endAt);
     return;
   }
 
@@ -3796,9 +3808,11 @@ function renderWaiting(s){
           <button class="btn cancel" onclick="cancelWait()">예약 대기 취소</button>
         </div>
       </div>`;
+    startQrLocalCountdown(Date.now()+expectedSec*1000);
     return;
   }
 
+  if(window.jgbQrCountdownTimer){clearInterval(window.jgbQrCountdownTimer);window.jgbQrCountdownTimer=null;}
   w.innerHTML=`
     <div style="padding:18px;text-align:center">
       <div style="font-weight:900;margin-bottom:8px">대기 정보를 확인하지 못했습니다.</div>
