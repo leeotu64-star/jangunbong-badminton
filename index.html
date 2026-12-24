@@ -3966,7 +3966,7 @@ function admin(){
 <div class="slider-row"><label>4인 복식</label><output id="g2">15</output><input id="sl-g2" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g2',this.value)"><small>분</small></div>
 <div class="slider-row"><label>단식</label><output id="g3">15</output><input id="sl-g3" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g3',this.value)"><small>분</small></div>
 <div class="slider-row"><label>난타</label><output id="g1">15</output><input id="sl-g1" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g1',this.value)"><small>분</small></div>
-</div><button class="save adminSave" onclick="saveGameTime()">게임 시간 저장</button></div><div class="controlBox" id="waitMax"><h3>대기 정원</h3><div class="hint setting-note">전체 코트 동일 적용 · 1~20명</div><div class="single-slider"><output id="mx">5</output><input id="sl-mx" type="range" min="1" max="20" value="5" oninput="setAdminSlider('mx',this.value)"><div class="range-labels"><span>1명</span><span>20명</span></div></div><button class="save adminSave" onclick="saveWaitMax()">대기 정원 저장</button></div><div class="controlBox" id="reRegister"><h3>재등록 제한</h3><div class="hint setting-note">게임 종료 후 다시 예약 가능 시간</div><div class="single-slider"><output id="rc">5</output><input id="sl-rc" type="range" min="1" max="20" value="5" oninput="setAdminSlider('rc',this.value)"><div class="range-labels"><span>1분</span><span>20분</span></div></div><button class="save adminSave" onclick="saveCooldown()">재등록 시간 저장</button></div></div></section></main></div><div id="adminActionPopup" aria-hidden="true"><div class="admin-action-dialog"><div class="admin-action-head"><strong>관리 작업</strong><button type="button" class="jgb-settings-close" onclick="jgbCloseSettings()">✕ 닫기</button></div><div class="admin-actions"><button class="save secondary-save" type="button" onclick="saveAdmin()">전체 설정 저장</button><button class="save reset-btn" type="button" onclick="resetOperationalState()">오늘 운영 상태 초기화</button><button class="save history-btn" type="button" onclick="resetHistoryOnServer()">이용 기록 수동 삭제</button></div></div></div><button type="button" class="jgb-settings-tab" onclick="jgbToggleSettings()"><span>⚙</span><b>관리 작업</b></button>`;
+</div><button class="save adminSave" onclick="saveGameTime()">게임 시간 저장</button></div><div class="controlBox" id="waitMax"><h3>대기 정원</h3><div class="hint setting-note">전체 코트 동일 적용 · 1~20명</div><div class="single-slider"><output id="mx">5</output><input id="sl-mx" type="range" min="1" max="20" value="5" oninput="setAdminSlider('mx',this.value)"><div class="range-labels"><span>1명</span><span>20명</span></div></div><button class="save adminSave" onclick="saveWaitMax()">대기 정원 저장</button></div><div class="controlBox" id="reRegister"><h3>재등록 제한</h3><div class="hint setting-note">게임 종료 후 다시 예약 가능 시간</div><div class="single-slider"><output id="rc">5</output><input id="sl-rc" type="range" min="1" max="20" value="5" oninput="setAdminSlider('rc',this.value)"><div class="range-labels"><span>1분</span><span>20분</span></div></div><button class="save adminSave" onclick="saveCooldown()">재등록 시간 저장</button></div></div></section></main></div><div id="adminActionPopup" aria-hidden="true"><div class="admin-action-dialog"><div class="admin-action-head"><strong>관리 작업</strong><button type="button" class="jgb-settings-close" onclick="jgbCloseSettings()">✕ 닫기</button></div><div class="admin-actions"><button class="save secondary-save" type="button" onclick="saveAdmin()">전체 설정 저장</button><button class="save reset-btn" type="button" onclick="jgbOpenResetMenu()">초기화 관리</button></div></div></div><button type="button" class="jgb-settings-tab" onclick="jgbToggleSettings()"><span>⚙</span><b>관리 작업</b></button>`;
   adminSettingsDirty=false;
   renderAdmin(cloneDef()); subAdmin(renderAdmin);
 }
@@ -6013,6 +6013,14 @@ body.customer-mode .jgbBottomStats>div:nth-child(5){border-color:rgba(185,145,25
 body.customer-mode .jgbBottomStats>div:nth-child(5) strong{color:#D6B9FF!important;text-shadow:0 0 10px rgba(185,145,255,.5)!important}
 </style>
 
+<script id="JGB_UNIFIED_RESET_MENU">
+function jgbOpenResetMenu(){
+  const choice=prompt("초기화할 항목을 선택하세요.\n\n1. 오늘 운영 상태 초기화 (현재 게임·대기 순번 삭제, 이용 기록 보존)\n2. 이용 기록 삭제 (완료된 이용 기록만 삭제)\n\n번호를 입력하세요.");
+  if(choice==="1"){resetOperationalState();}
+  else if(choice==="2"){resetHistoryOnServer();}
+  else if(choice!==null && choice!==""){alert("1 또는 2를 입력해 주세요.");}
+}
+</script>
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
