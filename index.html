@@ -3486,7 +3486,7 @@ async function register(){
         <div class="field"><label>게임 방식 *</label>
           <select id="g">
             <option value="">게임 방식을 선택해주세요</option>
-            <option value="4인 복식">4인 복식</option><option value="2인 단식">단식</option><option value="난타">난타</option>
+            <option value="4인 복식">복식</option><option value="2인 단식">단식</option><option value="난타">난타</option>
           </select>
         </div>
         <div class="field"><label>코트 선택 *</label>
@@ -3633,7 +3633,32 @@ async function reg(){
     // 1번 등록자는 즉시 이용 중(active), 이후 등록자는 대기열(queue)로 들어감
     await advance(s,false);
 
-    // 저장 요청이 성공하면 추가 재조회 없이 바로 본인 대기 화면으로 이동합니다.
+    // 서버 저장 후, 같은 티켓이 실제로 다시 조회되는지 확인한 뒤에만 이동합니다.
+    await save(s);
+    let verified = false;
+    let verifyError = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const check = await sbGet();
+        verified = !!check && (check.courts || []).some(c =>
+          (c.active && c.active.ticket === t) ||
+          (c.queue || []).some(item => item.ticket === t) ||
+          (check.finished && check.finished[t])
+        );
+        if (verified) break;
+      } catch (checkErr) {
+        verifyError = checkErr;
+      }
+      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 700 * attempt));
+    }
+    if (!verified) {
+      throw new Error(
+        "등록 요청은 전송했지만 서버에서 내 대기번호를 다시 확인하지 못했습니다. " +
+        (verifyError ? "서버 조회 오류: " + (verifyError.message || verifyError) : "저장 데이터 확인 실패") +
+        " 관리자 화면의 대기 현황을 확인한 뒤 다시 등록해주세요."
+      );
+    }
+
     location.replace(location.pathname+"?page=waiting&ticket="+encodeURIComponent(t));
   }catch(e){
     console.error(e);
@@ -3898,7 +3923,7 @@ function admin(){
   const app=document.getElementById("app");
   app.innerHTML=`<header class="header"><div><div class="brand">장군봉 통합관리</div><div class="sub">통합관리 시스템</div></div><div class="adminTop"><a href="?page=management&view=display">고객 화면으로</a></div></header><div class="admin admin-clean"><aside class="side"><h2>관리자 모드</h2><a class="nav on" href="#courtManage">코트 관리</a><a class="nav" href="#gameTime">게임 시간 설정</a><a class="nav" href="#waitMax">대기 정원 설정</a><a class="nav" href="#reRegister">재등록 제한 설정</a><a class="nav" href="#autoRefreshManage">전체 잠금 관리</a></aside><main class="main admin-main-clean"><section class="auto-refresh-panel" id="autoRefreshManage"><div class="auto-refresh-head"><div><h2>관리자 자동 조회 관리</h2><div class="auto-refresh-status">관리자 설정 화면의 자동 조회를 일시 중지하거나 다시 시작합니다. 고객 QR 등록·대기 확인 및 고객용 화면 조회에는 영향을 주지 않습니다.</div></div><div class="auto-refresh-actions"><strong class="auto-refresh-state" id="autoRefreshState">ON</strong><button class="auto-refresh-toggle" id="autoRefreshToggle" type="button" onclick="toggleGlobalAutoRefresh()">자동 조회 중지</button></div></div></section><section class="panel admin-lock-panel" id="courtManage"><div class="admin-section-head"><div><h2>코트 사용 · 잠금</h2><div class="hint">중간 코트를 막아야 할 때 가장 먼저 여기서 조작합니다.</div></div></div><div class="lockGrid" id="cs"></div></section><section class="panel force-panel" id="forceCustomers"><div class="admin-section-head force-head"><div><h2>고객 예약 강제퇴장</h2><div class="hint">기존 대기 화면과 같은 고객 정보를 표시하고, 각 고객 오른쪽의 <b>✕</b>로 해당 고객만 강제 퇴장합니다.</div></div><div class="force-badge">1~5번 코트</div></div><div class="force-grid" id="qq"></div></section><section class="panel compact-settings" id="settingsAll"><div class="admin-section-head"><div><h2>운영 설정</h2><div class="hint">기존 설정 기능은 그대로 유지합니다.</div></div></div><div class="settings-grid-clean"><div class="controlBox" id="gameTime"><h3>게임 시간</h3><div class="slider-settings">
 <div class="slider-row"><label>4인 복식</label><output id="g2">15</output><input id="sl-g2" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g2',this.value)"><small>분</small></div>
-<div class="slider-row"><label>2인 단식</label><output id="g3">15</output><input id="sl-g3" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g3',this.value)"><small>분</small></div>
+<div class="slider-row"><label>단식</label><output id="g3">15</output><input id="sl-g3" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g3',this.value)"><small>분</small></div>
 <div class="slider-row"><label>난타</label><output id="g1">15</output><input id="sl-g1" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g1',this.value)"><small>분</small></div>
 </div><button class="save adminSave" onclick="saveGameTime()">게임 시간 저장</button></div><div class="controlBox" id="waitMax"><h3>대기 정원</h3><div class="hint setting-note">전체 코트 동일 적용 · 1~20명</div><div class="single-slider"><output id="mx">5</output><input id="sl-mx" type="range" min="1" max="20" value="5" oninput="setAdminSlider('mx',this.value)"><div class="range-labels"><span>1명</span><span>20명</span></div></div><button class="save adminSave" onclick="saveWaitMax()">대기 정원 저장</button></div><div class="controlBox" id="reRegister"><h3>재등록 제한</h3><div class="hint setting-note">게임 종료 후 다시 예약 가능 시간</div><div class="single-slider"><output id="rc">5</output><input id="sl-rc" type="range" min="1" max="20" value="5" oninput="setAdminSlider('rc',this.value)"><div class="range-labels"><span>1분</span><span>20분</span></div></div><button class="save adminSave" onclick="saveCooldown()">재등록 시간 저장</button></div></div></section></main></div><div id="adminActionPopup" aria-hidden="true"><div class="admin-action-dialog"><div class="admin-action-head"><strong>관리 작업</strong><button type="button" class="jgb-settings-close" onclick="jgbCloseSettings()">✕ 닫기</button></div><div class="admin-actions"><button class="save secondary-save" type="button" onclick="saveAdmin()">전체 설정 저장</button><button class="save reset-btn" type="button" onclick="resetOperationalState()">오늘 운영 상태 초기화</button><button class="save history-btn" type="button" onclick="resetHistoryOnServer()">이용 기록 수동 삭제</button></div></div></div><button type="button" class="jgb-settings-tab" onclick="jgbToggleSettings()"><span>⚙</span><b>관리 작업</b></button>`;
   adminSettingsDirty=false;
