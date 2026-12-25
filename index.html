@@ -3573,11 +3573,11 @@ function customer(){
       </header>
       <main class="jgbMain">
         <section class="jgbSection">
-          <div class="jgbSectionHeading"><small>코트 현황</small></div>
+          <div class="jgbSectionHeading"><small>COURT STATUS</small></div>
           <div class="jgbActiveGrid" id="activeCourts"></div>
         </section>
         <section class="jgbSection jgbWaitingSection">
-          <div class="jgbSectionHeading"><small>대기 현황</small></div>
+          <div class="jgbSectionHeading"><small>WAITING TEAMS</small></div>
           <div class="jgbWaitGrid" id="waitGrid"></div>
         </section>
         <aside class="jgbBottomStats" aria-label="실시간 전체 현황">
@@ -6282,6 +6282,27 @@ body.customer-mode .jgbHeaderClean .jgbTitle{letter-spacing:-1px!important;text-
 body.customer-mode .arenaCourtName{font-size:clamp(11px,.9vw,14px)!important;letter-spacing:.2em!important;font-weight:950!important;color:#d7f5f5!important;}
 body.customer-mode .arenaCurrent small{font-size:clamp(13px,1.05vw,16px)!important;color:#48dfc2!important;font-weight:950!important;letter-spacing:0!important;}
 body.customer-mode .arenaRemain small{font-size:clamp(13px,1.05vw,16px)!important;color:#ffd166!important;font-weight:950!important;letter-spacing:0!important;}
+</style>
+
+
+<style id="JGB_SECTION_ENGLISH_HEADINGS_LARGE_20261225">
+/* 고객 화면의 코트/대기 섹션 제목만 크게 표시 */
+body.customer-mode .jgbSectionHeading{
+  min-height:42px!important;
+  margin-bottom:14px!important;
+  padding-left:14px!important;
+  border-left-width:5px!important;
+}
+body.customer-mode .jgbSectionHeading>small{
+  display:block!important;
+  color:#F2FCFF!important;
+  font-family:inherit!important;
+  font-size:clamp(25px,2vw,36px)!important;
+  line-height:1.12!important;
+  font-weight:950!important;
+  letter-spacing:.09em!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.55)!important;
+}
 </style>
 
 </body>
