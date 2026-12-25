@@ -3178,6 +3178,7 @@ function renderFinishedThanks(w){
   liveRefreshInFlight=false;
   if(window.jgbQrCountdownTimer){clearInterval(window.jgbQrCountdownTimer);window.jgbQrCountdownTimer=null;}
   if(window.jgbQrCountdownExpiry){clearTimeout(window.jgbQrCountdownExpiry);window.jgbQrCountdownExpiry=null;}
+  window.jgbQrCountdownCheck=null;
   w.innerHTML=`
     <div style="
       min-height:calc(100vh - 28px);
@@ -3424,8 +3425,13 @@ const AUTO_REFRESH_KEY="_auto_refresh_enabled";
 let autoRefreshInitPromise=null;
 if(!window.jgbVisibilityRefreshBound){
   document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){if(liveTimer){clearInterval(liveTimer);liveTimer=null;}}
-    else if(autoRefreshEnabled)restartLiveRefresh(true);
+    if(document.hidden){
+      if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+    }else{
+      // 고객 QR 화면은 관리자 자동조회 잠금과 무관하게, 복귀 시 로컬 종료시각만 확인합니다.
+      if(typeof window.jgbQrCountdownCheck==="function") window.jgbQrCountdownCheck();
+      if(autoRefreshEnabled)restartLiveRefresh(true);
+    }
   });
   window.jgbVisibilityRefreshBound=true;
 }
@@ -3887,25 +3893,27 @@ function startQrLocalCountdown(targetAt,labelPrefix="",autoLeave=false){
   if(window.jgbQrCountdownTimer) clearInterval(window.jgbQrCountdownTimer);
   if(window.jgbQrCountdownExpiry) clearTimeout(window.jgbQrCountdownExpiry);
   const tick=()=>{
-    const el=document.querySelector("#w .timer");
-    if(!el) return;
     const ms=Math.max(0,Number(targetAt)-Date.now());
-    // 화면 숫자는 스마트폰에서 계산하고 1분 단위로만 갱신합니다.
-    const minutes=Math.ceil(ms/60000);
-    el.textContent=labelPrefix+String(minutes).padStart(2,"0")+"분";
+    // 종료 판정을 화면 요소 유무와 분리합니다. 화면이 잠시 재구성되어도 자동 종료는 유지됩니다.
     if(ms<=0){
-      clearInterval(window.jgbQrCountdownTimer);
-      window.jgbQrCountdownTimer=null;
+      if(window.jgbQrCountdownTimer){clearInterval(window.jgbQrCountdownTimer);window.jgbQrCountdownTimer=null;}
       if(window.jgbQrCountdownExpiry){clearTimeout(window.jgbQrCountdownExpiry);window.jgbQrCountdownExpiry=null;}
-      // 이용 중 화면에서만 만료 즉시 서버 퇴장 처리를 실행합니다.
       if(autoLeave && !window.jgbAutoLeaveTriggered){
         window.jgbAutoLeaveTriggered=true;
         leave();
       }
+      return;
+    }
+    const el=document.querySelector("#w .timer");
+    if(el){
+      // 남은 시간 표시는 스마트폰에서 계산하며 서버를 조회하지 않습니다.
+      const minutes=Math.ceil(ms/60000);
+      el.textContent=labelPrefix+String(minutes).padStart(2,"0")+"분";
     }
   };
+  // 모바일 브라우저가 백그라운드에서 타이머를 지연시킨 경우, 화면 복귀 즉시 종료 시각을 재확인합니다.
+  window.jgbQrCountdownCheck=tick;
   tick();
-  // 숫자는 1분마다만 갱신하고, 종료 시점은 별도 타이머로 정확히 감지합니다.
   window.jgbQrCountdownTimer=setInterval(tick,60000);
   const delay=Math.max(0,Number(targetAt)-Date.now());
   window.jgbQrCountdownExpiry=setTimeout(tick,delay);
