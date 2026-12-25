@@ -3638,7 +3638,7 @@ function renderCustomer(s){
   const waitingTeamCount=courtList.reduce((sum,c)=>sum+(Array.isArray(c.queue)?c.queue.length:0),0);
   const statValues={jgbStatCourtCount:courtList.length,jgbStatActiveCount:activeCount,jgbStatTeamCount:waitingTeamCount,jgbStatPeopleCount:"—"};
   Object.entries(statValues).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
-  const colors=["#35e3c2","#59b7ff","#b99aff","#ffc36b","#ff7897"];
+  const colors=["#35e3c2","#68c98a","#ffe06a","#b99aff","#ff7897"];
   activeEl.innerHTML=courtList.map((c,i)=>{
     const color=colors[i], a=c.active;
     const endAt=Number(a?.endAt||0);
@@ -3646,7 +3646,7 @@ function renderCustomer(s){
     const currentTeam=a?(a.nickname||a.teamName||"이용 중"):"이용 가능";
     const displayTeam=a?(String(currentTeam).endsWith("팀")?currentTeam:currentTeam+"팀"):"이용 가능";
     return `<article class="arenaCourt" style="--court:${color}">
-      <div class="arenaCourtHead"><span class="arenaIndex">${Number(c.id)}</span><span class="arenaCourtName">COURT</span><span class="arenaLive ${a?'is-live':'is-open'}"><i></i>${a?'IN PLAY':'COURT OPEN'}</span></div>
+      <div class="arenaCourtHead"><span class="arenaIndex court-number-${Number(c.id)}">${Number(c.id)}</span><span class="arenaCourtName">COURT</span><span class="arenaLive ${a?'is-live':'is-open'}"><i></i>${a?'IN PLAY':'COURT OPEN'}</span></div>
       <div class="arenaModel"><div class="arenaFloor"><i class="line l1"></i><i class="line l2"></i><i class="line l3"></i><i class="line l4"></i><i class="arenaNet"></i><i class="arenaNetPost"></i></div><div class="arenaGlow"></div><div class="arenaFloatInfo ${a?'has-team':'is-free'}">${a?`<b>${remain===null?'—':remain+'<small>분</small>'}</b><strong><span class="arenaTeamMain">${esc(String(displayTeam).replace(/팀$/,''))}</span><small class="arenaTeamSuffix">${String(displayTeam).endsWith('팀')?'팀':''}</small></strong>`:`<strong>이용 가능</strong>`}</div></div>
       <div class="arenaCourtFoot"><div class="arenaCurrent"><small>현재 이용</small><strong>${esc(currentTeam)}</strong></div><div class="arenaRemain"><small>남은 시간</small><b data-remain-end="${endAt}">${remain===null?"—":remain+"<small>분</small>"}</b></div></div>
     </article>`;
@@ -6305,6 +6305,97 @@ body.customer-mode .jgbSectionHeading>small{
 }
 </style>
 
+
+<style id="JGB_COURT_STATUS_MICRO_SHIFT_20261225">
+/* 코트 번호는 조금 더 강조하고, COURT 라벨은 제거 */
+body.customer-mode .arenaCourtName{display:none!important}
+body.customer-mode .arenaIndex{
+  font-size:clamp(29px,2.5vw,44px)!important;
+  font-weight:1000!important;
+}
+/* 상태 문구는 현재 오른쪽 위치를 유지한 채 아래로만 살짝 이동 */
+body.customer-mode .arenaLive{
+  transform:translateY(12px) scale(1)!important;
+  transform-origin:right center!important;
+}
+</style>
+
+
+<style id="JGB_COURT_NUMBER_3D_BLOCK_20261225">
+/* 코트 번호를 큼직한 입체 블록으로 강조 */
+body.customer-mode .arenaCourtHead{
+  min-height:76px!important;
+  gap:14px!important;
+  align-items:center!important;
+}
+body.customer-mode .arenaIndex{
+  display:inline-flex!important;
+  flex:0 0 clamp(58px,5.2vw,76px)!important;
+  width:clamp(58px,5.2vw,76px)!important;
+  height:clamp(58px,5.2vw,76px)!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  border-radius:15px!important;
+  border:1px solid rgba(180,245,255,.62)!important;
+  background:linear-gradient(145deg,rgba(67,126,153,.98) 0%,rgba(24,58,82,.98) 52%,rgba(10,29,47,.99) 100%)!important;
+  color:#fff!important;
+  font-size:clamp(42px,4.1vw,62px)!important;
+  font-weight:1000!important;
+  line-height:1!important;
+  letter-spacing:-.055em!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 12px rgba(130,230,255,.38)!important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.35),0 5px 0 rgba(5,19,32,.9),0 9px 18px rgba(0,0,0,.38)!important;
+  transform:translateY(-2px)!important;
+}
+</style>
+
+<style id="JGB_COURT_NUMBER_3D_REFINED_20261225">
+/* 코트 번호: 크기는 절제하고 은은한 입체감만 유지 */
+body.customer-mode .arenaCourtHead{min-height:42px!important;gap:8px!important;align-items:center!important}
+body.customer-mode .arenaIndex{
+  display:inline-flex!important; flex:0 0 40px!important; width:40px!important; height:40px!important;
+  align-items:center!important; justify-content:center!important; box-sizing:border-box!important;
+  border-radius:9px!important; border:1px solid rgba(180,225,240,.28)!important;
+  background:linear-gradient(145deg,rgba(53,91,113,.88),rgba(23,48,68,.94))!important;
+  color:#fff!important; font-size:clamp(25px,2.2vw,31px)!important; font-weight:900!important;
+  line-height:1!important; letter-spacing:-.035em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.22)!important;
+  transform:none!important;
+}
+</style>
+
+<style id="JGB_COURT_NUMBER_UNIQUE_COLORS_20261225">
+/* 코트 번호는 한 단계 더 키우고, 코트별 고유 색상으로 구분 */
+body.customer-mode .arenaIndex{
+  flex:0 0 52px!important;width:52px!important;height:52px!important;
+  font-size:clamp(33px,2.8vw,40px)!important;
+  border-radius:11px!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.28),0 3px 7px rgba(0,0,0,.24)!important;
+}
+body.customer-mode .arenaIndex.court-number-1{background:linear-gradient(145deg,#36c6d6,#087f9c)!important}
+body.customer-mode .arenaIndex.court-number-2{background:linear-gradient(145deg,#68c98a,#238653)!important}
+body.customer-mode .arenaIndex.court-number-3{background:linear-gradient(145deg,#ffe98a,#b99a28)!important}
+body.customer-mode .arenaIndex.court-number-4{background:linear-gradient(145deg,#a88bea,#6849b5)!important}
+body.customer-mode .arenaIndex.court-number-5{background:linear-gradient(145deg,#ef8294,#b93f61)!important}
+body.customer-mode .arenaIndex.court-number-6{background:linear-gradient(145deg,#6e9ff0,#365fba)!important}
+body.customer-mode .arenaIndex.court-number-7{background:linear-gradient(145deg,#a3b85c,#667d27)!important}
+body.customer-mode .arenaIndex.court-number-8{background:linear-gradient(145deg,#55b9a9,#237b70)!important}
+</style>
+
+<style id="JGB_COURT_NUMBER_FINAL_SIZE_20261225">
+/* 코트 번호를 한 단계만 더 확대하고 기존 코트별 색상은 유지 */
+body.customer-mode .arenaIndex{
+  flex:0 0 60px!important;width:60px!important;height:60px!important;
+  font-size:clamp(38px,3.2vw,46px)!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.30),0 3px 8px rgba(0,0,0,.26)!important;
+}
+body.customer-mode .arenaCourtHead{min-height:66px!important;gap:10px!important}
+</style>
+
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
@@ -8015,7 +8106,7 @@ body.customer-mode, body.customer-mode .jgbCustomerPage {
 <style id="jgb-court-status-final">
 /* 코트 상태 영문 강조 */
 body.customer-mode .arenaLive{
-  font-size:clamp(14px,1.35vw,20px)!important;
+  font-size:clamp(16px,1.55vw,23px)!important;
   line-height:1.1!important;
   font-weight:950!important;
   letter-spacing:.035em!important;
@@ -8047,5 +8138,49 @@ body.customer-mode .arenaLive.is-open i{
 @keyframes jgbRedLiveBlink{
   0%,100%{opacity:1;transform:scale(1);filter:brightness(1)}
   50%{opacity:.22;transform:scale(.72);filter:brightness(1.35)}
+}
+</style>
+
+<style id="JGB_COURT_NUMBER_COLOR_BALANCE_20261225">
+/* 코트 번호를 한 단계 키우고 청록-블루 컬러로 선명하게 */
+body.customer-mode .arenaIndex{
+  flex:0 0 46px!important; width:46px!important; height:46px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(117,231,239,.62)!important;
+  background:linear-gradient(145deg,#36b8c4 0%,#197f9d 55%,#14516f 100%)!important;
+  color:#ffffff!important;
+  font-size:clamp(29px,2.5vw,35px)!important;
+  font-weight:950!important;
+  text-shadow:0 1px 2px rgba(0,28,42,.42)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 2px 5px rgba(0,0,0,.22)!important;
+}
+</style>
+
+<style id="JGB_COURT_NUMBER_SOFT_MATCHED_BORDERS_20261225">
+/* 숫자 블록 테두리는 위 코트 카드와 아래 대기 영역의 코트 고유색에 은은하게 연결 */
+body.customer-mode .arenaIndex{
+  border:1px solid color-mix(in srgb,var(--court) 72%,rgba(255,255,255,.18))!important;
+  background:linear-gradient(145deg, color-mix(in srgb,var(--court) 46%,#173746), color-mix(in srgb,var(--court) 24%,#102b3b))!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.24),0 0 7px color-mix(in srgb,var(--court) 18%,transparent)!important;
+}
+</style>
+
+<style id="JGB_WAITING_LANE_SOFT_COURT_BORDERS_20261225">
+/* 아래 대기팀 영역도 각 코트 고유색으로 은은하게 테두리 연결 */
+body.customer-mode .arenaQueueLane{
+  border:1px solid color-mix(in srgb,var(--court) 42%,rgba(190,225,235,.18))!important;
+  border-left:1px solid color-mix(in srgb,var(--court) 42%,rgba(190,225,235,.18))!important;
+  border-radius:8px!important;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--court) 9%,rgba(2,20,31,.40)),
+    rgba(2,20,31,.30))!important;
+  box-shadow:inset 0 0 14px color-mix(in srgb,var(--court) 5%,transparent),
+    0 0 7px color-mix(in srgb,var(--court) 9%,transparent)!important;
+}
+body.customer-mode .arenaQueueLane:first-child{
+  border-left:1px solid color-mix(in srgb,var(--court) 42%,rgba(190,225,235,.18))!important;
+}
+body.customer-mode .arenaLaneHead{
+  border-bottom:1px solid color-mix(in srgb,var(--court) 36%,rgba(220,246,250,.24))!important;
 }
 </style>
