@@ -8345,3 +8345,44 @@ body.customer-mode .arenaLaneHead{
   border-bottom:1px solid color-mix(in srgb,var(--court) 36%,rgba(220,246,250,.24))!important;
 }
 </style>
+
+
+<style id="JGB_PORTRAIT_VIEWPORT_LOCK_20261225">
+/* 세로형 발권기: 화면 높이/너비를 브라우저 실제 표시영역에 고정하고
+   내용이 세로로 밀려 페이지가 길어지는 현상 방지 */
+html:has(body.customer-mode),
+html:has(body.customer-mode) body{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+body.customer-mode{
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100dvh!important;
+  overflow:hidden!important;
+}
+body.customer-mode .jgbCustomerPage{
+  width:100%!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .jgbMain{
+  min-height:0!important;
+  max-height:calc(100dvh - var(--jgb-header-height, 104px))!important;
+  overflow:hidden!important;
+}
+body.customer-mode .jgbMain>.jgbSection{
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+</style>
