@@ -3796,8 +3796,16 @@ function renderCustomer(s){
   if(!activeEl||!waitEl)return;
   const courtList=(s.courts||[]).slice(0,5);
   const activeCount=courtList.filter(c=>!!c.active).length;
-  const waitingTeamCount=courtList.reduce((sum,c)=>sum+(Array.isArray(c.queue)?c.queue.length:0),0);
-  const statValues={jgbStatCourtCount:courtList.length,jgbStatActiveCount:activeCount,jgbStatTeamCount:waitingTeamCount,jgbStatPeopleCount:"—"};
+  const waitingQueues=courtList.flatMap(c=>Array.isArray(c.queue)?c.queue:[]);
+  const waitingTeamCount=waitingQueues.length;
+  // 전체 대기 인원은 이미 받아온 대기팀 데이터로 브라우저에서 계산합니다. 추가 Supabase 조회 없음.
+  const waitingPeopleCount=waitingQueues.reduce((sum,team)=>{
+    const game=String(team?.game||"");
+    if(game.includes("복식")) return sum+4;
+    if(game.includes("단식")||game.includes("난타")) return sum+2;
+    return sum;
+  },0);
+  const statValues={jgbStatCourtCount:courtList.length,jgbStatActiveCount:activeCount,jgbStatTeamCount:waitingTeamCount,jgbStatPeopleCount:waitingPeopleCount};
   Object.entries(statValues).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
   const colors=["#35e3c2","#68c98a","#ffe06a","#b99aff","#ff7897"];
   activeEl.innerHTML=courtList.map((c,i)=>{
@@ -8343,46 +8351,5 @@ body.customer-mode .arenaQueueLane:first-child{
 }
 body.customer-mode .arenaLaneHead{
   border-bottom:1px solid color-mix(in srgb,var(--court) 36%,rgba(220,246,250,.24))!important;
-}
-</style>
-
-
-<style id="JGB_PORTRAIT_VIEWPORT_LOCK_20261225">
-/* 세로형 발권기: 화면 높이/너비를 브라우저 실제 표시영역에 고정하고
-   내용이 세로로 밀려 페이지가 길어지는 현상 방지 */
-html:has(body.customer-mode),
-html:has(body.customer-mode) body{
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  max-height:100%!important;
-  margin:0!important;
-  overflow:hidden!important;
-}
-body.customer-mode{
-  width:100vw!important;
-  height:100dvh!important;
-  min-height:0!important;
-  max-height:100dvh!important;
-  overflow:hidden!important;
-}
-body.customer-mode .jgbCustomerPage{
-  width:100%!important;
-  height:100dvh!important;
-  min-height:0!important;
-  max-height:100dvh!important;
-  margin:0!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-}
-body.customer-mode .jgbMain{
-  min-height:0!important;
-  max-height:calc(100dvh - var(--jgb-header-height, 104px))!important;
-  overflow:hidden!important;
-}
-body.customer-mode .jgbMain>.jgbSection{
-  min-height:0!important;
-  max-height:100%!important;
-  overflow:hidden!important;
 }
 </style>
