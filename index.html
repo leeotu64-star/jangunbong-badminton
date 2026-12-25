@@ -6284,6 +6284,25 @@ body.customer-mode .arenaCurrent small{font-size:clamp(13px,1.05vw,16px)!importa
 body.customer-mode .arenaRemain small{font-size:clamp(13px,1.05vw,16px)!important;color:#ffd166!important;font-weight:950!important;letter-spacing:0!important;}
 </style>
 
+
+<style id="JGB_FOOTER_LABELS_SWAPPED_20261225">
+/* 1~5번 전체 코트 하단: 남은 시간은 왼쪽, 현재 이용은 오른쪽 */
+body.customer-mode .arenaCourtFoot {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+body.customer-mode .arenaRemain {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  text-align: left !important;
+}
+body.customer-mode .arenaCurrent {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  text-align: right !important;
+}
+</style>
+
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
