@@ -3646,7 +3646,7 @@ function renderCustomer(s){
     const currentTeam=a?(a.nickname||a.teamName||"이용 중"):"이용 가능";
     const displayTeam=a?(String(currentTeam).endsWith("팀")?currentTeam:currentTeam+"팀"):"이용 가능";
     return `<article class="arenaCourt" style="--court:${color}">
-      <div class="arenaCourtHead"><span class="arenaIndex">${Number(c.id)}</span><span class="arenaCourtName">COURT</span><span class="arenaLive ${a?'is-live':''}"><i></i>${a?'이용 중':'대기 가능'}</span></div>
+      <div class="arenaCourtHead"><span class="arenaIndex">${Number(c.id)}</span><span class="arenaCourtName">COURT</span><span class="arenaLive ${a?'is-live':'is-open'}"><i></i>${a?'IN PLAY':'COURT OPEN'}</span></div>
       <div class="arenaModel"><div class="arenaFloor"><i class="line l1"></i><i class="line l2"></i><i class="line l3"></i><i class="line l4"></i><i class="arenaNet"></i><i class="arenaNetPost"></i></div><div class="arenaGlow"></div><div class="arenaFloatInfo ${a?'has-team':'is-free'}">${a?`<b>${remain===null?'—':remain+'<small>분</small>'}</b><strong><span class="arenaTeamMain">${esc(String(displayTeam).replace(/팀$/,''))}</span><small class="arenaTeamSuffix">${String(displayTeam).endsWith('팀')?'팀':''}</small></strong>`:`<strong>이용 가능</strong>`}</div></div>
       <div class="arenaCourtFoot"><div class="arenaCurrent"><small>현재 이용</small><strong>${esc(currentTeam)}</strong></div><div class="arenaRemain"><small>남은 시간</small><b data-remain-end="${endAt}">${remain===null?"—":remain+"<small>분</small>"}</b></div></div>
     </article>`;
@@ -6284,25 +6284,6 @@ body.customer-mode .arenaCurrent small{font-size:clamp(13px,1.05vw,16px)!importa
 body.customer-mode .arenaRemain small{font-size:clamp(13px,1.05vw,16px)!important;color:#ffd166!important;font-weight:950!important;letter-spacing:0!important;}
 </style>
 
-
-<style id="JGB_FOOTER_LABELS_SWAPPED_20261225">
-/* 1~5번 전체 코트 하단: 남은 시간은 왼쪽, 현재 이용은 오른쪽 */
-body.customer-mode .arenaCourtFoot {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-}
-body.customer-mode .arenaRemain {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  text-align: left !important;
-}
-body.customer-mode .arenaCurrent {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  text-align: right !important;
-}
-</style>
-
 </body>
 
 <style id="JGB_GUIDE_SENTENCE_SPACING_AND_ZERO_COUNT">
@@ -8006,5 +7987,44 @@ body.customer-mode, body.customer-mode .jgbCustomerPage {
 @media(max-width:700px){
  body.customer-mode .jgbHeaderClean .jgbTitle{font-size:clamp(22px,4.5vw,32px)!important;letter-spacing:-.8px!important;}
  body.customer-mode .jgbHeaderClean .jgbBrandClean:before{flex-basis:62px!important;width:62px!important;height:62px!important;}
+}
+</style>
+
+
+<style id="jgb-court-status-final">
+/* 코트 상태 영문 강조 */
+body.customer-mode .arenaLive{
+  font-size:clamp(14px,1.35vw,20px)!important;
+  line-height:1.1!important;
+  font-weight:950!important;
+  letter-spacing:.035em!important;
+  gap:8px!important;
+  white-space:nowrap!important;
+}
+body.customer-mode .arenaLive i{
+  flex:0 0 9px!important;
+  width:9px!important;height:9px!important;
+  border-radius:50%!important;
+}
+body.customer-mode .arenaLive.is-live{
+  color:#ff5368!important;
+}
+body.customer-mode .arenaLive.is-live i{
+  background:#ff334f!important;
+  color:#ff334f!important;
+  box-shadow:0 0 7px #ff334f,0 0 15px rgba(255,51,79,.8)!important;
+  animation:jgbRedLiveBlink .85s ease-in-out infinite!important;
+}
+body.customer-mode .arenaLive.is-open{
+  color:#55e3d0!important;
+}
+body.customer-mode .arenaLive.is-open i{
+  background:#55e3d0!important;
+  box-shadow:0 0 8px rgba(85,227,208,.55)!important;
+  animation:none!important;
+}
+@keyframes jgbRedLiveBlink{
+  0%,100%{opacity:1;transform:scale(1);filter:brightness(1)}
+  50%{opacity:.22;transform:scale(.72);filter:brightness(1.35)}
 }
 </style>
