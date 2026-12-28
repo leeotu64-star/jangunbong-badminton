@@ -3575,23 +3575,37 @@ async function guardedLiveRefresh(){
   try { await liveRefreshFn(); }
   finally { liveRefreshInFlight=false; }
 }
+let autoRefreshEnabled=false; // 서버의 저장 상태를 확인하기 전에는 자동 조회를 시작하지 않습니다.
+let autoRefreshReady=false;
+const AUTO_REFRESH_KEY="_auto_refresh_enabled";
+let autoRefreshInitPromise=null;
 function restartLiveRefresh(runNow=false){
   if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
   if(document.hidden || !liveRefreshFn)return;
+  // 모든 화면은 서버에 저장된 전체 잠금 상태를 확인한 뒤에만 자동 조회를 시작합니다.
+  if(!autoRefreshReady){
+    initializeAutoRefreshFromServer().then(enabled=>{
+      if(enabled)restartLiveRefresh(runNow);else pauseAllAutoRefresh();
+    });
+    return;
+  }
+  if(!autoRefreshEnabled)return;
   if(runNow)guardedLiveRefresh();
   liveTimer=setInterval(guardedLiveRefresh,liveRefreshMs);
 }
-let autoRefreshEnabled=false; // 서버의 저장 상태를 확인하기 전에는 자동 조회를 시작하지 않습니다.
-const AUTO_REFRESH_KEY="_auto_refresh_enabled";
-let autoRefreshInitPromise=null;
 if(!window.jgbVisibilityRefreshBound){
+  const checkQrExpiryOnReturn=()=>{
+    if(typeof window.jgbQrCountdownCheck==="function") window.jgbQrCountdownCheck();
+  };
+  window.addEventListener("pageshow",checkQrExpiryOnReturn);
+  window.addEventListener("focus",checkQrExpiryOnReturn);
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){
       if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
     }else{
-      // 고객 QR 화면은 관리자 자동조회 잠금과 무관하게, 복귀 시 로컬 종료시각만 확인합니다.
+      // 스마트폰은 서버 조회 여부와 무관하게 복귀 즉시 로컬 종료시각을 재확인합니다.
       if(typeof window.jgbQrCountdownCheck==="function") window.jgbQrCountdownCheck();
-      if(autoRefreshEnabled)restartLiveRefresh(true);
+      if(autoRefreshReady && autoRefreshEnabled)restartLiveRefresh(true);
     }
   });
   window.jgbVisibilityRefreshBound=true;
@@ -3614,6 +3628,7 @@ async function initializeAutoRefreshFromServer(){
       autoRefreshEnabled=false;
       console.warn("전체 잠금 상태를 확인하지 못해 자동 조회를 중지합니다:",e);
     }
+    autoRefreshReady=true;
     updateAutoRefreshAdminUI(autoRefreshEnabled);
     return autoRefreshEnabled;
   })();
@@ -3640,8 +3655,7 @@ async function toggleGlobalAutoRefresh(){
 
 function sub(fn){
   if(liveTimer) clearInterval(liveTimer);
-  /* 고객 대기/현황 화면은 관리자 전체 잠금 설정과 독립적으로 서버 상태를 조회합니다.
-     applyAutoRefreshSetting은 이 파일에 정의되어 있지 않아 호출하면 매번 조회가 중단됩니다. */
+  /* 고객 대기/현황 화면도 서버에 저장된 전체 잠금 설정을 동일하게 따릅니다. */
   let failureCount=0;
   liveRefreshMs=60000;
   liveRefreshFn=async()=>{
@@ -4033,8 +4047,7 @@ async function reg(){
     err(String(e?.message||e));
   }
 }
-/* 고객 스마트폰 QR 대기 화면: 서버 자동 조회를 1분(60초) 간격으로 실행합니다.
-   즉시 1회 조회한 뒤 60초마다 갱신하며, 관리자 자동 조회 잠금과 독립적으로 동작합니다. */
+/* 고객 스마트폰 QR 대기 화면: 전체 잠금이 해제된 경우에만 1분 간격으로 서버 조회합니다. */
 function subWaiting(fn){
   if(liveTimer) clearInterval(liveTimer);
   liveRefreshMs=60000;
@@ -4291,7 +4304,7 @@ function jgbIsWeekendOrHoliday(d){const x=new Date(d);return x.getDay()===0||x.g
 
 function admin(){
   const app=document.getElementById("app");
-  app.innerHTML=`<header class="header"><div><div class="brand">장군봉 통합관리</div><div class="sub">통합관리 시스템</div></div><div class="adminTop"><a href="?page=management&view=display">고객 화면으로</a></div></header><div class="admin admin-clean"><aside class="side"><h2>관리자 모드</h2><a class="nav on" href="#courtManage">코트 관리</a><a class="nav" href="#gameTime">게임 시간 설정</a><a class="nav" href="#waitMax">대기 정원 설정</a><a class="nav" href="#reRegister">재등록 제한 설정</a><a class="nav" href="#autoRefreshManage">전체 잠금 관리</a></aside><main class="main admin-main-clean"><section class="auto-refresh-panel" id="autoRefreshManage"><div class="auto-refresh-head"><div><h2>관리자 자동 조회 관리</h2><div class="auto-refresh-status">관리자 설정 화면의 자동 조회를 일시 중지하거나 다시 시작합니다. 고객 QR 등록·대기 확인 및 고객용 화면 조회에는 영향을 주지 않습니다.</div></div><div class="auto-refresh-actions"><strong class="auto-refresh-state" id="autoRefreshState">ON</strong><button class="auto-refresh-toggle" id="autoRefreshToggle" type="button" onclick="toggleGlobalAutoRefresh()">자동 조회 중지</button></div></div></section><section class="panel admin-lock-panel" id="courtManage"><div class="admin-section-head"><div><h2>코트 사용 · 잠금</h2><div class="hint">중간 코트를 막아야 할 때 가장 먼저 여기서 조작합니다.</div></div></div><div class="lockGrid" id="cs"></div></section><section class="panel force-panel" id="forceCustomers"><div class="admin-section-head force-head"><div><h2>고객 예약 강제퇴장</h2><div class="hint">기존 대기 화면과 같은 고객 정보를 표시하고, 각 고객 오른쪽의 <b>✕</b>로 해당 고객만 강제 퇴장합니다.</div></div><div class="force-badge">1~5번 코트</div></div><div class="force-grid" id="qq"></div></section><section class="panel compact-settings" id="settingsAll"><div class="admin-section-head"><div><h2>운영 설정</h2><div class="hint">기존 설정 기능은 그대로 유지합니다.</div></div></div><div class="settings-grid-clean"><div class="controlBox" id="gameTime"><h3>게임 시간</h3><div class="slider-settings">
+  app.innerHTML=`<header class="header"><div><div class="brand">장군봉 통합관리</div><div class="sub">통합관리 시스템</div></div><div class="adminTop"><a href="?page=management&view=display">고객 화면으로</a></div></header><div class="admin admin-clean"><aside class="side"><h2>관리자 모드</h2><a class="nav on" href="#courtManage">코트 관리</a><a class="nav" href="#gameTime">게임 시간 설정</a><a class="nav" href="#waitMax">대기 정원 설정</a><a class="nav" href="#reRegister">재등록 제한 설정</a><a class="nav" href="#autoRefreshManage">전체 잠금 관리</a></aside><main class="main admin-main-clean"><section class="auto-refresh-panel" id="autoRefreshManage"><div class="auto-refresh-head"><div><h2>전체 잠금 관리</h2><div class="auto-refresh-status">전체 잠금 시 모든 PC의 고객 화면·대기 모니터·관리자 화면의 자동 데이터 조회를 중지합니다. QR 신규 등록과 이용 종료 처리는 계속 가능합니다.</div></div><div class="auto-refresh-actions"><strong class="auto-refresh-state" id="autoRefreshState">ON</strong><button class="auto-refresh-toggle" id="autoRefreshToggle" type="button" onclick="toggleGlobalAutoRefresh()">자동 조회 중지</button></div></div></section><section class="panel admin-lock-panel" id="courtManage"><div class="admin-section-head"><div><h2>코트 사용 · 잠금</h2><div class="hint">중간 코트를 막아야 할 때 가장 먼저 여기서 조작합니다.</div></div></div><div class="lockGrid" id="cs"></div></section><section class="panel force-panel" id="forceCustomers"><div class="admin-section-head force-head"><div><h2>고객 예약 강제퇴장</h2><div class="hint">기존 대기 화면과 같은 고객 정보를 표시하고, 각 고객 오른쪽의 <b>✕</b>로 해당 고객만 강제 퇴장합니다.</div></div><div class="force-badge">1~5번 코트</div></div><div class="force-grid" id="qq"></div></section><section class="panel compact-settings" id="settingsAll"><div class="admin-section-head"><div><h2>운영 설정</h2><div class="hint">기존 설정 기능은 그대로 유지합니다.</div></div></div><div class="settings-grid-clean"><div class="controlBox" id="gameTime"><h3>게임 시간</h3><div class="slider-settings">
 <div class="slider-row"><label>4인 복식</label><output id="g2">15</output><input id="sl-g2" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g2',this.value)"><small>분</small></div>
 <div class="slider-row"><label>단식</label><output id="g3">15</output><input id="sl-g3" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g3',this.value)"><small>분</small></div>
 <div class="slider-row"><label>난타</label><output id="g1">15</output><input id="sl-g1" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g1',this.value)"><small>분</small></div>
