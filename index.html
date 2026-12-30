@@ -3211,6 +3211,14 @@ body.customer-mode .arenaCurrent{
   min-width:0!important;
 }
 </style>
+
+<style id="JGB_CURRENT_LABEL_NEXT_TO_REMAIN_FIX">
+/* 모든 코트: 남은 시간 왼쪽, 현재 이용 오른쪽 */
+body.customer-mode .arenaCourtFoot{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:12px!important;}
+body.customer-mode .arenaCourtFoot .arenaRemain{display:block!important;text-align:left!important;}
+body.customer-mode .arenaCourtFoot .arenaCurrent{display:block!important;visibility:visible!important;opacity:1!important;text-align:right!important;min-width:0!important;}
+body.customer-mode .arenaCourtFoot .arenaCurrent small{display:block!important;visibility:visible!important;opacity:1!important;}
+</style>
 </head><body>
 <div id="app"></div>
 <script>
@@ -6704,9 +6712,9 @@ body.customer-mode .arenaFloatInfo.is-free>strong{
   text-shadow:0 1px 3px #001d16!important;
   box-shadow:0 2px 9px rgba(0,0,0,.28)!important;
 }
-/* 빈 코트는 하단 '현재 이용 - 이용 가능' 중복 표기를 숨기고 중앙 문구만 유지 */
-body.customer-mode .arenaCourtFoot.is-free .arenaCurrent{display:none!important;}
-body.customer-mode .arenaCourtFoot.is-free{grid-template-columns:1fr!important;}
+/* 빈 코트도 남은 시간 옆에 '현재 이용' 라벨 표시 */
+body.customer-mode .arenaCourtFoot.is-free .arenaCurrent{display:block!important;visibility:visible!important;opacity:1!important;}
+body.customer-mode .arenaCourtFoot.is-free{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;}
 @media(max-width:900px){
  body.customer-mode .arenaModel{min-height:135px!important;}
  body.customer-mode .arenaFloor{min-height:125px!important;}
