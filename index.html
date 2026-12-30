@@ -3219,6 +3219,107 @@ body.customer-mode .arenaCourtFoot .arenaRemain{display:block!important;text-ali
 body.customer-mode .arenaCourtFoot .arenaCurrent{display:block!important;visibility:visible!important;opacity:1!important;text-align:right!important;min-width:0!important;}
 body.customer-mode .arenaCourtFoot .arenaCurrent small{display:block!important;visibility:visible!important;opacity:1!important;}
 </style>
+
+
+
+
+<style id="JGB_WAITING_ROW_ALIGNMENT_FINAL_20261230">
+/* 대기팀: 불필요한 칸/배경 제거, 한 줄 가로 정렬 및 글씨 확대 */
+body.customer-mode .arenaQueueRows{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  padding:0 12px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .arenaQueueRow{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr) auto 64px!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  min-height:52px!important;
+  padding:5px 2px!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(220,246,250,.28)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .arenaQueueRow .arenaQueueNo{
+  display:block!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  font-size:clamp(22px,1.6vw,28px)!important;
+  line-height:1!important;
+  font-weight:950!important;
+  color:#ff7897!important;
+  font-variant-numeric:tabular-nums!important;
+}
+body.customer-mode .arenaQueueRow strong{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+  font-size:clamp(25px,1.8vw,32px)!important;
+  line-height:1.12!important;
+  font-weight:950!important;
+  letter-spacing:0!important;
+  color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+body.customer-mode .arenaQueueRow small{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:clamp(17px,1.25vw,22px)!important;
+  line-height:1!important;
+  font-weight:800!important;
+  color:#e8f6fa!important;
+}
+body.customer-mode .arenaQueueRow em{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  font-size:clamp(22px,1.6vw,28px)!important;
+  line-height:1!important;
+  font-style:normal!important;
+  font-weight:950!important;
+  color:#ff7897!important;
+  font-variant-numeric:tabular-nums!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+@media(max-width:900px){
+  body.customer-mode .arenaQueueRows{padding:0 8px!important}
+  body.customer-mode .arenaQueueRow{
+    grid-template-columns:28px minmax(0,1fr) auto 48px!important;
+    column-gap:7px!important;
+    min-height:46px!important;
+  }
+  body.customer-mode .arenaQueueRow strong{font-size:22px!important}
+  body.customer-mode .arenaQueueRow small{font-size:15px!important}
+  body.customer-mode .arenaQueueRow em{font-size:20px!important}
+}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
