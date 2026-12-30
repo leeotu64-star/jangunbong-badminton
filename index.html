@@ -4352,11 +4352,33 @@ function admin(){
   <div class="side-group"><div class="side-group-title">시스템 관리</div>
     <a class="nav" href="#autoRefreshManage">전체 잠금</a>
   </div>
-</aside><main class="main admin-main-clean"><section class="auto-refresh-panel" id="autoRefreshManage"><div class="auto-refresh-head"><div><h2>전체 잠금 관리</h2><div class="auto-refresh-status">전체 잠금 시 모든 PC의 고객 화면·대기 모니터·관리자 화면의 자동 데이터 조회를 중지합니다. QR 신규 등록과 이용 종료 처리는 계속 가능합니다.</div></div><div class="auto-refresh-actions"><strong class="auto-refresh-state" id="autoRefreshState">ON</strong><button class="auto-refresh-toggle" id="autoRefreshToggle" type="button" onclick="toggleGlobalAutoRefresh()">자동 조회 중지</button></div></div></section><section class="panel admin-lock-panel" id="courtManage"><div class="admin-section-head"><div><h2>코트 사용 · 잠금</h2><div class="hint">중간 코트를 막아야 할 때 가장 먼저 여기서 조작합니다.</div></div></div><div class="lockGrid" id="cs"></div></section><section class="panel force-panel" id="forceCustomers"><div class="admin-section-head force-head"><div><h2>고객 예약 강제퇴장</h2><div class="hint">기존 대기 화면과 같은 고객 정보를 표시하고, 각 고객 오른쪽의 <b>✕</b>로 해당 고객만 강제 퇴장합니다.</div></div><div class="force-badge">1~5번 코트</div></div><div class="force-grid" id="qq"></div></section><section class="panel compact-settings" id="settingsAll"><div class="admin-section-head"><div><h2>운영 설정</h2><div class="hint">기존 설정 기능은 그대로 유지합니다.</div></div></div><div class="settings-grid-clean"><div class="controlBox" id="gameTime"><h3>게임 시간</h3><div class="slider-settings">
+  <a class="nav jgb-wallpaper-nav" href="#wallpaperAuto">바탕화면 자동교체</a>
+</aside><main class="main admin-main-clean">
+<section class="auto-refresh-panel" id="autoRefreshManage"><div class="auto-refresh-head"><div><h2>전체 잠금 관리</h2><div class="auto-refresh-status">전체 잠금 시 모든 PC의 고객 화면·대기 모니터·관리자 화면의 자동 데이터 조회를 중지합니다. QR 신규 등록과 이용 종료 처리는 계속 가능합니다.</div></div><div class="auto-refresh-actions"><strong class="auto-refresh-state" id="autoRefreshState">ON</strong><button class="auto-refresh-toggle" id="autoRefreshToggle" type="button" onclick="toggleGlobalAutoRefresh()">자동 조회 중지</button></div></div></section><section class="panel admin-lock-panel" id="courtManage"><div class="admin-section-head"><div><h2>코트 사용 · 잠금</h2><div class="hint">중간 코트를 막아야 할 때 가장 먼저 여기서 조작합니다.</div></div></div><div class="lockGrid" id="cs"></div></section><section class="panel force-panel" id="forceCustomers"><div class="admin-section-head force-head"><div><h2>고객 예약 강제퇴장</h2><div class="hint">기존 대기 화면과 같은 고객 정보를 표시하고, 각 고객 오른쪽의 <b>✕</b>로 해당 고객만 강제 퇴장합니다.</div></div><div class="force-badge">1~5번 코트</div></div><div class="force-grid" id="qq"></div></section><section class="panel compact-settings" id="settingsAll"><div class="admin-section-head"><div><h2>운영 설정</h2><div class="hint">기존 설정 기능은 그대로 유지합니다.</div></div></div><div class="settings-grid-clean"><div class="controlBox" id="gameTime"><h3>게임 시간</h3><div class="slider-settings">
 <div class="slider-row"><label>4인 복식</label><output id="g2">15</output><input id="sl-g2" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g2',this.value)"><small>분</small></div>
 <div class="slider-row"><label>단식</label><output id="g3">15</output><input id="sl-g3" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g3',this.value)"><small>분</small></div>
 <div class="slider-row"><label>난타</label><output id="g1">15</output><input id="sl-g1" type="range" min="1" max="20" value="15" oninput="setAdminSlider('g1',this.value)"><small>분</small></div>
-</div><button class="save adminSave" onclick="saveGameTime()">게임 시간 저장</button></div><div class="controlBox" id="waitMax"><h3>대기 정원</h3><div class="hint setting-note">전체 코트 동일 적용 · 1~20명</div><div class="single-slider"><output id="mx">5</output><input id="sl-mx" type="range" min="1" max="20" value="5" oninput="setAdminSlider('mx',this.value)"><div class="range-labels"><span>1명</span><span>20명</span></div></div><button class="save adminSave" onclick="saveWaitMax()">대기 정원 저장</button></div><div class="controlBox" id="reRegister"><h3>재등록 제한</h3><div class="hint setting-note">게임 종료 후 다시 예약 가능 시간</div><div class="single-slider"><output id="rc">5</output><input id="sl-rc" type="range" min="1" max="20" value="5" oninput="setAdminSlider('rc',this.value)"><div class="range-labels"><span>1분</span><span>20분</span></div></div><button class="save adminSave" onclick="saveCooldown()">재등록 시간 저장</button></div></div></section></main></div><div id="adminActionPopup" aria-hidden="true"><div class="admin-action-dialog"><div class="admin-action-head"><strong>관리 작업</strong><button type="button" class="jgb-settings-close" onclick="jgbCloseSettings()">✕ 닫기</button></div><div class="admin-actions"><button class="save secondary-save" type="button" onclick="saveAdmin()">전체 설정 저장</button><button class="save reset-btn" type="button" onclick="jgbOpenResetMenu()">초기화 관리</button></div></div></div><button type="button" class="jgb-settings-tab" onclick="jgbToggleSettings()"><span>⚙</span><b>관리 작업</b></button>`;
+</div><button class="save adminSave" onclick="saveGameTime()">게임 시간 저장</button></div><div class="controlBox" id="waitMax"><h3>대기 정원</h3><div class="hint setting-note">전체 코트 동일 적용 · 1~20명</div><div class="single-slider"><output id="mx">5</output><input id="sl-mx" type="range" min="1" max="20" value="5" oninput="setAdminSlider('mx',this.value)"><div class="range-labels"><span>1명</span><span>20명</span></div></div><button class="save adminSave" onclick="saveWaitMax()">대기 정원 저장</button></div><div class="controlBox" id="reRegister"><h3>재등록 제한</h3><div class="hint setting-note">게임 종료 후 다시 예약 가능 시간</div><div class="single-slider"><output id="rc">5</output><input id="sl-rc" type="range" min="1" max="20" value="5" oninput="setAdminSlider('rc',this.value)"><div class="range-labels"><span>1분</span><span>20분</span></div></div><button class="save adminSave" onclick="saveCooldown()">재등록 시간 저장</button></div></div></section></main></div><div id="jgbWallpaperPopup" aria-hidden="true">
+  <div class="jgb-wallpaper-modal">
+    <div class="jgb-wallpaper-modal-head"><strong>고객 화면 바탕화면 자동교체</strong><button type="button" class="jgb-settings-close" id="jgbWallpaperClose">✕ 닫기</button></div>
+    <section class="jgb-wallpaper-dialog" id="wallpaperAuto">
+  <div class="admin-section-head"><div><h2>고객 화면 바탕화면 자동교체</h2><div class="hint">사진을 여러 장 등록하면 고객 화면의 배경을 설정한 간격으로 자동 변경합니다.</div></div></div>
+  <div class="jgb-wallpaper-controls">
+    <label class="jgb-wallpaper-upload">배경 사진 추가 <input id="jgbWallpaperFiles" type="file" accept="image/*" multiple></label>
+    <label>교체 간격
+      <select id="jgbWallpaperInterval"><option value="10">10초</option><option value="20">20초</option><option value="30" selected>30초</option><option value="60">1분</option><option value="120">2분</option><option value="300">5분</option></select>
+    </label>
+    <label class="jgb-wallpaper-check"><input id="jgbWallpaperEnabled" type="checkbox"> 자동교체 사용</label>
+    <button type="button" class="smallbtn" id="jgbWallpaperSave">설정 저장</button>
+    <button type="button" class="smallbtn" id="jgbWallpaperClear">등록 사진 모두 삭제</button>
+  </div>
+  <div id="jgbWallpaperStatus" class="hint" style="margin-top:12px">사진을 추가한 뒤 자동교체를 켜고 설정을 저장하세요.</div>
+  <div id="jgbWallpaperPreview" class="jgb-wallpaper-preview"></div>
+  <div class="hint">※ 사진과 설정은 이 브라우저에 저장됩니다. 관리자 PC와 고객 화면 PC가 다르면 양쪽 브라우저에 사진을 각각 등록해야 합니다.</div>
+</section>
+  </div>
+</div>
+<div id="adminActionPopup" aria-hidden="true"><div class="admin-action-dialog"><div class="admin-action-head"><strong>관리 작업</strong><button type="button" class="jgb-settings-close" onclick="jgbCloseSettings()">✕ 닫기</button></div><div class="admin-actions"><button class="save secondary-save" type="button" onclick="saveAdmin()">전체 설정 저장</button><button class="save reset-btn" type="button" onclick="jgbOpenResetMenu()">초기화 관리</button></div></div></div><button type="button" class="jgb-settings-tab" onclick="jgbToggleSettings()"><span>⚙</span><b>관리 작업</b></button>`;
   adminSettingsDirty=false;
   renderAdmin(cloneDef()); subAdmin(renderAdmin);
 }
@@ -6731,6 +6753,116 @@ body.customer-mode .arenaFloor{width:99%!important;height:96%!important;min-heig
  body.customer-mode .arenaFloor{width:99%!important;height:94%!important;min-height:130px!important;}
 }
 </style>
+
+
+<style id="JGB_WALLPAPER_POPUP_LAYOUT">
+#jgbWallpaperPopup{display:none}
+#jgbWallpaperPopup.open{display:flex!important;position:fixed!important;inset:0!important;z-index:100010!important;align-items:center!important;justify-content:center!important;padding:22px!important;box-sizing:border-box!important;background:rgba(10,22,38,.52)!important}
+.jgb-wallpaper-modal{width:min(850px,calc(100vw - 44px))!important;max-height:calc(100vh - 44px)!important;overflow:auto!important;background:#fff!important;border:1px solid #cbd5e1!important;border-radius:15px!important;padding:20px!important;box-shadow:0 24px 80px rgba(0,0,0,.32)!important}
+.jgb-wallpaper-modal-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:14px!important;color:#24364b!important;font-size:18px!important;font-weight:900!important}
+.jgb-wallpaper-dialog{display:block!important;position:static!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+.jgb-wallpaper-dialog .admin-section-head{margin-bottom:12px!important}
+.jgb-wallpaper-modal .jgb-wallpaper-controls{align-items:center!important}
+@media(max-width:700px){.jgb-wallpaper-modal{padding:14px!important}.jgb-wallpaper-modal-head{font-size:15px!important}}
+</style>
+\n<style id="JGB_WALLPAPER_ROTATION_STYLE">
+body:has(.admin-clean) .side{display:flex!important;flex-direction:column!important;min-height:calc(100vh - 76px)!important}
+body:has(.admin-clean) .jgb-wallpaper-nav{margin-top:auto!important;margin-bottom:18px!important;border:1px solid rgba(143,200,207,.35)!important;background:rgba(8,127,140,.18)!important;color:#e9ffff!important}
+.jgb-wallpaper-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
+.jgb-wallpaper-controls label{display:flex;align-items:center;gap:8px;font-weight:800;color:#173b59}
+.jgb-wallpaper-controls select{padding:9px 12px;border:1px solid #cbd8e4;border-radius:8px;background:#fff}
+.jgb-wallpaper-upload{padding:10px 14px;border-radius:8px;background:#087f8c;color:#fff!important;cursor:pointer}
+.jgb-wallpaper-upload input{max-width:190px;color:#fff}
+.jgb-wallpaper-check{padding:8px 12px;border:1px solid #d2dfeb;border-radius:8px}
+.jgb-wallpaper-preview{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.jgb-wallpaper-thumb{width:150px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #cbd8e4}
+.jgb-wallpaper-empty{color:#718096;font-size:13px;padding:12px}
+</style>
+<script id="JGB_WALLPAPER_POPUP_SCRIPT">
+function jgbOpenWallpaper(){const p=document.getElementById("jgbWallpaperPopup");if(p){p.classList.add("open");p.setAttribute("aria-hidden","false");}}
+function jgbCloseWallpaper(){const p=document.getElementById("jgbWallpaperPopup");if(p){p.classList.remove("open");p.style.display="none";p.setAttribute("aria-hidden","true");}}
+document.addEventListener("click",e=>{
+ const nav=e.target.closest(".jgb-wallpaper-nav");
+ if(nav){
+   e.preventDefault();e.stopPropagation();
+   document.querySelectorAll(".side .nav").forEach(x=>x.classList.remove("on"));
+   nav.classList.add("on");
+   if(typeof jgbCloseSettings==="function")jgbCloseSettings();
+   const popup=document.getElementById("jgbWallpaperPopup");
+   if(popup){popup.classList.add("open");popup.style.display="flex";popup.setAttribute("aria-hidden","false");}
+   return;
+ }
+ if(e.target.closest("#jgbWallpaperClose")||e.target.id==="jgbWallpaperPopup")jgbCloseWallpaper();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")jgbCloseWallpaper();});
+</script>
+\n<script id="JGB_WALLPAPER_ROTATION_SCRIPT">
+(()=>{
+ const KEY="jgb_customer_wallpapers_v1", CFG="jgb_customer_wallpaper_config_v1";
+ let timer=null, index=0, photos=[];
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}};
+ const config=()=>{try{return JSON.parse(localStorage.getItem(CFG)||'{"enabled":false,"interval":30}')}catch(e){return {enabled:false,interval:30}}};
+ const apply=()=>{
+   if(!document.body.classList.contains("customer-mode")||!photos.length)return;
+   const src=photos[index%photos.length];
+   document.body.style.setProperty("background-image",'linear-gradient(rgba(1,20,29,.53),rgba(1,17,28,.66)),url("'+src+'")',"important");
+   document.body.style.setProperty("background-size","cover","important");
+   document.body.style.setProperty("background-position","center center","important");
+   document.body.style.setProperty("background-repeat","no-repeat","important");
+   index=(index+1)%photos.length;
+ };
+ const start=()=>{
+   if(timer){clearInterval(timer);timer=null}
+   photos=read(); const c=config();
+   if(!document.body.classList.contains("customer-mode")||!c.enabled||photos.length<2)return;
+   apply(); timer=setInterval(apply,Math.max(10,Number(c.interval)||30)*1000);
+ };
+ const refreshAdmin=()=>{
+   const box=document.getElementById("jgbWallpaperPreview"); if(!box)return;
+   photos=read(); const c=config();
+   box.innerHTML=photos.length?photos.map((x,i)=>'<img class="jgb-wallpaper-thumb" alt="배경 미리보기 '+(i+1)+'" src="'+x+'">').join(""):'<div class="jgb-wallpaper-empty">등록된 배경 사진이 없습니다.</div>';
+   const interval=document.getElementById("jgbWallpaperInterval"), enabled=document.getElementById("jgbWallpaperEnabled");
+   if(interval)interval.value=String(c.interval||30); if(enabled)enabled.checked=!!c.enabled;
+   const status=document.getElementById("jgbWallpaperStatus");
+   if(status)status.textContent="등록 사진 "+photos.length+"장 · 자동교체 "+(c.enabled?"사용 중":"꺼짐");
+ };
+ const compress=file=>new Promise((resolve,reject)=>{
+   const reader=new FileReader(); reader.onerror=reject;
+   reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{
+     const scale=Math.min(1,1600/img.width,1000/img.height),w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+     const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+     canvas.getContext("2d").drawImage(img,0,0,w,h);resolve(canvas.toDataURL("image/jpeg",.78));
+   };img.src=reader.result};reader.readAsDataURL(file);
+ });
+ document.addEventListener("change",async e=>{
+   if(e.target.id!=="jgbWallpaperFiles")return;
+   const files=Array.from(e.target.files||[]).slice(0,6-photos.length);
+   try{
+     for(const f of files){if(!f.type.startsWith("image/"))continue;photos.push(await compress(f))}
+     if(photos.length>6)photos=photos.slice(0,6);
+     localStorage.setItem(KEY,JSON.stringify(photos));refreshAdmin();
+   }catch(err){alert("사진을 저장하지 못했습니다. 이미지 크기를 줄여 다시 시도해 주세요.");}
+   e.target.value="";
+ });
+ document.addEventListener("click",e=>{
+   if(e.target.id==="jgbWallpaperSave"){
+     const interval=Number(document.getElementById("jgbWallpaperInterval")?.value||30);
+     const enabled=!!document.getElementById("jgbWallpaperEnabled")?.checked;
+     if(enabled&&photos.length<2){alert("자동교체를 사용하려면 배경 사진을 2장 이상 등록해 주세요.");return}
+     localStorage.setItem(CFG,JSON.stringify({enabled,interval}));refreshAdmin();start();
+     alert("바탕화면 자동교체 설정을 저장했습니다.");
+   }
+   if(e.target.id==="jgbWallpaperClear"){
+     if(!confirm("등록된 배경 사진을 모두 삭제할까요?"))return;
+     photos=[];localStorage.removeItem(KEY);localStorage.setItem(CFG,JSON.stringify({enabled:false,interval:30}));refreshAdmin();start();
+   }
+ });
+ window.addEventListener("storage",e=>{if(e.key===KEY||e.key===CFG)start()});
+ const init=()=>{refreshAdmin();start()};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+ setInterval(()=>{if(document.getElementById("wallpaperAuto"))refreshAdmin()},1500);
+})();
+</script>
 
 </body>
 
