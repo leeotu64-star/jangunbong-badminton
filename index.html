@@ -3320,6 +3320,82 @@ body.customer-mode .arenaQueueRow em{
 }
 </style>
 
+
+<style id="JGB_QUEUE_EXACT_FOUR_COLUMNS">
+/* 대기팀 한 줄을 정확히 4등분: 순번 / 팀명 / 경기구분 / 남은시간 */
+body.customer-mode .arenaQueueRows{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .arenaQueueRow{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  gap:0!important;
+  width:100%!important;
+  min-height:58px!important;
+  margin:0!important;
+  padding:6px 0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(220,246,250,.3)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+body.customer-mode .arenaQueueRow .arenaQueueNo,
+body.customer-mode .arenaQueueRow strong,
+body.customer-mode .arenaQueueRow small,
+body.customer-mode .arenaQueueRow em{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  justify-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 3px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  line-height:1.15!important;
+}
+body.customer-mode .arenaQueueRow .arenaQueueNo{
+  font-size:clamp(23px,1.7vw,30px)!important;
+  font-weight:950!important;
+  color:#ff7897!important;
+}
+body.customer-mode .arenaQueueRow strong{
+  font-size:clamp(25px,1.85vw,33px)!important;
+  font-weight:950!important;
+  color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+body.customer-mode .arenaQueueRow small{
+  font-size:clamp(18px,1.35vw,24px)!important;
+  font-weight:850!important;
+  color:#f0f7fa!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+body.customer-mode .arenaQueueRow em{
+  font-size:clamp(23px,1.7vw,30px)!important;
+  font-style:normal!important;
+  font-weight:950!important;
+  color:#ff7897!important;
+  font-variant-numeric:tabular-nums!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
