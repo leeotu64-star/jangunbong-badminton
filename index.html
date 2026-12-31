@@ -3856,8 +3856,9 @@ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{
 </head><body>
 <div id="app"></div>
 <script>
-/* Supabase 요청 절감: 고객/대기 화면 자동 조회를 60초로 완화하고 오류 시 조회 간격을 단계적으로 늘림하고, 등록 화면 최초 설정 조회를 1회로 통합합니다.
-   관리자 자동 조회는 2분부터 시작하고 오류 시 최대 8분까지 간격을 늘립니다. 서버 자체의 연결 풀 장애는 이 조치만으로 복구되지 않을 수 있습니다. */
+/* Supabase 요청 절감: 고객/대기 화면은 60초, 관리자 화면은 120초 간격으로 조회합니다.
+   화면 진입 시 별도로 실행되던 ensure() 중복 조회를 제거하고, 오류 시 재조회 간격을 단계적으로 늘립니다.
+   QR 등록의 즉시 저장 및 서버 확인 절차는 유지합니다. */
 /* Supabase 설정: 아래 2개만 본인 프로젝트 값으로 교체 */
 const SUPABASE_URL="https://jvurwckjumnzzecazgku.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_ATg2EbcVch2360kEit3w4g_IcHAWHIL";
@@ -4004,6 +4005,7 @@ function findFinishedForDevice(s,deviceId){
 }
 function renderFinishedThanks(w){
   // 이용 종료/취소/퇴장 고객은 감사 화면 진입 즉시 서버 자동 조회를 완전히 중지합니다.
+  if(window.jgbFinishedThanksTimer){clearTimeout(window.jgbFinishedThanksTimer);window.jgbFinishedThanksTimer=null;}
   if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
   liveRefreshFn=null;
   liveRefreshInFlight=false;
@@ -4106,6 +4108,11 @@ function renderFinishedThanks(w){
     }
     remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
   }catch(_){}
+  // 10초 후 등록 화면으로 복귀합니다. 재등록 제한이 남아 있으면 등록 화면에서 제한 안내를 표시합니다.
+  window.jgbFinishedThanksTimer=setTimeout(()=>{
+    window.jgbFinishedThanksTimer=null;
+    location.replace(location.pathname+"?page=register");
+  },10000);
 }
 function renderReRegisterWait(w,until){
   if(renderReRegisterWait.timer)clearInterval(renderReRegisterWait.timer);
@@ -5275,9 +5282,8 @@ function management(){
   else if(r==="register")register();
   else if(r==="waiting")waiting();
   else customer();
-  /* 고객 등록 페이지는 register()에서 필요한 데이터를 비동기로 조회하므로
-     별도의 ensure() 조회/초기 저장을 중복 실행하지 않습니다. */
-  if(r!=="register") ensure().catch(e=>console.error(e));
+  /* 각 화면의 최초 get()이 상태를 조회하므로 별도 ensure() 조회를 중복 실행하지 않습니다.
+     서버 행이 없는 경우 get()은 기본 상태를 사용하고, 다음 정상 저장 시 서버에 생성됩니다. */
 })();
 </script>
 
