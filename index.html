@@ -3570,6 +3570,289 @@ body.customer-mode .arenaQueueRow em{
 }
 </style>
 
+
+<style id="JGB_WAITING_LAYOUT_FIX_20261231">
+/* 대기팀 영역: 중복 아이콘과 겹치는 문구 제거, 단일 프레임으로 정리 */
+body.customer-mode .arenaQueueLane{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:7px 8px 9px!important;
+  border:1px solid color-mix(in srgb,var(--court) 65%,#d8e9ed)!important;
+  border-radius:9px!important;
+  background:rgba(5,25,37,.56)!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+body.customer-mode .arenaQueueLane:before,
+body.customer-mode .arenaQueueLane:after{
+  content:none!important;display:none!important;
+}
+body.customer-mode .arenaLaneHead{
+  box-sizing:border-box!important;
+  flex:0 0 38px!important;
+  height:38px!important;min-height:38px!important;
+  margin:0!important;padding:0 5px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(220,242,246,.24)!important;
+  color:#f4fbff!important;
+  font-size:clamp(14px,1vw,18px)!important;
+  letter-spacing:0!important;
+}
+body.customer-mode .arenaLaneHead>b{
+  font-size:clamp(22px,1.55vw,29px)!important;
+  line-height:1!important;
+}
+body.customer-mode .arenaLaneHead b small{
+  font-size:clamp(11px,.78vw,14px)!important;
+}
+body.customer-mode .arenaQueueEmpty{
+  box-sizing:border-box!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  margin:7px 0 0!important;
+  padding:12px 6px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  border:1px solid rgba(220,242,246,.2)!important;
+  border-radius:7px!important;
+  background:rgba(5,20,31,.25)!important;
+  color:#fff!important;
+  font-size:clamp(22px,1.65vw,30px)!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-shadow:0 2px 5px #000b!important;
+}
+body.customer-mode .arenaQueueEmpty:before{
+  content:"✓"!important;
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;height:38px!important;
+  flex:0 0 38px!important;
+  box-sizing:border-box!important;
+  border:2px solid var(--court)!important;
+  border-radius:50%!important;
+  background:rgba(0,0,0,.22)!important;
+  color:var(--court)!important;
+  font-size:24px!important;
+  line-height:1!important;
+  box-shadow:0 0 9px color-mix(in srgb,var(--court) 45%,transparent)!important;
+}
+body.customer-mode .arenaQueueEmpty:after{content:none!important;display:none!important}
+body.customer-mode .arenaQueueEmpty>span{
+  display:block!important;
+  width:100%!important;
+  color:#fff!important;
+  font-size:inherit!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+}
+body.customer-mode .arenaQueueEmpty>span:after{
+  content:"현재 등록된 대기팀이 없습니다"!important;
+  display:block!important;
+  margin-top:7px!important;
+  color:#b9cbd2!important;
+  font-size:clamp(12px,.9vw,16px)!important;
+  line-height:1.35!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+}
+body.customer-mode .arenaQueueRows{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  margin-top:5px!important;
+  overflow:auto!important;
+}
+body.customer-mode .arenaQueueRow{
+  min-height:42px!important;
+  grid-template-columns:34px minmax(0,1fr) 42px 46px!important;
+  gap:8px!important;
+}
+body.customer-mode .arenaQueueNo{font-size:15px!important}
+body.customer-mode .arenaQueueRow strong{font-size:clamp(15px,1.05vw,19px)!important}
+body.customer-mode .arenaQueueRow small{font-size:clamp(12px,.85vw,15px)!important}
+body.customer-mode .arenaQueueRow em{font-size:clamp(13px,.9vw,16px)!important}
+@media(max-width:700px){
+ body.customer-mode .arenaQueueLane{padding:5px!important}
+ body.customer-mode .arenaLaneHead{font-size:13px!important}
+ body.customer-mode .arenaQueueEmpty{font-size:20px!important}
+}
+</style>
+
+
+<style id="JGB_WAITING_TEXT_SCALE_UP">
+/* 코트별 대기팀 영역 전체 글씨 확대 */
+body.customer-mode .arenaLaneHead{
+  height:44px!important;min-height:44px!important;flex-basis:44px!important;
+  font-size:clamp(15px,1.15vw,19px)!important;
+  letter-spacing:0!important;
+}
+body.customer-mode .arenaLaneHead>span{
+  font-size:clamp(15px,1.1vw,18px)!important;
+  gap:8px!important;
+}
+body.customer-mode .arenaLaneHead>b{
+  font-size:clamp(25px,1.8vw,32px)!important;
+}
+body.customer-mode .arenaLaneHead>b small{
+  font-size:clamp(13px,.95vw,16px)!important;
+}
+body.customer-mode .arenaQueueEmpty{
+  font-size:clamp(23px,1.8vw,31px)!important;
+  line-height:1.3!important;
+  gap:13px!important;
+  padding:16px 8px!important;
+}
+body.customer-mode .arenaQueueEmpty:before{
+  width:46px!important;height:46px!important;flex-basis:46px!important;
+  font-size:29px!important;
+}
+body.customer-mode .arenaQueueEmpty>span{
+  font-size:inherit!important;line-height:1.3!important;
+  font-weight:950!important;
+}
+body.customer-mode .arenaQueueEmpty>span:after{
+  font-size:clamp(14px,1.05vw,18px)!important;
+  margin-top:9px!important;line-height:1.4!important;
+}
+body.customer-mode .arenaQueueRows{
+  gap:3px!important;
+}
+body.customer-mode .arenaQueueRow{
+  min-height:48px!important;
+  grid-template-columns:38px minmax(0,1fr) 52px 54px!important;
+  gap:7px!important;
+  padding:3px 2px!important;
+}
+body.customer-mode .arenaQueueNo{
+  font-size:clamp(16px,1.15vw,20px)!important;
+}
+body.customer-mode .arenaQueueRow strong{
+  font-size:clamp(18px,1.35vw,23px)!important;
+  font-weight:900!important;
+}
+body.customer-mode .arenaQueueRow small{
+  font-size:clamp(14px,1.05vw,18px)!important;
+  font-weight:750!important;
+}
+body.customer-mode .arenaQueueRow em{
+  font-size:clamp(16px,1.15vw,20px)!important;
+  font-weight:950!important;
+}
+@media(max-width:1100px){
+ body.customer-mode .arenaQueueRow{grid-template-columns:32px minmax(0,1fr) 43px 45px!important;gap:4px!important}
+ body.customer-mode .arenaQueueRow strong{font-size:16px!important}
+ body.customer-mode .arenaQueueRow small{font-size:13px!important}
+ body.customer-mode .arenaQueueRow em{font-size:15px!important}
+}
+</style>
+
+
+<style id="JGB_QUEUE_TEXT_FORCE_LARGE_V2">
+/* 대기 명단 가독성 우선: 기존 선언보다 뒤에서 강하게 덮어씀 */
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead{
+  height:52px!important;min-height:52px!important;
+  font-size:20px!important;letter-spacing:0!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>span{
+  font-size:19px!important;font-weight:950!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>b{
+  font-size:32px!important;font-weight:950!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>b small{
+  font-size:17px!important;font-weight:900!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRows{
+  padding:4px 5px!important;gap:5px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow{
+  box-sizing:border-box!important;
+  grid-template-columns:48px minmax(0,1fr) 68px 70px!important;
+  column-gap:10px!important;
+  min-height:58px!important;
+  padding:7px 4px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow .arenaQueueNo{
+  font-size:23px!important;line-height:1!important;font-weight:950!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow strong{
+  display:block!important;min-width:0!important;
+  font-size:28px!important;line-height:1.15!important;
+  font-weight:950!important;color:#fff!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow small{
+  display:block!important;
+  font-size:21px!important;line-height:1.15!important;
+  font-weight:900!important;color:#eaf7fa!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{
+  font-size:25px!important;line-height:1!important;
+  font-weight:950!important;color:#ff91b0!important;
+}
+@media(max-width:1100px){
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow{
+   grid-template-columns:38px minmax(0,1fr) 56px 58px!important;
+   column-gap:6px!important;
+ }
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow strong{font-size:23px!important}
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow small{font-size:17px!important}
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{font-size:21px!important}
+}
+</style>
+
+
+<style id="JGB_QUEUE_TEXT_XLARGE_V3">
+/* 대기자 한 줄 명단을 멀리서도 읽히도록 추가 확대 */
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead{
+ height:58px!important;min-height:58px!important;
+ font-size:23px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>span{
+ font-size:22px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>b{
+ font-size:38px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaLaneHead>b small{
+ font-size:19px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow{
+ grid-template-columns:54px minmax(0,1fr) 82px 84px!important;
+ min-height:70px!important;
+ gap:12px!important;
+ padding:9px 5px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow .arenaQueueNo{
+ font-size:29px!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow strong{
+ font-size:36px!important;line-height:1.1!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow small{
+ font-size:27px!important;line-height:1.1!important;
+}
+body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{
+ font-size:31px!important;line-height:1!important;
+}
+@media(max-width:1100px){
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow{
+  grid-template-columns:43px minmax(0,1fr) 65px 67px!important;gap:7px!important;
+ }
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow strong{font-size:28px!important}
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow small{font-size:21px!important}
+ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{font-size:25px!important}
+}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
