@@ -3853,10 +3853,313 @@ body.customer-mode .jgbWaitingSection .arenaQueueLane .arenaQueueRow em{
 }
 </style>
 
+
+<style id="JGB_CLEAN_TEXT_HIERARCHY">
+/* 1) 빈 대기 카드의 중복 설명 제거 */
+body.customer-mode .arenaQueueEmpty>span::after,
+body.customer-mode .arenaQueueEmpty>span:after {
+  content:none!important;
+  display:none!important;
+}
+
+/* 2) 빈 상태는 한 문구만, 중앙에 간결하게 */
+body.customer-mode .arenaQueueEmpty {
+  gap:0!important;
+  padding:12px 8px!important;
+  font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif!important;
+  font-size:20px!important;
+  font-weight:650!important;
+  letter-spacing:-.5px!important;
+  line-height:1.25!important;
+  text-shadow:none!important;
+}
+body.customer-mode .arenaQueueEmpty>span {
+  display:block!important;
+  margin:0!important;
+  font-size:20px!important;
+  font-weight:650!important;
+  letter-spacing:-.5px!important;
+  line-height:1.25!important;
+  text-shadow:none!important;
+}
+
+/* 3) 하단 제목과 상단 섹션명이 겹치는 인상을 줄이고 숫자 정보에 집중 */
+body.customer-mode .jgbBottomStatsTitle {
+  display:none!important;
+}
+body.customer-mode .jgbBottomStats {
+  gap:clamp(10px,1.5vw,22px)!important;
+}
+
+/* 4) 글씨 체계 통일: 제목 / 숫자 / 보조문구 */
+body.customer-mode .arenaLaneHead,
+body.customer-mode .arenaLaneHead *,
+body.customer-mode .arenaCourtHead,
+body.customer-mode .arenaCourtHead *,
+body.customer-mode .arenaCourtFoot,
+body.customer-mode .arenaCourtFoot *,
+body.customer-mode .jgbSectionHeading,
+body.customer-mode .jgbBottomStats,
+body.customer-mode .jgbBottomGuide {
+  font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif!important;
+  text-shadow:none!important;
+  font-synthesis:none!important;
+}
+body.customer-mode .jgbSectionHeading small {
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:-.2px!important;
+}
+body.customer-mode .arenaLaneHead>span {
+  font-size:16px!important;
+  font-weight:650!important;
+  letter-spacing:-.35px!important;
+}
+body.customer-mode .arenaLaneHead>b {
+  font-size:27px!important;
+  font-weight:750!important;
+  letter-spacing:-.8px!important;
+}
+body.customer-mode .arenaLaneHead>b small {
+  font-size:12px!important;
+  font-weight:550!important;
+}
+body.customer-mode .arenaCourtHead .arenaCourtName,
+body.customer-mode .arenaCourtHead .arenaLive {
+  font-size:14px!important;
+  font-weight:650!important;
+  letter-spacing:-.25px!important;
+}
+body.customer-mode .arenaCourtFoot {
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:-.2px!important;
+}
+body.customer-mode .jgbBottomGuideTitle {
+  font-size:20px!important;
+  font-weight:700!important;
+  letter-spacing:-.5px!important;
+}
+body.customer-mode .jgbBottomGuideText {
+  font-size:14px!important;
+  font-weight:550!important;
+  letter-spacing:-.3px!important;
+}
+body.customer-mode .jgbBottomGuideTag {
+  letter-spacing:.02em!important;
+  text-shadow:none!important;
+}
+</style>
+
+
+<style id="JGB_FINAL_DESIGN_V100">
+/* 공통 타이포그래피: 과한 자간·두께·광택을 줄인 공공시설 안내판 스타일 */
+body.customer-mode .jgbCustomerPage,
+body.customer-mode .jgbCustomerPage * {
+  font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif!important;
+  font-synthesis:none!important;
+}
+body.customer-mode .jgbCustomerPage {
+  color:#f2f7f8!important;
+  letter-spacing:-.025em!important;
+}
+body.customer-mode .jgbHeader h1,
+body.customer-mode .jgbHeader .jgbTitle {
+  font-weight:750!important;
+  letter-spacing:-.055em!important;
+  text-shadow:none!important;
+}
+body.customer-mode .jgbSectionHeading small {
+  font-size:12px!important;
+  font-weight:650!important;
+  letter-spacing:-.02em!important;
+  color:#d5e8e9!important;
+}
+
+/* 코트 상단: 번호는 명확하게, 상태는 차분하게 */
+body.customer-mode .arenaCourtHead {gap:9px!important;padding-inline:10px!important}
+body.customer-mode .arenaIndex {
+  font-size:clamp(26px,2vw,36px)!important;
+  font-weight:750!important;
+  letter-spacing:-.055em!important;
+  text-shadow:0 2px 5px #0005!important;
+}
+body.customer-mode .arenaCourtName {
+  font-size:13px!important;
+  font-weight:650!important;
+  letter-spacing:-.035em!important;
+  color:#d6e7e9!important;
+}
+body.customer-mode .arenaLive {
+  font-size:12px!important;
+  font-weight:650!important;
+  letter-spacing:-.025em!important;
+  text-shadow:none!important;
+}
+body.customer-mode .arenaLive i,
+body.customer-mode .arenaLaneHead i {
+  box-shadow:0 0 5px currentColor!important;
+}
+
+/* 코트 그림자·테두리: 네온 느낌을 낮추고 얇은 경계선으로 */
+body.customer-mode .arenaCourt:before {
+  border-radius:15px!important;
+  box-shadow:0 12px 24px #0003,inset 0 1px #ffffff12!important;
+}
+body.customer-mode .arenaFloor {
+  box-shadow:0 10px 16px #0006,inset 0 0 12px #8fffff12!important;
+}
+
+/* 이용 시간·현재 이용 정보 */
+body.customer-mode .arenaCourtFoot {
+  font-size:13px!important;
+  letter-spacing:-.025em!important;
+}
+body.customer-mode .arenaCourtFoot small {
+  font-size:11px!important;
+  font-weight:600!important;
+  letter-spacing:-.02em!important;
+}
+body.customer-mode .arenaCourtFoot b,
+body.customer-mode .arenaCourtFoot strong {
+  font-weight:700!important;
+  text-shadow:none!important;
+}
+
+/* 경기 중 팀·시간: 숫자와 팀명을 같은 시각적 체계로 */
+body.customer-mode .arenaFloatInfo {
+  text-shadow:0 2px 5px #0008!important;
+}
+body.customer-mode .arenaFloatInfo>b {
+  font-weight:750!important;
+  letter-spacing:-.065em!important;
+  text-shadow:0 2px 5px #0008!important;
+}
+body.customer-mode .arenaFloatInfo>strong {
+  font-weight:700!important;
+  letter-spacing:-.045em!important;
+  text-shadow:0 2px 5px #0008!important;
+}
+body.customer-mode .arenaFloatInfo small {
+  font-size:.38em!important;
+  font-weight:650!important;
+  letter-spacing:-.02em!important;
+}
+
+/* 코트별 대기팀: 제목·숫자만 강조, 빈 상태는 한 문구만 */
+body.customer-mode .arenaLaneHead {
+  font-size:14px!important;
+  font-weight:650!important;
+  letter-spacing:-.035em!important;
+  border-bottom-color:#d5e8e922!important;
+}
+body.customer-mode .arenaLaneHead>b {
+  font-size:27px!important;
+  font-weight:750!important;
+  letter-spacing:-.055em!important;
+  text-shadow:none!important;
+}
+body.customer-mode .arenaLaneHead>b small {
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+}
+body.customer-mode .arenaQueueEmpty {
+  gap:0!important;
+  color:#e0ecee!important;
+  font-size:17px!important;
+  font-weight:650!important;
+  letter-spacing:-.035em!important;
+  text-shadow:none!important;
+}
+body.customer-mode .arenaQueueEmpty span {
+  font-size:inherit!important;
+  font-weight:inherit!important;
+}
+body.customer-mode .arenaQueueEmpty small {display:none!important}
+body.customer-mode .arenaQueueRow strong {
+  font-size:14px!important;
+  font-weight:650!important;
+  letter-spacing:-.025em!important;
+}
+body.customer-mode .arenaQueueNo,
+body.customer-mode .arenaQueueRow em {
+  font-weight:700!important;
+  text-shadow:none!important;
+}
+
+/* 하단 통계: 화려한 배지 대신 절제된 정보 칩 */
+body.customer-mode .jgbBottomStats {
+  gap:clamp(10px,1.4vw,20px)!important;
+  border-top:1px solid #d7e8ea24!important;
+  padding-top:12px!important;
+}
+body.customer-mode .jgbBottomStatsTitle {
+  color:#d8e9eb!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:-.035em!important;
+}
+body.customer-mode .jgbBottomStats>div:not(.jgbBottomStatsTitle) {
+  gap:7px!important;
+  padding:7px 12px!important;
+  border:1px solid #c8e1e52b!important;
+  border-radius:9px!important;
+  background:rgba(4,24,34,.42)!important;
+  color:#d0e0e3!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+body.customer-mode .jgbBottomStats strong {
+  font-size:23px!important;
+  font-weight:750!important;
+  letter-spacing:-.05em!important;
+  color:#f5fbfc!important;
+  text-shadow:none!important;
+}
+
+/* 안내 영역: 짧은 문구와 작은 슬로건으로 시선 분산 방지 */
+body.customer-mode .jgbBottomGuide {
+  gap:5px!important;
+}
+body.customer-mode .jgbBottomGuideTitle {
+  font-size:20px!important;
+  font-weight:750!important;
+  letter-spacing:-.045em!important;
+  text-shadow:none!important;
+}
+body.customer-mode .jgbBottomGuideText {
+  font-size:14px!important;
+  font-weight:550!important;
+  letter-spacing:-.025em!important;
+  color:#e3ecee!important;
+}
+body.customer-mode .jgbBottomGuideTag {
+  font-size:clamp(17px,1.5vw,23px)!important;
+  font-weight:650!important;
+  letter-spacing:.045em!important;
+  text-shadow:none!important;
+}
+
+/* 화면이 좁아져도 정보가 겹치지 않도록 */
+@media(max-width:1050px) {
+  body.customer-mode .jgbBottomStats>div:not(.jgbBottomStatsTitle) {
+    padding:6px 9px!important;
+    font-size:12px!important;
+  }
+  body.customer-mode .jgbBottomStats strong {font-size:20px!important}
+}
+@media(max-width:600px) {
+  body.customer-mode .jgbBottomStats {gap:8px!important}
+  body.customer-mode .jgbBottomStatsTitle {width:100%!important}
+  body.customer-mode .jgbBottomGuideTag {font-size:16px!important}
+}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
-/* Supabase 요청 절감: 고객/대기 화면은 60초, 관리자 화면은 120초 간격으로 조회합니다.
+/* Supabase 요청 절감: 고객/대기 화면과 관리자 화면은 60초 간격으로 조회합니다.
    화면 진입 시 별도로 실행되던 ensure() 중복 조회를 제거하고, 오류 시 재조회 간격을 단계적으로 늘립니다.
    QR 등록의 즉시 저장 및 서버 확인 절차는 유지합니다. */
 /* Supabase 설정: 아래 2개만 본인 프로젝트 값으로 교체 */
@@ -4446,7 +4749,7 @@ function customer(){
           <div class="jgbWaitGrid" id="waitGrid"></div>
         </section>
         <aside class="jgbBottomStats" aria-label="실시간 전체 현황">
-          <div class="jgbBottomStatsTitle"><span class="jgbStatsKorean">실시간 코트 이용 현황</span></div>
+          <div class="jgbBottomStatsTitle"><span class="jgbStatsKorean">전체 현황</span></div>
           <div><span>전체 코트</span><strong id="jgbStatCourtCount">5</strong></div>
           <div><span>이용 중 코트</span><strong id="jgbStatActiveCount">0</strong></div>
           <div><span>대기 팀</span><strong id="jgbStatTeamCount">0</strong></div>
@@ -4455,7 +4758,7 @@ function customer(){
         <aside class="jgbBottomGuide" aria-label="운영 안내">
           
           <div class="jgbBottomGuideTitle">코트 이용 안내</div>
-          <div class="jgbBottomGuideText">대기 순서에 따라 차례대로 입장해 주세요.</div>
+          <div class="jgbBottomGuideText">대기 순서에 따라 입장해 주세요.</div>
           <div class="jgbBottomGuideTag">FAIR PLAY <span>·</span> GOOD GAME</div>
         </aside>
       </main>
