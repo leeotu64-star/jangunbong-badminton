@@ -3817,7 +3817,7 @@ function renderFinishedThanks(w){
     const remove=[];
     while(walker.nextNode()){
       const node=walker.currentNode;
-      if(/^(?:\\\\n|\\s)+$/.test(node.nodeValue||"") && /\\\\n/.test(node.nodeValue||"")){
+      if(/^(?:\\n|\s)+$/.test(node.nodeValue||"") && /\\n/.test(node.nodeValue||"")){
         remove.push(node);
       }
     }
