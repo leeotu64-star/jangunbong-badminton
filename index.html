@@ -3396,6 +3396,180 @@ body.customer-mode .arenaQueueRow em{
 }
 </style>
 
+
+<style id="JGB_WAITING_PREMIUM_REDESIGN_20261231">
+/* 대기팀 영역 디자인 개선: 기존 데이터·렌더링·5열 배치는 유지 */
+body.customer-mode .arenaQueueLane{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid color-mix(in srgb,var(--court) 58%,rgba(185,224,232,.30))!important;
+  border-radius:12px!important;
+  background:
+    linear-gradient(155deg,rgba(10,39,53,.96),rgba(3,19,31,.94) 72%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 0 22px color-mix(in srgb,var(--court) 7%,transparent),
+    0 5px 16px rgba(0,0,0,.22)!important;
+}
+body.customer-mode .arenaQueueLane::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  left:0!important;right:0!important;top:0!important;height:3px!important;
+  background:linear-gradient(90deg,transparent,var(--court),transparent)!important;
+  opacity:.9!important;
+}
+body.customer-mode .arenaLaneHead{
+  position:relative!important;
+  min-height:43px!important;height:43px!important;
+  padding:0 12px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--court) 38%,rgba(220,246,250,.18))!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--court) 9%,transparent),transparent 75%)!important;
+}
+body.customer-mode .arenaLaneHead>span{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  font-size:clamp(13px,1vw,17px)!important;
+  font-weight:900!important;letter-spacing:.07em!important;
+}
+body.customer-mode .arenaLaneHead>span i{
+  width:8px!important;height:8px!important;flex:0 0 8px!important;
+  border-radius:50%!important;background:var(--court)!important;
+  box-shadow:0 0 9px color-mix(in srgb,var(--court) 72%,transparent)!important;
+}
+body.customer-mode .arenaLaneHead>b{
+  display:flex!important;align-items:baseline!important;gap:4px!important;
+  font-size:clamp(23px,1.75vw,31px)!important;line-height:1!important;
+  font-weight:950!important;font-variant-numeric:tabular-nums!important;
+}
+body.customer-mode .arenaLaneHead b small{
+  font-size:clamp(9px,.68vw,12px)!important;
+  font-weight:850!important;letter-spacing:.06em!important;color:#c8e2e9!important;
+}
+
+/* 대기팀이 없는 상태: 단순한 큰 글자 대신 완성된 빈 화면 */
+body.customer-mode .arenaQueueEmpty{
+  position:relative!important;
+  display:flex!important;flex:1 1 auto!important;
+  min-height:0!important;height:calc(100% - 43px)!important;
+  padding:14px 8px!important;
+  flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:10px!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--court) 10%,transparent),transparent 62%)!important;
+  color:#f4fbfd!important;
+  text-align:center!important;
+  text-shadow:none!important;
+}
+body.customer-mode .arenaQueueEmpty::before{
+  content:"✓"!important;
+  display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  border:1px solid color-mix(in srgb,var(--court) 62%,rgba(255,255,255,.25))!important;
+  border-radius:50%!important;
+  color:var(--court)!important;
+  background:color-mix(in srgb,var(--court) 10%,rgba(3,20,31,.9))!important;
+  box-shadow:0 0 20px color-mix(in srgb,var(--court) 13%,transparent),inset 0 0 12px rgba(255,255,255,.035)!important;
+  font-size:21px!important;font-weight:900!important;
+}
+body.customer-mode .arenaQueueEmpty>span{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:5px!important;
+  color:#f4fbfd!important;
+  font-size:clamp(16px,1.2vw,21px)!important;
+  line-height:1.2!important;font-weight:900!important;letter-spacing:.015em!important;
+}
+body.customer-mode .arenaQueueEmpty>span::after{
+  content:"현재 등록된 대기팀이 없습니다"!important;
+  color:#91aeb9!important;
+  font-size:clamp(9px,.68vw,12px)!important;
+  line-height:1.3!important;font-weight:600!important;letter-spacing:.02em!important;
+}
+
+/* 대기팀이 있을 때: 한 줄씩 읽기 쉬운 정보 행 */
+body.customer-mode .arenaQueueRows{
+  display:flex!important;flex-direction:column!important;
+  justify-content:flex-start!important;
+  gap:0!important;padding:5px 9px 7px!important;
+  min-height:0!important;overflow:hidden!important;
+}
+body.customer-mode .arenaQueueRow{
+  display:grid!important;
+  grid-template-columns:clamp(25px,2vw,34px) minmax(0,1fr) clamp(35px,3vw,49px) clamp(42px,3.5vw,58px)!important;
+  align-items:center!important;column-gap:6px!important;
+  min-height:clamp(31px,4.7vh,42px)!important;
+  padding:3px 2px!important;
+  border-bottom:1px solid rgba(220,246,250,.12)!important;
+  background:transparent!important;
+}
+body.customer-mode .arenaQueueRow:last-child{border-bottom:0!important}
+body.customer-mode .arenaQueueRow .arenaQueueNo{
+  display:grid!important;place-items:center!important;
+  width:clamp(23px,1.8vw,30px)!important;height:clamp(23px,1.8vw,30px)!important;
+  border-radius:8px!important;
+  background:color-mix(in srgb,var(--court) 17%,rgba(5,25,37,.95))!important;
+  border:1px solid color-mix(in srgb,var(--court) 45%,transparent)!important;
+  color:var(--court)!important;font-size:clamp(12px,.9vw,16px)!important;
+  font-weight:950!important;text-align:center!important;
+}
+body.customer-mode .arenaQueueRow strong{
+  min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;color:#f5fbfd!important;
+  font-size:clamp(13px,1vw,17px)!important;line-height:1.2!important;
+  font-weight:850!important;text-shadow:none!important;
+}
+body.customer-mode .arenaQueueRow small{
+  justify-self:center!important;white-space:nowrap!important;
+  color:#b9d0d9!important;font-size:clamp(10px,.75vw,13px)!important;
+  font-weight:750!important;
+}
+body.customer-mode .arenaQueueRow em{
+  justify-self:end!important;white-space:nowrap!important;
+  color:var(--court)!important;font-size:clamp(12px,.9vw,16px)!important;
+  font-style:normal!important;font-weight:900!important;text-shadow:none!important;
+}
+@media(max-width:1100px){
+  body.customer-mode .arenaQueueEmpty::before{width:34px!important;height:34px!important;flex-basis:34px!important}
+  body.customer-mode .arenaQueueEmpty{gap:7px!important}
+}
+</style>
+
+
+<style id="JGB_WAITING_TEXT_ENLARGE_20261231">
+/* 대기팀 명단 글씨 확대 */
+body.customer-mode .arenaQueueRows{
+  padding:7px 11px 9px!important;
+  gap:2px!important;
+}
+body.customer-mode .arenaQueueRow{
+  grid-template-columns:clamp(34px,2.5vw,44px) minmax(0,1fr) clamp(52px,4vw,72px) clamp(56px,4.5vw,78px)!important;
+  column-gap:9px!important;
+  min-height:clamp(39px,5.4vh,49px)!important;
+  padding:5px 2px!important;
+}
+body.customer-mode .arenaQueueRow .arenaQueueNo{
+  width:clamp(30px,2.2vw,38px)!important;
+  height:clamp(30px,2.2vw,38px)!important;
+  font-size:clamp(16px,1.15vw,20px)!important;
+  border-radius:9px!important;
+}
+body.customer-mode .arenaQueueRow strong{
+  font-size:clamp(17px,1.3vw,22px)!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+}
+body.customer-mode .arenaQueueRow small{
+  font-size:clamp(14px,1.02vw,17px)!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+}
+body.customer-mode .arenaQueueRow em{
+  font-size:clamp(16px,1.15vw,20px)!important;
+  line-height:1.2!important;
+  font-weight:950!important;
+}
+</style>
+
 </head><body>
 <div id="app"></div>
 <script>
@@ -3636,6 +3810,19 @@ function renderFinishedThanks(w){
         </div>
       </div>
     </div>`;
+  // 감사 화면 바깥에 노출되는 잘못된 문자 이스케이프("\\n")만 정리합니다.
+  // 실제 안내 문구나 QR 재등록 기능에는 영향을 주지 않습니다.
+  try{
+    const walker=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);
+    const remove=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(/^(?:\\\\n|\\s)+$/.test(node.nodeValue||"") && /\\\\n/.test(node.nodeValue||"")){
+        remove.push(node);
+      }
+    }
+    remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
+  }catch(_){}
 }
 function renderReRegisterWait(w,until){
   if(renderReRegisterWait.timer)clearInterval(renderReRegisterWait.timer);
